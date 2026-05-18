@@ -20,7 +20,11 @@ export default function Intent() {
   return (
     <SafeAreaView style={styles.root}>
       <OnboardingProgress step={3} />
-      <ScrollView contentContainerStyle={styles.scrollPad}>
+      <ScrollView
+        contentContainerStyle={styles.scrollPad}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
         <Text style={styles.title}>What are you here for?</Text>
         <Text style={styles.micro}>Optional — helps us tune your matches. Pick one or skip.</Text>
         {ALL_INTENT_CATEGORIES.map((cat) => (

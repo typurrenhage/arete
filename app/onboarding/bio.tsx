@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, StyleSheet, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
@@ -14,30 +14,32 @@ export default function Bio() {
   const remaining = ProfileConfig.maxBioLength - state.bio.length;
 
   return (
-    <SafeAreaView style={styles.root}>
-      <OnboardingProgress step={4} />
-      <Text style={styles.title}>Who are you and what are you working on?</Text>
-      <Text style={styles.urgent}>This is the part most people skip. Don&apos;t.</Text>
-      <TextInput
-        value={state.bio}
-        onChangeText={(t) => update({ bio: t.slice(0, ProfileConfig.maxBioLength) })}
-        placeholder="e.g., I'm a designer turned founder building a mental health app…"
-        placeholderTextColor={Colors.textSecondary}
-        style={styles.input}
-        multiline
-        textAlignVertical="top"
-      />
-      <View style={styles.row}>
-        {state.bio.trim().length < ProfileConfig.minBioLength && (
-          <Text style={styles.warn}>Minimum {ProfileConfig.minBioLength} characters</Text>
-        )}
-        <View style={{ flex: 1 }} />
-        <Text style={[styles.micro, remaining < 50 && { color: Colors.accentSecondary }]}>{remaining}</Text>
-      </View>
-      <Text style={styles.micro}>This is your hook. What would make someone want to match with you?</Text>
-      <View style={styles.spacer} />
-      <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/preview')} disabled={!isValid} />
-    </SafeAreaView>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <SafeAreaView style={styles.root}>
+        <OnboardingProgress step={4} />
+        <Text style={styles.title}>Who are you and what are you working on?</Text>
+        <Text style={styles.urgent}>This is the part most people skip. Don&apos;t.</Text>
+        <TextInput
+          value={state.bio}
+          onChangeText={(t) => update({ bio: t.slice(0, ProfileConfig.maxBioLength) })}
+          placeholder="e.g., I'm a designer turned founder building a mental health app…"
+          placeholderTextColor={Colors.textSecondary}
+          style={styles.input}
+          multiline
+          textAlignVertical="top"
+        />
+        <View style={styles.row}>
+          {state.bio.trim().length < ProfileConfig.minBioLength && (
+            <Text style={styles.warn}>Minimum {ProfileConfig.minBioLength} characters</Text>
+          )}
+          <View style={{ flex: 1 }} />
+          <Text style={[styles.micro, remaining < 50 && { color: Colors.accentSecondary }]}>{remaining}</Text>
+        </View>
+        <Text style={styles.micro}>This is your hook. What would make someone want to match with you?</Text>
+        <View style={styles.spacer} />
+        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/preview')} disabled={!isValid} />
+      </SafeAreaView>
+    </TouchableWithoutFeedback>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
@@ -36,7 +36,11 @@ export default function Name() {
   return (
     <SafeAreaView style={styles.root}>
       <OnboardingProgress step={1} />
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
         <Text style={styles.title}>What&apos;s your name?</Text>
 
         <View style={styles.photoSection}>
@@ -67,6 +71,8 @@ export default function Name() {
           placeholder="First name"
           placeholderTextColor={Colors.textSecondary}
           style={styles.input}
+          returnKeyType="done"
+          onSubmitEditing={Keyboard.dismiss}
         />
       </ScrollView>
 

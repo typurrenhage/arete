@@ -38,7 +38,11 @@ export default function Tags() {
   return (
     <SafeAreaView style={styles.root}>
       <OnboardingProgress step={2} />
-      <ScrollView contentContainerStyle={styles.scrollPad}>
+      <ScrollView
+        contentContainerStyle={styles.scrollPad}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
         <Text style={styles.title}>What are you into?</Text>
         <Text style={styles.micro}>Be specific. &apos;AI x healthcare&apos; beats &apos;technology&apos;</Text>
 
