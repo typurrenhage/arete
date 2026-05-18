@@ -5,7 +5,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_0',
     name: 'Alex',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: "Designer turned founder building a mental health app. Obsessed with behavioral psychology and long-distance running. Previously led design at a Series B startup.",
     tags: ['Design', 'Startups', 'Psychology', 'Fitness', 'Mindset'],
     intent: 'Looking for a technical cofounder with backend experience',
@@ -18,7 +18,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_1',
     name: 'Jordan',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'ML engineer at a Series A. Building a tool to make legal contracts understandable to non-lawyers. Big believer in compound learning.',
     tags: ['AI', 'Startups', 'Writing', 'Productivity', 'Psychology'],
     intent: 'Looking for a design-minded cofounder or early advisor',
@@ -31,7 +31,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_2',
     name: 'Sam',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Indie hacker, 3 profitable products. Currently working on an AI writing tool. Distribution matters more than product 90% of the time.',
     tags: ['AI', 'Marketing', 'Writing', 'Startups', 'Productivity'],
     intent: 'Want to trade notes weekly with another operator',
@@ -44,7 +44,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_3',
     name: 'Riley',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'VC-backed founder, first company failed, second getting traction. Philosophy major who somehow ended up in tech.',
     tags: ['Philosophy', 'Startups', 'Leadership', 'Mindset', 'Investing'],
     intent: 'Brainstorming partner for a new category in B2B SaaS',
@@ -57,7 +57,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_4',
     name: 'Morgan',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Growth lead at a unicorn, thinking about going independent. Obsessed with retention mechanics and community-led growth.',
     tags: ['Marketing', 'Startups', 'Meditation', 'Psychology', 'Leadership'],
     intent: 'Just want interesting conversations with interesting people',
@@ -70,7 +70,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_5',
     name: 'Casey',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: '10 years in product, now advising early-stage startups. Looking for ambitious peers to trade notes and push each other.',
     tags: ['Startups', 'Leadership', 'Productivity', 'Design', 'Mindset'],
     intent: 'Ambitious peers to push each other',
@@ -83,7 +83,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_6',
     name: 'Drew',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Full-stack engineer, previously CTO at an acquired startup. Now consulting and building small tools. Into Web3 infrastructure.',
     tags: ['Web3', 'AI', 'Startups', 'Investing', 'Creativity'],
     intent: 'Looking for a product-minded cofounder for a Web3 idea',
@@ -96,7 +96,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_7',
     name: 'Taylor',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Researcher turned entrepreneur. Working on biotech + AI intersection. Think often about how incentive structures shape behavior.',
     tags: ['AI', 'Writing', 'Philosophy', 'Psychology', 'Investing'],
     intent: 'Collaborate on research or early-stage science startups',
@@ -109,7 +109,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_8',
     name: 'Quinn',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Creative director gone rogue. Running a boutique studio. Obsessed with brand strategy and cultural moments.',
     tags: ['Design', 'Marketing', 'Creativity', 'Writing', 'Leadership'],
     intent: 'Brainstorming partner for a creative agency spinoff',
@@ -122,7 +122,7 @@ export const seedUsers: User[] = [
   {
     id: 'user_9',
     name: 'Avery',
-    profileImageURL: null,
+    profileImageURLs: [],
     bio: 'Angel investor, 40+ checks. Mostly pre-seed B2B SaaS. Write a weekly newsletter on startup patterns.',
     tags: ['Investing', 'Startups', 'Leadership', 'Productivity', 'Writing'],
     intent: 'Happy to advise or co-invest with other angels',

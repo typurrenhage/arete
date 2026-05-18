@@ -36,7 +36,7 @@ export const ALL_INTENT_CATEGORIES: IntentCategory[] = [
 export interface User {
   id: string;
   name: string;
-  profileImageURL: string | null;
+  profileImageURLs: string[];
   bio: string;
   tags: string[];
   intent: string;

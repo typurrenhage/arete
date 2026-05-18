@@ -11,4 +11,5 @@ export const ProfileConfig = {
   minBioLength: 50,
   maxIntentLength: 200,
   maxNameLength: 30,
+  maxPhotos: 10,
 } as const;

@@ -6,7 +6,7 @@ const KEY = 'onboarding_v1';
 
 export interface OnboardingState {
   name: string;
-  profileImageURL: string | null;
+  profileImageURLs: string[];
   tags: string[];
   intentCategory: IntentCategory | null;
   intent: string;
@@ -15,7 +15,7 @@ export interface OnboardingState {
 
 const initial: OnboardingState = {
   name: '',
-  profileImageURL: null,
+  profileImageURLs: [],
   tags: [],
   intentCategory: null,
   intent: '',

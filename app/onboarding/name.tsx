@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
@@ -12,8 +12,10 @@ export default function Name() {
   const router = useRouter();
   const { state, update } = useOnboarding();
   const isValid = state.name.trim().length >= 2;
+  const photos = state.profileImageURLs;
+  const canAddMore = photos.length < ProfileConfig.maxPhotos;
 
-  const pickPhoto = async () => {
+  const addPhoto = async () => {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return;
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -23,53 +25,98 @@ export default function Name() {
       quality: 0.8,
     });
     if (!result.canceled && result.assets.length > 0) {
-      update({ profileImageURL: result.assets[0].uri });
+      update({ profileImageURLs: [...photos, result.assets[0].uri] });
     }
+  };
+
+  const removePhoto = (idx: number) => {
+    update({ profileImageURLs: photos.filter((_, i) => i !== idx) });
   };
 
   return (
     <SafeAreaView style={styles.root}>
       <OnboardingProgress step={1} />
-      <Text style={styles.title}>What&apos;s your name?</Text>
-      <View style={styles.avatarRow}>
-        <Pressable onPress={pickPhoto} style={styles.avatarPressable}>
-          {state.profileImageURL ? (
-            <Image source={{ uri: state.profileImageURL }} style={styles.avatarImage} />
-          ) : (
-            <View style={styles.avatarPlaceholder}>
-              <Text style={styles.cameraIcon}>📷</Text>
-            </View>
-          )}
-        </Pressable>
-      </View>
-      <Text style={styles.micro}>
-        {state.profileImageURL ? 'Tap to change photo' : 'Tap to add a photo'} — people are 4x more likely to connect when they can see who they&apos;re talking to.
-      </Text>
-      <TextInput
-        value={state.name}
-        onChangeText={(t) => update({ name: t.slice(0, ProfileConfig.maxNameLength) })}
-        placeholder="First name"
-        placeholderTextColor={Colors.textSecondary}
-        style={styles.input}
-      />
-      <View style={styles.spacer} />
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <Text style={styles.title}>What&apos;s your name?</Text>
+
+        <View style={styles.photoSection}>
+          <Text style={styles.sectionLabel}>Photos ({photos.length}/{ProfileConfig.maxPhotos})</Text>
+          <View style={styles.grid}>
+            {photos.map((uri, i) => (
+              <View key={`${uri}-${i}`} style={styles.slot}>
+                <Image source={{ uri }} style={styles.slotImage} />
+                <Pressable onPress={() => removePhoto(i)} style={styles.removeBadge} hitSlop={6}>
+                  <Text style={styles.removeBadgeText}>×</Text>
+                </Pressable>
+              </View>
+            ))}
+            {canAddMore && (
+              <Pressable onPress={addPhoto} style={[styles.slot, styles.slotEmpty]}>
+                <Text style={styles.addIcon}>+</Text>
+              </Pressable>
+            )}
+          </View>
+          <Text style={styles.micro}>
+            Tap a slot to add a photo. Long-press the × to remove. People are 4x more likely to connect when they can see you.
+          </Text>
+        </View>
+
+        <TextInput
+          value={state.name}
+          onChangeText={(t) => update({ name: t.slice(0, ProfileConfig.maxNameLength) })}
+          placeholder="First name"
+          placeholderTextColor={Colors.textSecondary}
+          style={styles.input}
+        />
+      </ScrollView>
+
       <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/tags')} disabled={!isValid} />
     </SafeAreaView>
   );
 }
 
+const SLOT_GAP = 8;
+// 4 columns, centered in the screen-padded area
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg },
+  scroll: { paddingBottom: Spacing.lg },
   title: { ...Type.headline(), color: Colors.textPrimary, marginTop: Spacing.md },
-  avatarRow: { alignItems: 'center', marginVertical: Spacing.md },
-  avatarPressable: { borderRadius: 50 },
-  avatarPlaceholder: {
-    width: 100, height: 100, borderRadius: 50,
-    backgroundColor: Colors.surface2, alignItems: 'center', justifyContent: 'center',
+  photoSection: { marginTop: Spacing.md, gap: Spacing.xs },
+  sectionLabel: { ...Type.label(), color: Colors.textSecondary },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SLOT_GAP,
   },
-  avatarImage: { width: 100, height: 100, borderRadius: 50 },
-  cameraIcon: { fontSize: 32 },
-  micro: { ...Type.micro(), color: Colors.textSecondary, textAlign: 'center' },
+  slot: {
+    width: `${(100 - 3 * 2) / 4}%`, // ~23.5% so 4 fit per row with gaps
+    aspectRatio: 4 / 5,
+    borderRadius: Radius.input,
+    overflow: 'hidden',
+    backgroundColor: Colors.surface2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  slotImage: { width: '100%', height: '100%', resizeMode: 'cover' },
+  slotEmpty: {
+    borderWidth: 1,
+    borderColor: Colors.surface2,
+    borderStyle: 'dashed',
+  },
+  addIcon: { color: Colors.accent, fontSize: 28, fontWeight: '300' },
+  removeBadge: {
+    position: 'absolute',
+    top: 4,
+    right: 4,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  removeBadgeText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700', lineHeight: 18 },
+  micro: { ...Type.micro(), color: Colors.textSecondary, marginTop: 4 },
   input: {
     ...Type.body(),
     color: Colors.textPrimary,
@@ -78,5 +125,4 @@ const styles = StyleSheet.create({
     padding: 14,
     marginTop: Spacing.md,
   },
-  spacer: { flex: 1 },
 });

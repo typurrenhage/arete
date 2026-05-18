@@ -1,4 +1,5 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
 import { TagChip } from '@/src/components/TagChip';
@@ -10,16 +11,42 @@ interface Props {
 }
 
 export function DiscoverCard({ user }: Props) {
+  const photos = user.profileImageURLs;
+  const hasPhotos = photos.length > 0;
+  const [photoIdx, setPhotoIdx] = useState(0);
+  // Clamp index if photos list shrinks (e.g. live preview during onboarding edit).
+  const safeIdx = Math.min(photoIdx, Math.max(0, photos.length - 1));
+
   const visibleTags = user.tags.slice(0, 5);
   const extra = user.tags.length - visibleTags.length;
+
+  const goPrev = () => setPhotoIdx((i) => Math.max(0, i - 1));
+  const goNext = () => setPhotoIdx((i) => Math.min(photos.length - 1, i + 1));
 
   return (
     <View style={styles.card}>
       <View style={styles.photo}>
-        {user.profileImageURL ? (
-          <Image source={{ uri: user.profileImageURL }} style={styles.photoImage} />
+        {hasPhotos ? (
+          <Image source={{ uri: photos[safeIdx] }} style={styles.photoImage} />
         ) : (
           <Avatar name={user.name} size={100} />
+        )}
+
+        {photos.length > 1 && (
+          <>
+            {/* Progress bars at top */}
+            <View style={styles.bars}>
+              {photos.map((_, i) => (
+                <View
+                  key={i}
+                  style={[styles.bar, i === safeIdx ? styles.barActive : styles.barInactive]}
+                />
+              ))}
+            </View>
+            {/* Tap zones: left half = prev, right half = next */}
+            <Pressable style={[styles.tapZone, { left: 0 }]} onPress={goPrev} />
+            <Pressable style={[styles.tapZone, { right: 0 }]} onPress={goNext} />
+          </>
         )}
       </View>
       <View style={styles.body}>
@@ -61,10 +88,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  photoImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
+  photoImage: { width: '100%', height: '100%', resizeMode: 'cover' },
+  bars: {
+    position: 'absolute',
+    top: 8,
+    left: 8,
+    right: 8,
+    flexDirection: 'row',
+    gap: 4,
+  },
+  bar: { flex: 1, height: 3, borderRadius: 2 },
+  barActive: { backgroundColor: '#FFFFFF' },
+  barInactive: { backgroundColor: 'rgba(255, 255, 255, 0.35)' },
+  tapZone: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    width: '50%',
   },
   body: { padding: Spacing.sm, gap: Spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center' },

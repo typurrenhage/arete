@@ -14,7 +14,7 @@ export default function Profile() {
   return (
     <SafeAreaView style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Avatar name={currentUser.name} size={100} imageURL={currentUser.profileImageURL} />
+        <Avatar name={currentUser.name} size={100} imageURL={currentUser.profileImageURLs[0] ?? null} />
         <Text style={styles.name}>{currentUser.name}</Text>
         <View style={styles.badge}>
           <Text style={styles.badgeText}>
