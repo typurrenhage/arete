@@ -3,7 +3,7 @@ export type IntentCategory =
   | 'brainstorm'
   | 'accountability'
   | 'justChat'
-  | 'mentorship'
+  | 'friends'
   | 'collaboration';
 
 export const IntentCategoryLabels: Record<IntentCategory, string> = {
@@ -11,7 +11,7 @@ export const IntentCategoryLabels: Record<IntentCategory, string> = {
   brainstorm: 'Brainstorming Partner',
   accountability: 'Accountability Partner',
   justChat: 'Just Chatting',
-  mentorship: 'Mentorship',
+  friends: 'High-Performing Friends',
   collaboration: 'Collaboration',
 };
 
@@ -20,7 +20,7 @@ export const IntentCategoryIcons: Record<IntentCategory, string> = {
   brainstorm: '💡',
   accountability: '🎯',
   justChat: '💬',
-  mentorship: '🌱',
+  friends: '⚡',
   collaboration: '🤝',
 };
 
@@ -28,9 +28,9 @@ export const ALL_INTENT_CATEGORIES: IntentCategory[] = [
   'cofounder',
   'brainstorm',
   'accountability',
-  'justChat',
-  'mentorship',
+  'friends',
   'collaboration',
+  'justChat',
 ];
 
 export interface User {

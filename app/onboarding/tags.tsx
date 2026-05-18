@@ -13,7 +13,11 @@ import { OnboardingProgress } from '@/src/features/onboarding/OnboardingProgress
 const SUGGESTIONS = [
   'Mindset', 'Philosophy', 'AI', 'Startups', 'Fitness', 'Writing',
   'Investing', 'Meditation', 'Design', 'Marketing', 'Psychology',
-  'Productivity', 'Web3', 'Leadership', 'Creativity',
+  'Productivity', 'Web3', 'Leadership', 'Creativity', 'Reading',
+  'Running', 'Coffee', 'Travel', 'Music', 'Engineering', 'Sales',
+  'Strategy', 'Data', 'Climate', 'Health', 'Fintech', 'Devtools',
+  'Stoicism', 'Self-Improvement', 'Climbing', 'Yoga', 'Sports',
+  'Photography', 'Cooking',
 ];
 
 export default function Tags() {

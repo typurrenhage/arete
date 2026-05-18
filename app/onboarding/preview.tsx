@@ -17,7 +17,7 @@ export default function Preview() {
   const previewUser: User = {
     id: 'preview',
     name: state.name,
-    profileImageURL: null,
+    profileImageURL: state.profileImageURL,
     bio: state.bio,
     tags: state.tags,
     intent: state.intent,

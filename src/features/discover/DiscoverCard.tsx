@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
 import { TagChip } from '@/src/components/TagChip';
@@ -16,7 +16,11 @@ export function DiscoverCard({ user }: Props) {
   return (
     <View style={styles.card}>
       <View style={styles.photo}>
-        <Avatar name={user.name} size={100} />
+        {user.profileImageURL ? (
+          <Image source={{ uri: user.profileImageURL }} style={styles.photoImage} />
+        ) : (
+          <Avatar name={user.name} size={100} />
+        )}
       </View>
       <View style={styles.body}>
         <View style={styles.header}>
@@ -55,6 +59,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface2,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  photoImage: {
+    width: '100%',
+    height: '100%',
   },
   body: { padding: Spacing.sm, gap: Spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center' },

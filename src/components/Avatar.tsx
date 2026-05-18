@@ -1,12 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { Colors } from '@/src/constants/theme';
 
 interface Props {
   name: string;
   size?: number;
+  imageURL?: string | null;
 }
 
-export function Avatar({ name, size = 44 }: Props) {
+export function Avatar({ name, size = 44, imageURL }: Props) {
+  if (imageURL) {
+    return (
+      <Image
+        source={{ uri: imageURL }}
+        style={{ width: size, height: size, borderRadius: size / 2 }}
+      />
+    );
+  }
   return (
     <View
       style={[

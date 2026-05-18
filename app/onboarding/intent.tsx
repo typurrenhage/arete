@@ -16,14 +16,13 @@ import { OnboardingProgress } from '@/src/features/onboarding/OnboardingProgress
 export default function Intent() {
   const router = useRouter();
   const { state, update } = useOnboarding();
-  const isValid = !!state.intentCategory;
 
   return (
     <SafeAreaView style={styles.root}>
       <OnboardingProgress step={3} />
       <ScrollView contentContainerStyle={styles.scrollPad}>
         <Text style={styles.title}>What are you here for?</Text>
-        <Text style={styles.micro}>This sets the tone for your matches. Be honest.</Text>
+        <Text style={styles.micro}>Optional — helps us tune your matches. Pick one or skip.</Text>
         {ALL_INTENT_CATEGORIES.map((cat) => (
           <IntentCard key={cat} cat={cat} selected={state.intentCategory === cat} onPress={() => update({ intentCategory: cat })} />
         ))}
@@ -39,7 +38,7 @@ export default function Intent() {
         />
         <Text style={styles.counterRight}>{state.intent.length}/{ProfileConfig.maxIntentLength}</Text>
         <View style={{ height: Spacing.lg }} />
-        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/bio')} disabled={!isValid} />
+        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/bio')} />
       </ScrollView>
     </SafeAreaView>
   );

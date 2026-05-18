@@ -12,7 +12,7 @@ interface Props {
 export function ConversationRow({ conversation, partner }: Props) {
   return (
     <View style={styles.row}>
-      <Avatar name={partner.name} size={50} />
+      <Avatar name={partner.name} size={50} imageURL={partner.profileImageURL} />
       <View style={styles.text}>
         <Text style={styles.name}>{partner.name}</Text>
         <Text style={styles.last} numberOfLines={1}>
