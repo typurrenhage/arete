@@ -1,9 +1,14 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Colors } from '@/src/constants/theme';
-import { readOnboardingDone } from '@/src/features/onboarding/useOnboarding';
+import { ONBOARDING_DONE_KEY, readOnboardingDone } from '@/src/features/onboarding/useOnboarding';
 import { useServices } from '@/src/services/ServicesContext';
+
+// In dev, always re-onboard so reloads use your real submitted profile
+// instead of the seed user. Production builds keep the persisted flag.
+const FORCE_REONBOARD_IN_DEV = true;
 
 export default function Index() {
   const router = useRouter();
@@ -11,6 +16,11 @@ export default function Index() {
 
   useEffect(() => {
     (async () => {
+      if (__DEV__ && FORCE_REONBOARD_IN_DEV) {
+        await AsyncStorage.multiRemove([ONBOARDING_DONE_KEY, 'onboarding_v1']);
+        router.replace('/onboarding/welcome');
+        return;
+      }
       const done = await readOnboardingDone();
       if (done) {
         const user = await auth.signIn();
