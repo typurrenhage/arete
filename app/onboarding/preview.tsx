@@ -12,7 +12,7 @@ import type { User } from '@/src/models/types';
 export default function Preview() {
   const router = useRouter();
   const { state, reset } = useOnboarding();
-  const { auth, setCurrentUser } = useServices();
+  const { auth, matching, setCurrentUser } = useServices();
 
   const previewUser: User = {
     id: 'preview',
@@ -29,8 +29,12 @@ export default function Preview() {
   };
 
   const submit = async () => {
-    const real: User = { ...previewUser, id: `user_${Math.random().toString(36).slice(2, 10)}` };
+    // Use the seed "user_0" slot so the pre-likes from Sam/Riley/Morgan/Casey
+    // resolve as mutual matches when the user right-swipes them. Internal-only;
+    // the user only ever sees their own submitted name/bio/photos.
+    const real: User = { ...previewUser, id: 'user_0' };
     auth.updateCurrentUser(real);
+    matching.registerCurrentUser(real);
     setCurrentUser(real);
     await markOnboardingDone();
     await reset();

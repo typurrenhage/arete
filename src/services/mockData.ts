@@ -1,6 +1,13 @@
 import type { Conversation, Message, User } from '@/src/models/types';
-import { ALL_PROMPTS } from '@/src/constants/prompts';
 
+// user_0 is the "current user" slot. When the user completes onboarding, their data
+// replaces this row (same ID) so existing pre-likes from other seed users (Sam, Riley,
+// Morgan, Casey) still resolve as mutual matches when the user right-swipes them.
+//
+// To demo the new 3-match cap in one session: the user can right-swipe Sam, Riley, and
+// Casey for matches 1–3, hit the cap, then right-swipe Morgan to see the silent block.
+// Quinn is left at weeklyMatchCount: 3 (already capped) to demo "capped users stay in
+// the deck — right-swipes on them are queued silently for next reset."
 export const seedUsers: User[] = [
   {
     id: 'user_0',
@@ -11,7 +18,7 @@ export const seedUsers: User[] = [
     intent: 'Looking for a technical cofounder with backend experience',
     intentCategory: 'cofounder',
     weeklyMatchCount: 0,
-    matchedUserIDs: ['user_2'],
+    matchedUserIDs: [],
     passedUserIDs: [],
     isActive: true,
   },
@@ -50,7 +57,7 @@ export const seedUsers: User[] = [
     intent: 'Brainstorming partner for a new category in B2B SaaS',
     intentCategory: 'brainstorm',
     weeklyMatchCount: 2,
-    matchedUserIDs: [],
+    matchedUserIDs: ['user_0'],
     passedUserIDs: [],
     isActive: true,
   },
@@ -63,7 +70,7 @@ export const seedUsers: User[] = [
     intent: 'Just want interesting conversations with interesting people',
     intentCategory: 'justChat',
     weeklyMatchCount: 0,
-    matchedUserIDs: [],
+    matchedUserIDs: ['user_0'],
     passedUserIDs: [],
     isActive: true,
   },
@@ -76,7 +83,7 @@ export const seedUsers: User[] = [
     intent: 'Ambitious peers to push each other',
     intentCategory: 'friends',
     weeklyMatchCount: 1,
-    matchedUserIDs: [],
+    matchedUserIDs: ['user_0'],
     passedUserIDs: [],
     isActive: true,
   },
@@ -134,38 +141,6 @@ export const seedUsers: User[] = [
   },
 ];
 
-export const seedConversations: Conversation[] = [
-  {
-    id: 'conv_0',
-    participantIDs: ['user_0', 'user_2'],
-    lastMessage: "That's a great point about distribution.",
-    lastMessageTimestamp: Date.now() - 3600 * 1000,
-    assignedPrompts: ALL_PROMPTS.slice(0, 3),
-  },
-];
-
-export const seedMessages: Record<string, Message[]> = {
-  conv_0: [
-    {
-      id: 'msg_0',
-      senderID: 'user_2',
-      text: 'Hey! Excited to connect. Your work on the mental health app sounds fascinating.',
-      timestamp: Date.now() - 7200 * 1000,
-      isPrompt: false,
-    },
-    {
-      id: 'msg_1',
-      senderID: 'user_0',
-      text: "Thanks! I've been following the indie hacker space closely. Love what you've built.",
-      timestamp: Date.now() - 6000 * 1000,
-      isPrompt: false,
-    },
-    {
-      id: 'msg_2',
-      senderID: 'user_2',
-      text: "That's a great point about distribution.",
-      timestamp: Date.now() - 3600 * 1000,
-      isPrompt: false,
-    },
-  ],
-};
+// No seed conversations. The user builds their Connections from real matches in their session.
+export const seedConversations: Conversation[] = [];
+export const seedMessages: Record<string, Message[]> = {};
