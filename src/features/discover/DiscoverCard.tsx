@@ -55,7 +55,8 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   photo: {
-    height: 320,
+    width: '100%',
+    aspectRatio: 4 / 5,
     backgroundColor: Colors.surface2,
     alignItems: 'center',
     justifyContent: 'center',
@@ -63,6 +64,7 @@ const styles = StyleSheet.create({
   photoImage: {
     width: '100%',
     height: '100%',
+    resizeMode: 'cover',
   },
   body: { padding: Spacing.sm, gap: Spacing.xs },
   header: { flexDirection: 'row', alignItems: 'center' },

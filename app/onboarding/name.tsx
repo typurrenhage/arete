@@ -19,8 +19,8 @@ export default function Name() {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.7,
+      aspect: [4, 5],
+      quality: 0.8,
     });
     if (!result.canceled && result.assets.length > 0) {
       update({ profileImageURL: result.assets[0].uri });
