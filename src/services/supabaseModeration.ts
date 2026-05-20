@@ -1,9 +1,23 @@
+import type { User } from '@/src/models/types';
 import type { ModerationService } from './types';
+import { rowToUser } from './supabaseAuth';
 import { supabase } from './supabase';
 
 export class SupabaseModeration implements ModerationService {
   async blockUser(targetID: string): Promise<void> {
     const { error } = await supabase.rpc('block_user', { target: targetID });
+    if (error) throw error;
+  }
+
+  async unblockUser(targetID: string): Promise<void> {
+    const { data: session } = await supabase.auth.getSession();
+    const me = session.session?.user?.id;
+    if (!me) throw new Error('Not signed in');
+    const { error } = await supabase
+      .from('blocks')
+      .delete()
+      .eq('blocker_id', me)
+      .eq('blocked_id', targetID);
     if (error) throw error;
   }
 
@@ -25,6 +39,25 @@ export class SupabaseModeration implements ModerationService {
       if (row.blocked_id === me) ids.add(row.blocker_id);
     }
     return [...ids];
+  }
+
+  async fetchMyBlocks(): Promise<User[]> {
+    const { data: session } = await supabase.auth.getSession();
+    const me = session.session?.user?.id;
+    if (!me) return [];
+
+    // Join blocks → profiles to get full user data for each user I blocked.
+    const { data, error } = await supabase
+      .from('blocks')
+      .select('blocked_id, profiles!blocks_blocked_id_fkey(*)')
+      .eq('blocker_id', me)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    if (!data) return [];
+
+    return data
+      .map((row: any) => (row.profiles ? rowToUser(row.profiles) : null))
+      .filter((u): u is User => u !== null);
   }
 
   async reportUser(

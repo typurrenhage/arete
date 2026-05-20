@@ -35,9 +35,17 @@ export interface ModerationService {
   // After this resolves, the blocked user no longer appears in deck or conversations.
   blockUser(targetID: string): Promise<void>;
 
+  // Removes a block row I created. The user becomes eligible to appear in my deck again
+  // (unless I previously right-swiped them — that swipe row persists).
+  unblockUser(targetID: string): Promise<void>;
+
   // Returns ids of users either I blocked OR who blocked me. Used to filter candidates
   // and conversations client-side.
   fetchBlockedUserIDs(): Promise<string[]>;
+
+  // Returns full profiles of users I have personally blocked. Powers the blocked-users
+  // management screen.
+  fetchMyBlocks(): Promise<User[]>;
 
   // Submits a report. Reports go to the `reports` table for manual review via the dashboard.
   reportUser(

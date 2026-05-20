@@ -37,6 +37,14 @@ export default function RootLayout() {
               headerTintColor: '#FFFFFF',
             }}
           />
+          <Stack.Screen
+            name="blocked"
+            options={{
+              headerShown: true,
+              headerStyle: { backgroundColor: '#0A0A0A' },
+              headerTintColor: '#FFFFFF',
+            }}
+          />
         </Stack>
         <StatusBar style="light" />
       </ServicesProvider>

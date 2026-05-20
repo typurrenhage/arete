@@ -80,6 +80,11 @@ export default function Profile() {
           <Stat label="This week" value={`${currentUser.weeklyMatchCount}/3`} />
         </View>
         <View style={styles.footer}>
+          <PrimaryButton
+            title="Blocked users"
+            onPress={() => router.push('/blocked' as never)}
+            variant="outlined"
+          />
           <PrimaryButton title="Sign out" onPress={confirmSignOut} variant="outlined" />
           {deleting ? (
             <ActivityIndicator color={Colors.accentSecondary} />
