@@ -1,15 +1,32 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
+import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { TagChip } from '@/src/components/TagChip';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { IntentCategoryIcons, IntentCategoryLabels } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
+import { supabase } from '@/src/services/supabase';
 
 export default function Profile() {
-  const { currentUser } = useServices();
+  const router = useRouter();
+  const { currentUser, setCurrentUser } = useServices();
   if (!currentUser) return null;
+
+  const confirmSignOut = () => {
+    Alert.alert('Sign out?', 'You can sign back in any time with the same email.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Sign out', style: 'destructive', onPress: signOut },
+    ]);
+  };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setCurrentUser(null);
+    router.replace('/');
+  };
 
   return (
     <SafeAreaView style={styles.root}>
@@ -30,6 +47,9 @@ export default function Profile() {
         <View style={styles.stats}>
           <Stat label="Matches" value={String(currentUser.matchedUserIDs.length)} />
           <Stat label="This week" value={`${currentUser.weeklyMatchCount}/3`} />
+        </View>
+        <View style={styles.signOutWrap}>
+          <PrimaryButton title="Sign out" onPress={confirmSignOut} variant="outlined" />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -56,4 +76,5 @@ const styles = StyleSheet.create({
   stat: { alignItems: 'center', gap: 4 },
   statValue: { ...Type.headline(22), color: Colors.textPrimary },
   statLabel: { ...Type.micro(), color: Colors.textSecondary },
+  signOutWrap: { width: '100%', marginTop: Spacing.lg },
 });
