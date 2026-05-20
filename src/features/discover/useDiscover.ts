@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { Match, User } from '@/src/models/types';
 import { MatchingConfig } from '@/src/constants/config';
 import { useServices } from '@/src/services/ServicesContext';
@@ -12,6 +12,22 @@ export function useDiscover() {
   const [newMatch, setNewMatch] = useState<Match | null>(null);
   const [loading, setLoading] = useState(false);
 
+  // Refresh fetches the candidate list and resets the deck. Called on tab focus by the
+  // Discover screen, and by the "Show me again" button in the empty state.
+  const refresh = useCallback(async () => {
+    if (!currentUser) return;
+    setLoading(true);
+    setWeekly(currentUser.weeklyMatchCount);
+    try {
+      const c = await matching.fetchCandidates(currentUser);
+      setCandidates(c);
+      setIndex(0);
+      const n = await matching.getPendingLikeCount(currentUser.id);
+      setPendingCount(n);
+    } catch {}
+    setLoading(false);
+  }, [currentUser, matching]);
+
   const refreshPendingCount = async () => {
     if (!currentUser) return;
     try {
@@ -19,17 +35,6 @@ export function useDiscover() {
       setPendingCount(n);
     } catch {}
   };
-
-  useEffect(() => {
-    if (!currentUser) return;
-    setLoading(true);
-    setWeekly(currentUser.weeklyMatchCount);
-    matching.fetchCandidates(currentUser).then((c) => {
-      setCandidates(c);
-      setLoading(false);
-    });
-    refreshPendingCount();
-  }, [currentUser, matching]);
 
   const isAtLimit = weekly >= MatchingConfig.weeklyLimit;
   const isDeckEmpty = !loading && index >= candidates.length;
@@ -63,6 +68,7 @@ export function useDiscover() {
     loading,
     isAtLimit,
     isDeckEmpty,
+    refresh,
     swipeRight,
     swipeLeft,
     dismissMatch: () => setNewMatch(null),

@@ -20,16 +20,19 @@ export class SupabaseMatching implements MatchingService {
     if (profErr) throw profErr;
     if (!profiles) return [];
 
-    // 2. IDs the user has already swiped on (any action).
+    // 2. Exclude only users the current user has right-swiped (action='like').
+    // Passed users (action='pass') re-appear so the deck doesn't run dry; the user can
+    // change their mind by right-swiping later, which upserts the existing swipe row.
     const { data: swipes, error: swipeErr } = await supabase
       .from('swipes')
       .select('target_id')
-      .eq('swiper_id', forUser.id);
+      .eq('swiper_id', forUser.id)
+      .eq('action', 'like');
     if (swipeErr) throw swipeErr;
 
-    const swiped = new Set((swipes ?? []).map((s) => s.target_id));
+    const liked = new Set((swipes ?? []).map((s) => s.target_id));
     const candidates = profiles
-      .filter((p) => !swiped.has(p.id))
+      .filter((p) => !liked.has(p.id))
       .map(rowToUser);
 
     // 3. Sort client-side by tag-overlap score (+5 for matching intent category).

@@ -1,8 +1,11 @@
+import { useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { MatchingConfig } from '@/src/constants/config';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
+import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { MatchLimitView } from '@/src/features/discover/MatchLimitView';
 import { MatchSuccessOverlay } from '@/src/features/discover/MatchSuccessOverlay';
 import { SwipeDeck } from '@/src/features/discover/SwipeDeck';
@@ -12,6 +15,15 @@ import { useServices } from '@/src/services/ServicesContext';
 export default function DiscoverScreen() {
   const { currentUser, allUsers } = useServices();
   const d = useDiscover();
+
+  // Refetch the deck every time the tab gains focus. Combined with the "only exclude
+  // likes" filter, this means previously-passed users re-appear when the user returns
+  // to Discover from another tab.
+  useFocusEffect(
+    useCallback(() => {
+      d.refresh();
+    }, [d.refresh]),
+  );
 
   const showLockedFullScreen = d.isAtLimit && d.isDeckEmpty;
   const showCapBanner = d.isAtLimit && !d.isDeckEmpty;
@@ -41,10 +53,12 @@ export default function DiscoverScreen() {
         <MatchLimitView pendingCount={d.pendingCount} />
       ) : d.isDeckEmpty ? (
         <View style={styles.center}>
-          <Text style={styles.empty}>Check back soon</Text>
+          <Text style={styles.empty}>You’re all caught up</Text>
           <Text style={styles.emptySub}>
-            New people join every week. Try updating your tags to expand your reach.
+            You’ve seen everyone available right now. Tap below to look again — you might want a second look at someone.
           </Text>
+          <View style={{ height: Spacing.md }} />
+          <PrimaryButton title="Show me again" onPress={d.refresh} />
         </View>
       ) : (
         <>
