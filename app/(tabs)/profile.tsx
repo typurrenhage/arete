@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
@@ -12,7 +13,8 @@ import { supabase } from '@/src/services/supabase';
 
 export default function Profile() {
   const router = useRouter();
-  const { currentUser, setCurrentUser } = useServices();
+  const { auth, currentUser, setCurrentUser } = useServices();
+  const [deleting, setDeleting] = useState(false);
   if (!currentUser) return null;
 
   const confirmSignOut = () => {
@@ -28,9 +30,38 @@ export default function Profile() {
     router.replace('/');
   };
 
+  const confirmDelete = () => {
+    Alert.alert(
+      'Delete account?',
+      'This permanently deletes your profile, photos, swipes, matches, and conversations. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete forever', style: 'destructive', onPress: deleteAccount },
+      ],
+    );
+  };
+
+  const deleteAccount = async () => {
+    setDeleting(true);
+    try {
+      await auth.deleteAccount();
+      setCurrentUser(null);
+      router.replace('/');
+    } catch (e: any) {
+      setDeleting(false);
+      Alert.alert('Could not delete account', e?.message ?? 'Try again.');
+    }
+  };
+
   return (
     <SafeAreaView style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.headerRow}>
+          <View style={{ flex: 1 }} />
+          <Pressable onPress={() => router.push('/edit-profile' as never)}>
+            <Text style={styles.editLink}>Edit</Text>
+          </Pressable>
+        </View>
         <Avatar name={currentUser.name} size={100} imageURL={currentUser.profileImageURLs[0] ?? null} />
         <Text style={styles.name}>{currentUser.name}</Text>
         <View style={styles.badge}>
@@ -48,8 +79,15 @@ export default function Profile() {
           <Stat label="Matches" value={String(currentUser.matchedUserIDs.length)} />
           <Stat label="This week" value={`${currentUser.weeklyMatchCount}/3`} />
         </View>
-        <View style={styles.signOutWrap}>
+        <View style={styles.footer}>
           <PrimaryButton title="Sign out" onPress={confirmSignOut} variant="outlined" />
+          {deleting ? (
+            <ActivityIndicator color={Colors.accentSecondary} />
+          ) : (
+            <Pressable onPress={confirmDelete} hitSlop={8}>
+              <Text style={styles.deleteLink}>Delete account</Text>
+            </Pressable>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -68,6 +106,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   content: { padding: Spacing.md, alignItems: 'center', gap: Spacing.sm },
+  headerRow: { flexDirection: 'row', alignItems: 'center', width: '100%', marginBottom: Spacing.xs },
+  editLink: { ...Type.label(), color: Colors.accent },
   name: { ...Type.headline(28), color: Colors.textPrimary, marginTop: Spacing.sm },
   badge: { backgroundColor: 'rgba(108, 99, 255, 0.15)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.chip },
   badgeText: { ...Type.micro(), color: Colors.accent },
@@ -76,5 +116,6 @@ const styles = StyleSheet.create({
   stat: { alignItems: 'center', gap: 4 },
   statValue: { ...Type.headline(22), color: Colors.textPrimary },
   statLabel: { ...Type.micro(), color: Colors.textSecondary },
-  signOutWrap: { width: '100%', marginTop: Spacing.lg },
+  footer: { width: '100%', marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
+  deleteLink: { ...Type.micro(), color: Colors.accentSecondary, textDecorationLine: 'underline' },
 });

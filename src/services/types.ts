@@ -4,6 +4,10 @@ export interface AuthService {
   getCurrentUser(): User | null;
   signIn(): Promise<User>;
   updateCurrentUser(user: User): Promise<void>;
+  // Permanently deletes the calling user's profile, all related rows (swipes, matches,
+  // messages via cascading FKs), and their auth.users row. After this resolves, the
+  // session is invalid — caller should navigate to /signin.
+  deleteAccount(): Promise<void>;
 }
 
 export interface MatchingService {

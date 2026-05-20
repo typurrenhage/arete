@@ -36,6 +36,32 @@ export class SupabaseAuth implements AuthService {
     this.current = user;
   }
 
+  async deleteAccount(): Promise<void> {
+    const user = this.current;
+    if (!user) {
+      throw new Error('No current user to delete');
+    }
+
+    // Step 1: delete storage objects owned by this user. RLS lets users delete their
+    // own folder, so this works while the session is still valid.
+    const { data: files } = await supabase.storage
+      .from('profile-photos')
+      .list(user.id);
+    if (files && files.length > 0) {
+      const paths = files.map((f) => `${user.id}/${f.name}`);
+      await supabase.storage.from('profile-photos').remove(paths);
+    }
+
+    // Step 2: call the RPC which deletes profile (cascades) and auth.users row.
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) throw error;
+
+    // Step 3: clear local state. Use scope: 'local' to skip the server-side revoke
+    // (the user's auth row no longer exists, so revoke would 401).
+    this.current = null;
+    await supabase.auth.signOut({ scope: 'local' });
+  }
+
   // Fetch the profile row for the given auth user id. Returns null if no profile yet
   // (user signed up but hasn't completed onboarding).
   async fetchProfile(userID: string): Promise<User | null> {
