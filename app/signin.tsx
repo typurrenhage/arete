@@ -43,8 +43,8 @@ export default function SignIn() {
 
   const verifyCode = async () => {
     setError(null);
-    if (code.length !== 6) {
-      setError('Code is 6 digits.');
+    if (code.length < 4) {
+      setError('Enter the code from your email.');
       return;
     }
     setLoading(true);
@@ -69,7 +69,7 @@ export default function SignIn() {
           <Text style={styles.subtitle}>
             {stage === 'email'
               ? 'Enter your email to sign in or sign up'
-              : `Enter the 6-digit code we sent to ${email}`}
+              : `Enter the code we sent to ${email}`}
           </Text>
 
           {stage === 'email' ? (
@@ -93,8 +93,8 @@ export default function SignIn() {
             <>
               <TextInput
                 value={code}
-                onChangeText={(t) => setCode(t.replace(/[^0-9]/g, '').slice(0, 6))}
-                placeholder="6-digit code"
+                onChangeText={(t) => setCode(t.replace(/[^0-9]/g, '').slice(0, 10))}
+                placeholder="Code from email"
                 placeholderTextColor={Colors.textSecondary}
                 keyboardType="number-pad"
                 style={styles.input}
