@@ -20,6 +20,15 @@ export default function RootLayout() {
               headerTintColor: '#FFFFFF',
             }}
           />
+          <Stack.Screen
+            name="profile/[id]"
+            options={{
+              headerShown: true,
+              headerStyle: { backgroundColor: '#0A0A0A' },
+              headerTintColor: '#FFFFFF',
+              headerTitle: 'Profile',
+            }}
+          />
         </Stack>
         <StatusBar style="light" />
       </ServicesProvider>

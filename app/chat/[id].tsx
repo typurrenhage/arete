@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import {
   FlatList,
@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Avatar } from '@/src/components/Avatar';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { useChat } from '@/src/features/conversations/useChat';
 import type { Message } from '@/src/models/types';
@@ -19,6 +20,7 @@ import { useServices } from '@/src/services/ServicesContext';
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
   const { currentUser, allUsers } = useServices();
   const chat = useChat(id);
   const listRef = useRef<FlatList<Message>>(null);
@@ -34,7 +36,21 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={styles.root} edges={['bottom']}>
-      <Stack.Screen options={{ title: partner?.name ?? 'Chat' }} />
+      <Stack.Screen
+        options={{
+          headerTitle: () =>
+            partner ? (
+              <Pressable
+                onPress={() => router.push(`/profile/${partner.id}` as never)}
+                style={styles.headerTitle}>
+                <Avatar name={partner.name} size={32} imageURL={partner.profileImageURLs[0] ?? null} />
+                <Text style={styles.headerTitleText}>{partner.name}</Text>
+              </Pressable>
+            ) : (
+              <Text style={styles.headerTitleText}>Chat</Text>
+            ),
+        }}
+      />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -131,4 +147,6 @@ const styles = StyleSheet.create({
   },
   sendBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   sendIcon: { color: Colors.accent, fontSize: 28, fontWeight: '700' },
+  headerTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headerTitleText: { ...Type.label(), color: Colors.textPrimary, fontSize: 17 },
 });
