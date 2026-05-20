@@ -1,21 +1,25 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { DiscoverCard } from '@/src/features/discover/DiscoverCard';
-import { useOnboarding, markOnboardingDone } from '@/src/features/onboarding/useOnboarding';
+import { useOnboarding } from '@/src/features/onboarding/useOnboarding';
 import { OnboardingProgress } from '@/src/features/onboarding/OnboardingProgress';
 import { useServices } from '@/src/services/ServicesContext';
+import { uploadPhotos } from '@/src/services/photoUpload';
 import type { User } from '@/src/models/types';
 
 export default function Preview() {
   const router = useRouter();
   const { state, reset } = useOnboarding();
-  const { auth, matching, setCurrentUser } = useServices();
+  const { auth, setCurrentUser, authUserID, refreshAllUsers } = useServices();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const previewUser: User = {
-    id: 'preview',
+    id: authUserID ?? 'preview',
     name: state.name,
     profileImageURLs: state.profileImageURLs,
     bio: state.bio,
@@ -29,16 +33,24 @@ export default function Preview() {
   };
 
   const submit = async () => {
-    // Use the seed "user_0" slot so the pre-likes from Sam/Riley/Morgan/Casey
-    // resolve as mutual matches when the user right-swipes them. Internal-only;
-    // the user only ever sees their own submitted name/bio/photos.
-    const real: User = { ...previewUser, id: 'user_0' };
-    auth.updateCurrentUser(real);
-    matching.registerCurrentUser(real);
-    setCurrentUser(real);
-    await markOnboardingDone();
-    await reset();
-    router.replace('/(tabs)/discover');
+    if (!authUserID) {
+      setError('Not signed in. Please restart the app.');
+      return;
+    }
+    setSubmitting(true);
+    setError(null);
+    try {
+      const uploadedURLs = await uploadPhotos(state.profileImageURLs, authUserID);
+      const real: User = { ...previewUser, id: authUserID, profileImageURLs: uploadedURLs };
+      await auth.updateCurrentUser(real);
+      setCurrentUser(real);
+      await refreshAllUsers();
+      await reset();
+      router.replace('/(tabs)/discover');
+    } catch (e: any) {
+      setError(e?.message ?? 'Something went wrong.');
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -49,18 +61,31 @@ export default function Preview() {
         <DiscoverCard user={previewUser} />
       </View>
       <Text style={styles.cue}>People with complete profiles get 3x more matches.</Text>
+      {error && <Text style={styles.error}>{error}</Text>}
       <View style={{ flex: 1 }} />
       <View style={{ gap: Spacing.xs }}>
-        <PrimaryButton title="Looks good →" onPress={submit} />
-        <PrimaryButton title="Edit" onPress={() => router.back()} variant="outlined" />
+        {submitting ? (
+          <ActivityIndicator color={Colors.accent} />
+        ) : (
+          <>
+            <PrimaryButton title="Looks good →" onPress={submit} />
+            <PrimaryButton title="Edit" onPress={() => router.back()} variant="outlined" />
+          </>
+        )}
       </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg },
+  root: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    paddingHorizontal: Spacing.sm,
+    paddingBottom: Spacing.lg,
+  },
   helper: { ...Type.micro(), color: Colors.textSecondary, textAlign: 'center', marginVertical: Spacing.sm },
-  cardWrap: { },
+  cardWrap: {},
   cue: { ...Type.micro(), color: Colors.accent, textAlign: 'center', marginTop: Spacing.sm },
+  error: { ...Type.micro(), color: Colors.accentSecondary, textAlign: 'center', marginTop: Spacing.sm },
 });

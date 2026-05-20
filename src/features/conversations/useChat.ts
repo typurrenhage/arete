@@ -19,6 +19,16 @@ export function useChat(conversationID: string) {
     messaging.fetchMessages(conversationID).then(setMessages);
   }, [conversationID, currentUser, messaging]);
 
+  // Realtime subscription — receive other party's messages live.
+  useEffect(() => {
+    if (!currentUser) return;
+    const unsub = messaging.subscribeToMessages(conversationID, (m) => {
+      // Avoid duplicating our own optimistic insert.
+      setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
+    });
+    return unsub;
+  }, [conversationID, currentUser, messaging]);
+
   const send = async (text?: string) => {
     if (!currentUser || sendingRef.current) return;
     const content = (text ?? input).trim();
@@ -27,7 +37,7 @@ export function useChat(conversationID: string) {
     setInput('');
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     const msg = await messaging.sendMessage(content, conversationID, currentUser.id);
-    setMessages((prev) => [...prev, msg]);
+    setMessages((prev) => (prev.some((x) => x.id === msg.id) ? prev : [...prev, msg]));
     sendingRef.current = false;
   };
 
