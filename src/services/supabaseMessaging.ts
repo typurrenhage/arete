@@ -4,18 +4,29 @@ import { supabase } from './supabase';
 
 export class SupabaseMessaging implements MessagingService {
   async fetchConversations(userID: string): Promise<Conversation[]> {
-    // Conversations the user is part of, joined via matches.
-    const { data, error } = await supabase
-      .from('matches')
-      .select('user_a_id, user_b_id, conversation_id, conversations(*)')
-      .or(`user_a_id.eq.${userID},user_b_id.eq.${userID}`);
-    if (error) throw error;
-    if (!data) return [];
+    const [matchesRes, blocksRes] = await Promise.all([
+      supabase
+        .from('matches')
+        .select('user_a_id, user_b_id, conversation_id, conversations(*)')
+        .or(`user_a_id.eq.${userID},user_b_id.eq.${userID}`),
+      supabase.from('blocks').select('blocker_id, blocked_id'),
+    ]);
 
-    return data
+    if (matchesRes.error) throw matchesRes.error;
+    if (blocksRes.error) throw blocksRes.error;
+
+    const blockedIDs = new Set<string>();
+    for (const row of blocksRes.data ?? []) {
+      if (row.blocker_id === userID) blockedIDs.add(row.blocked_id);
+      if (row.blocked_id === userID) blockedIDs.add(row.blocker_id);
+    }
+
+    return (matchesRes.data ?? [])
       .map((row: any): Conversation | null => {
         const c = row.conversations;
         if (!c) return null;
+        const partnerID = row.user_a_id === userID ? row.user_b_id : row.user_a_id;
+        if (blockedIDs.has(partnerID)) return null;
         return {
           id: c.id,
           participantIDs: [row.user_a_id, row.user_b_id],

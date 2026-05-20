@@ -1,7 +1,8 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { DiscoverCard } from '@/src/features/discover/DiscoverCard';
 import type { User } from '@/src/models/types';
@@ -11,20 +12,18 @@ import { supabase } from '@/src/services/supabase';
 
 export default function PublicProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { allUsers } = useServices();
+  const router = useRouter();
+  const { allUsers, moderation, currentUser } = useServices();
   const [user, setUser] = useState<User | null>(null);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     if (!id) return;
-    // Try the cached profiles list first — usually a hit since allUsers is refreshed on
-    // sign-in and on each new match.
     const cached = allUsers.find((u) => u.id === id);
     if (cached) {
       setUser(cached);
       return;
     }
-    // Fall back to a direct DB lookup so deep links to a profile still work.
     supabase
       .from('profiles')
       .select('*')
@@ -35,6 +34,34 @@ export default function PublicProfile() {
         else setNotFound(true);
       });
   }, [id, allUsers]);
+
+  const confirmBlock = () => {
+    if (!user) return;
+    Alert.alert(
+      `Block ${user.name}?`,
+      'They will no longer appear in your deck or conversations, and you won’t appear in theirs. Any existing match between you will be deleted.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Block',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await moderation.blockUser(user.id);
+              router.replace('/(tabs)/connections');
+            } catch (e: any) {
+              Alert.alert('Could not block', e?.message ?? 'Try again.');
+            }
+          },
+        },
+      ],
+    );
+  };
+
+  const openReport = () => {
+    if (!user) return;
+    router.push(`/report/${user.id}` as never);
+  };
 
   if (notFound) {
     return (
@@ -59,6 +86,8 @@ export default function PublicProfile() {
     );
   }
 
+  const isSelf = currentUser?.id === user.id;
+
   return (
     <SafeAreaView style={styles.root}>
       <Stack.Screen options={{ title: user.name }} />
@@ -69,6 +98,14 @@ export default function PublicProfile() {
             <Text style={styles.section}>Looking for</Text>
             <Text style={styles.body}>{user.intent}</Text>
           </>
+        )}
+        {!isSelf && (
+          <View style={styles.modActions}>
+            <PrimaryButton title={`Block ${user.name}`} onPress={confirmBlock} variant="outlined" />
+            <Text style={styles.reportLink} onPress={openReport}>
+              Report this user
+            </Text>
+          </View>
         )}
       </ScrollView>
     </SafeAreaView>
@@ -83,4 +120,6 @@ const styles = StyleSheet.create({
   sub: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
   section: { ...Type.label(), color: Colors.textSecondary, marginTop: Spacing.sm },
   body: { ...Type.body(), color: Colors.textPrimary },
+  modActions: { marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
+  reportLink: { ...Type.micro(), color: Colors.accentSecondary, textDecorationLine: 'underline' },
 });

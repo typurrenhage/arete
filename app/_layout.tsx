@@ -29,6 +29,14 @@ export default function RootLayout() {
               headerTitle: 'Profile',
             }}
           />
+          <Stack.Screen
+            name="report/[id]"
+            options={{
+              headerShown: true,
+              headerStyle: { backgroundColor: '#0A0A0A' },
+              headerTintColor: '#FFFFFF',
+            }}
+          />
         </Stack>
         <StatusBar style="light" />
       </ServicesProvider>

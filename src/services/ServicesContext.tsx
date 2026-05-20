@@ -1,15 +1,18 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@/src/models/types';
-import type { AuthService, MatchingService, MessagingService } from './types';
+import type { AuthService, MatchingService, MessagingService, ModerationService } from './types';
 import { SupabaseAuth, rowToUser } from './supabaseAuth';
 import { SupabaseMatching } from './supabaseMatching';
 import { SupabaseMessaging } from './supabaseMessaging';
+import { SupabaseModeration } from './supabaseModeration';
+import { registerForPushNotifications } from './pushNotifications';
 import { supabase } from './supabase';
 
 interface ServicesValue {
   auth: AuthService;
   matching: MatchingService;
   messaging: MessagingService;
+  moderation: ModerationService;
   currentUser: User | null;
   setCurrentUser: (u: User | null) => void;
   authReady: boolean;
@@ -27,6 +30,7 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
   const authRef = useRef<SupabaseAuth>(new SupabaseAuth());
   const matchingRef = useRef<SupabaseMatching>(new SupabaseMatching());
   const messagingRef = useRef<SupabaseMessaging>(new SupabaseMessaging());
+  const moderationRef = useRef<SupabaseModeration>(new SupabaseModeration());
 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -74,11 +78,21 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Register for push notifications when the user signs in. No-op on simulator or if
+  // permission denied. Silent failure if EAS projectId isn't configured yet.
+  useEffect(() => {
+    if (!currentUser) return;
+    registerForPushNotifications(currentUser.id).catch((e) => {
+      console.warn('Push registration failed', e);
+    });
+  }, [currentUser]);
+
   const value = useMemo<ServicesValue>(
     () => ({
       auth: authRef.current,
       matching: matchingRef.current,
       messaging: messagingRef.current,
+      moderation: moderationRef.current,
       currentUser,
       setCurrentUser: (u) => {
         authRef.current.setCurrentUser(u);

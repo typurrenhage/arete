@@ -11,31 +11,35 @@ export class SupabaseMatching implements MatchingService {
   }
 
   async fetchCandidates(forUser: User): Promise<User[]> {
-    // 1. All active profiles except the user.
-    const { data: profiles, error: profErr } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('is_active', true)
-      .neq('id', forUser.id);
-    if (profErr) throw profErr;
-    if (!profiles) return [];
+    const [profilesRes, swipesRes, blocksRes] = await Promise.all([
+      supabase.from('profiles').select('*').eq('is_active', true).neq('id', forUser.id),
+      supabase
+        .from('swipes')
+        .select('target_id')
+        .eq('swiper_id', forUser.id)
+        .eq('action', 'like'),
+      supabase.from('blocks').select('blocker_id, blocked_id'),
+    ]);
 
-    // 2. Exclude only users the current user has right-swiped (action='like').
-    // Passed users (action='pass') re-appear so the deck doesn't run dry; the user can
-    // change their mind by right-swiping later, which upserts the existing swipe row.
-    const { data: swipes, error: swipeErr } = await supabase
-      .from('swipes')
-      .select('target_id')
-      .eq('swiper_id', forUser.id)
-      .eq('action', 'like');
-    if (swipeErr) throw swipeErr;
+    if (profilesRes.error) throw profilesRes.error;
+    if (swipesRes.error) throw swipesRes.error;
+    if (blocksRes.error) throw blocksRes.error;
 
-    const liked = new Set((swipes ?? []).map((s) => s.target_id));
+    const profiles = profilesRes.data ?? [];
+    const liked = new Set((swipesRes.data ?? []).map((s) => s.target_id));
+
+    // Compute users blocked in either direction. RLS only returns blocks where I'm a party,
+    // so the "other side" of each block is someone I should not see.
+    const blockedIDs = new Set<string>();
+    for (const row of blocksRes.data ?? []) {
+      if (row.blocker_id === forUser.id) blockedIDs.add(row.blocked_id);
+      if (row.blocked_id === forUser.id) blockedIDs.add(row.blocker_id);
+    }
+
     const candidates = profiles
-      .filter((p) => !liked.has(p.id))
+      .filter((p) => !liked.has(p.id) && !blockedIDs.has(p.id))
       .map(rowToUser);
 
-    // 3. Sort client-side by tag-overlap score (+5 for matching intent category).
     candidates.sort((a, b) => score(b, forUser) - score(a, forUser));
     return candidates;
   }

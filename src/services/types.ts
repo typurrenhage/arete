@@ -29,3 +29,20 @@ export interface MessagingService {
   // Subscribes to new messages in this conversation. Returns an unsubscribe function.
   subscribeToMessages(conversationID: string, onMessage: (m: Message) => void): () => void;
 }
+
+export interface ModerationService {
+  // Inserts a block row AND deletes any existing match/conversation between the two users.
+  // After this resolves, the blocked user no longer appears in deck or conversations.
+  blockUser(targetID: string): Promise<void>;
+
+  // Returns ids of users either I blocked OR who blocked me. Used to filter candidates
+  // and conversations client-side.
+  fetchBlockedUserIDs(): Promise<string[]>;
+
+  // Submits a report. Reports go to the `reports` table for manual review via the dashboard.
+  reportUser(
+    targetID: string,
+    category: 'spam' | 'inappropriate' | 'harassment' | 'fake' | 'other',
+    text: string,
+  ): Promise<void>;
+}
