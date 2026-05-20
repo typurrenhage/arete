@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
@@ -14,12 +14,25 @@ export default function Connections() {
   const [convs, setConvs] = useState<Conversation[]>([]);
   const [loaded, setLoaded] = useState(false);
 
+  const currentUserId = currentUser?.id;
+
   const load = useCallback(async () => {
-    if (!currentUser) return;
-    const c = await messaging.fetchConversations(currentUser.id);
+    if (!currentUserId) return;
+    const c = await messaging.fetchConversations(currentUserId);
     setConvs(c);
     setLoaded(true);
-  }, [messaging, currentUser]);
+  }, [messaging, currentUserId]);
+
+  // Keep latest handlers in refs so the realtime subscription doesn't tear down/rebuild
+  // every time `load` or `refreshAllUsers` change identity.
+  const loadRef = useRef(load);
+  const refreshAllUsersRef = useRef(refreshAllUsers);
+  useEffect(() => {
+    loadRef.current = load;
+  }, [load]);
+  useEffect(() => {
+    refreshAllUsersRef.current = refreshAllUsers;
+  }, [refreshAllUsers]);
 
   // Refetch when the tab gains focus.
   useFocusEffect(
@@ -31,25 +44,24 @@ export default function Connections() {
   // Realtime: listen for new matches involving the current user. RLS ensures we only
   // receive insert events for matches we're allowed to read (where we're user_a or user_b).
   // Refetch when one arrives so the new chat shows up live without needing to navigate.
+  // Dep on `currentUserId` only — handlers are called via refs to keep the subscription stable.
   useEffect(() => {
-    if (!currentUser) return;
+    if (!currentUserId) return;
     const channel = supabase
-      .channel(`matches-listen:${currentUser.id}`)
+      .channel(`matches-listen:${currentUserId}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'matches' },
         () => {
-          load();
-          // The partner is a real user whose profile we may not have cached; refresh the
-          // global user list so ConversationRow can find them.
-          refreshAllUsers();
+          loadRef.current();
+          refreshAllUsersRef.current();
         },
       )
       .subscribe();
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [currentUser, load, refreshAllUsers]);
+  }, [currentUserId]);
 
   if (!currentUser) return null;
 

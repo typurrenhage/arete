@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from '@/src/models/types';
 import type { AuthService, MatchingService, MessagingService, ModerationService } from './types';
 import { SupabaseAuth, rowToUser } from './supabaseAuth';
@@ -37,12 +37,12 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
   const [authUserID, setAuthUserID] = useState<string | null>(null);
   const [allUsers, setAllUsers] = useState<User[]>([]);
 
-  const refreshAllUsers = async () => {
+  const refreshAllUsers = useCallback(async () => {
     const { data } = await supabase.from('profiles').select('*').eq('is_active', true);
     if (data) {
       setAllUsers(data.map(rowToUser));
     }
-  };
+  }, []);
 
   useEffect(() => {
     (async () => {
