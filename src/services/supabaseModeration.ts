@@ -10,14 +10,10 @@ export class SupabaseModeration implements ModerationService {
   }
 
   async unblockUser(targetID: string): Promise<void> {
-    const { data: session } = await supabase.auth.getSession();
-    const me = session.session?.user?.id;
-    if (!me) throw new Error('Not signed in');
-    const { error } = await supabase
-      .from('blocks')
-      .delete()
-      .eq('blocker_id', me)
-      .eq('blocked_id', targetID);
+    // Uses an RPC so we can also clean up old swipes between the two parties — gives a
+    // clean slate for re-matching. Direct DELETE on blocks wouldn't be able to touch swipes
+    // (no DELETE policy for users on swipes by design).
+    const { error } = await supabase.rpc('unblock_user', { target: targetID });
     if (error) throw error;
   }
 
