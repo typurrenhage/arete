@@ -50,12 +50,12 @@ function Bullet({ icon, text }: { icon: string; text: string }) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg },
   top: { flex: 0.5 },
-  headline: { ...Type.headline(36), color: Colors.textPrimary, textAlign: 'center' },
-  sub: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center', marginTop: Spacing.xs },
+  headline: { ...Type.headline(36), color: Colors.ink, textAlign: 'center' },
+  sub: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center', marginTop: Spacing.xs },
   proof: { ...Type.micro(), color: Colors.accent, textAlign: 'center', marginTop: Spacing.sm },
   spacer: { flex: 1 },
   bullets: { gap: Spacing.sm },
   row: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   icon: { color: Colors.accent, width: 20, ...Type.body(15) },
-  bulletText: { color: Colors.textPrimary, ...Type.body(15), flex: 1 },
+  bulletText: { color: Colors.ink, ...Type.body(15), flex: 1 },
 });

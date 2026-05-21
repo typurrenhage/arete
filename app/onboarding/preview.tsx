@@ -82,8 +82,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingBottom: Spacing.lg,
   },
-  helper: { ...Type.micro(), color: Colors.textSecondary, textAlign: 'center', marginVertical: Spacing.sm },
+  helper: { ...Type.micro(), color: Colors.inkSoft, textAlign: 'center', marginVertical: Spacing.sm },
   cardWrap: {},
   cue: { ...Type.micro(), color: Colors.accent, textAlign: 'center', marginTop: Spacing.sm },
-  error: { ...Type.micro(), color: Colors.accentSecondary, textAlign: 'center', marginTop: Spacing.sm },
+  error: { ...Type.micro(), color: Colors.warning, textAlign: 'center', marginTop: Spacing.sm },
 });

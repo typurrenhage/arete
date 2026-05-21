@@ -8,7 +8,7 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: Colors.accent,
-        tabBarInactiveTintColor: Colors.textSecondary,
+        tabBarInactiveTintColor: Colors.inkSoft,
         tabBarStyle: { backgroundColor: Colors.surface, borderTopColor: Colors.surface2 },
       }}>
       <Tabs.Screen

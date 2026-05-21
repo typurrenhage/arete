@@ -52,7 +52,7 @@ export default function Tags() {
             onChangeText={setInput}
             onSubmitEditing={() => addTag(input)}
             placeholder="Add a tag"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={Colors.inkSoft}
             style={styles.input}
             returnKeyType="done"
           />
@@ -92,15 +92,15 @@ export default function Tags() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm },
   scrollPad: { paddingBottom: Spacing.lg, gap: Spacing.xs },
-  title: { ...Type.headline(), color: Colors.textPrimary, marginTop: Spacing.sm },
-  micro: { ...Type.micro(), color: Colors.textSecondary },
+  title: { ...Type.headline(), color: Colors.ink, marginTop: Spacing.sm },
+  micro: { ...Type.micro(), color: Colors.inkSoft },
   inputRow: {
     flexDirection: 'row', alignItems: 'center',
     backgroundColor: Colors.surface, borderRadius: Radius.input,
     paddingHorizontal: 14, marginTop: Spacing.sm,
   },
-  input: { flex: 1, ...Type.body(), color: Colors.textPrimary, paddingVertical: 14 },
+  input: { flex: 1, ...Type.body(), color: Colors.ink, paddingVertical: 14 },
   addBtn: { ...Type.label(), color: Colors.accent, paddingHorizontal: 8 },
-  counter: { ...Type.micro(), color: Colors.textSecondary, marginTop: Spacing.xs },
+  counter: { ...Type.micro(), color: Colors.inkSoft, marginTop: Spacing.xs },
   affirmation: { ...Type.micro(), color: Colors.success, marginTop: Spacing.xs },
 });

@@ -110,8 +110,8 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   scroll: { padding: Spacing.sm, gap: Spacing.sm },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md, gap: Spacing.sm },
-  title: { ...Type.headline(22), color: Colors.textPrimary },
-  sub: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
+  title: { ...Type.headline(22), color: Colors.ink },
+  sub: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
   modActions: { marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
-  reportLink: { ...Type.micro(), color: Colors.accentSecondary, textDecorationLine: 'underline' },
+  reportLink: { ...Type.micro(), color: Colors.warning, textDecorationLine: 'underline' },
 });

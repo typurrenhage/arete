@@ -36,9 +36,9 @@ export function MatchLimitView({ pendingCount = 0 }: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md, gap: Spacing.sm },
   lock: { fontSize: 60 },
-  title: { ...Type.headline(24), color: Colors.textPrimary },
-  body: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
+  title: { ...Type.headline(24), color: Colors.ink },
+  body: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
   pending: { ...Type.body(14), color: Colors.accent, textAlign: 'center' },
-  micro: { ...Type.micro(), color: Colors.textSecondary },
+  micro: { ...Type.micro(), color: Colors.inkSoft },
   timer: { ...Type.headline(28), color: Colors.accent, fontVariant: ['tabular-nums'] },
 });

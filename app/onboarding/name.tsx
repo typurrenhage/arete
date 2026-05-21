@@ -69,7 +69,7 @@ export default function Name() {
           value={state.name}
           onChangeText={(t) => update({ name: t.slice(0, ProfileConfig.maxNameLength) })}
           placeholder="First name"
-          placeholderTextColor={Colors.textSecondary}
+          placeholderTextColor={Colors.inkSoft}
           style={styles.input}
           returnKeyType="done"
           onSubmitEditing={Keyboard.dismiss}
@@ -86,9 +86,9 @@ const SLOT_GAP = 8;
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg },
   scroll: { paddingBottom: Spacing.lg },
-  title: { ...Type.headline(), color: Colors.textPrimary, marginTop: Spacing.md },
+  title: { ...Type.headline(), color: Colors.ink, marginTop: Spacing.md },
   photoSection: { marginTop: Spacing.md, gap: Spacing.xs },
-  sectionLabel: { ...Type.label(), color: Colors.textSecondary },
+  sectionLabel: { ...Type.label(), color: Colors.inkSoft },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -122,10 +122,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   removeBadgeText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700', lineHeight: 18 },
-  micro: { ...Type.micro(), color: Colors.textSecondary, marginTop: 4 },
+  micro: { ...Type.micro(), color: Colors.inkSoft, marginTop: 4 },
   input: {
     ...Type.body(),
-    color: Colors.textPrimary,
+    color: Colors.ink,
     backgroundColor: Colors.surface,
     borderRadius: Radius.input,
     padding: 14,

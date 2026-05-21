@@ -136,7 +136,7 @@ export default function EditProfile() {
             value={name}
             onChangeText={(t) => setName(t.slice(0, ProfileConfig.maxNameLength))}
             placeholder="First name"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={Colors.inkSoft}
             style={styles.input}
             returnKeyType="done"
             onSubmitEditing={Keyboard.dismiss}
@@ -149,7 +149,7 @@ export default function EditProfile() {
               onChangeText={setTagInput}
               onSubmitEditing={() => addTag(tagInput)}
               placeholder="Add a tag"
-              placeholderTextColor={Colors.textSecondary}
+              placeholderTextColor={Colors.inkSoft}
               style={styles.tagInput}
               returnKeyType="done"
             />
@@ -172,7 +172,7 @@ export default function EditProfile() {
             value={bio}
             onChangeText={(t) => setBio(t.slice(0, ProfileConfig.maxBioLength))}
             placeholder="Who are you and what are you working on?"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={Colors.inkSoft}
             style={[styles.input, { minHeight: 160 }]}
             multiline
             textAlignVertical="top"
@@ -202,9 +202,9 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   header: { flexDirection: 'row', alignItems: 'center', padding: Spacing.sm, justifyContent: 'space-between' },
   headerBtn: { ...Type.label(), color: Colors.accent, width: 60 },
-  headerTitle: { ...Type.headline(18), color: Colors.textPrimary },
+  headerTitle: { ...Type.headline(18), color: Colors.ink },
   scroll: { paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg, gap: Spacing.xs },
-  section: { ...Type.label(), color: Colors.textSecondary, marginTop: Spacing.sm },
+  section: { ...Type.label(), color: Colors.inkSoft, marginTop: Spacing.sm },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: SLOT_GAP },
   slot: {
     width: `${(100 - 3 * 2) / 4}%`,
@@ -224,15 +224,15 @@ const styles = StyleSheet.create({
   },
   removeBadgeText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700', lineHeight: 18 },
   input: {
-    ...Type.body(), color: Colors.textPrimary,
+    ...Type.body(), color: Colors.ink,
     backgroundColor: Colors.surface, borderRadius: Radius.input, padding: 14,
   },
   inputRow: {
     flexDirection: 'row', alignItems: 'center',
     backgroundColor: Colors.surface, borderRadius: Radius.input, paddingHorizontal: 14,
   },
-  tagInput: { flex: 1, ...Type.body(), color: Colors.textPrimary, paddingVertical: 14 },
+  tagInput: { flex: 1, ...Type.body(), color: Colors.ink, paddingVertical: 14 },
   addBtn: { ...Type.label(), color: Colors.accent, paddingHorizontal: 8 },
-  micro: { ...Type.micro(), color: Colors.textSecondary },
-  error: { ...Type.micro(), color: Colors.accentSecondary, textAlign: 'center', marginTop: Spacing.sm },
+  micro: { ...Type.micro(), color: Colors.inkSoft },
+  error: { ...Type.micro(), color: Colors.warning, textAlign: 'center', marginTop: Spacing.sm },
 });

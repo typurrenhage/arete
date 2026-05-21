@@ -75,7 +75,7 @@ export default function ReportUser() {
             value={text}
             onChangeText={(t) => setText(t.slice(0, 500))}
             placeholder="Add context to help us review the report"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={Colors.inkSoft}
             style={styles.input}
             multiline
             textAlignVertical="top"
@@ -95,7 +95,7 @@ export default function ReportUser() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   scroll: { padding: Spacing.sm, gap: Spacing.xs },
-  section: { ...Type.label(), color: Colors.textSecondary, marginTop: Spacing.sm },
+  section: { ...Type.label(), color: Colors.inkSoft, marginTop: Spacing.sm },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -105,12 +105,12 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: 'transparent',
   },
-  cardSelected: { backgroundColor: 'rgba(108, 99, 255, 0.2)', borderColor: Colors.accent },
-  cardLabel: { ...Type.body(), color: Colors.textPrimary, flex: 1 },
+  cardSelected: { backgroundColor: 'rgba(255, 106, 26, 0.10)', borderColor: Colors.accent },
+  cardLabel: { ...Type.body(), color: Colors.ink, flex: 1 },
   check: { color: Colors.accent, fontSize: 18, fontWeight: '700' },
   input: {
     ...Type.body(),
-    color: Colors.textPrimary,
+    color: Colors.ink,
     backgroundColor: Colors.surface,
     borderRadius: Radius.input,
     padding: 14,

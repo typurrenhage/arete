@@ -31,7 +31,7 @@ export function Avatar({ name, size = 44, imageURL }: Props) {
 
 const styles = StyleSheet.create({
   wrap: {
-    backgroundColor: 'rgba(108, 99, 255, 0.25)',
+    backgroundColor: 'rgba(255, 106, 26, 0.10)',
     alignItems: 'center',
     justifyContent: 'center',
   },

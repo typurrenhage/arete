@@ -80,7 +80,7 @@ export default function ChatScreen() {
             value={chat.input}
             onChangeText={chat.setInput}
             placeholder="Message…"
-            placeholderTextColor={Colors.textSecondary}
+            placeholderTextColor={Colors.inkSoft}
             style={styles.input}
             multiline
           />
@@ -88,7 +88,7 @@ export default function ChatScreen() {
             onPress={() => chat.send()}
             disabled={chat.input.trim().length === 0}
             style={styles.sendBtn}>
-            <Text style={[styles.sendIcon, chat.input.trim().length === 0 && { color: Colors.textSecondary }]}>
+            <Text style={[styles.sendIcon, chat.input.trim().length === 0 && { color: Colors.inkSoft }]}>
               ↑
             </Text>
           </Pressable>
@@ -117,10 +117,10 @@ const styles = StyleSheet.create({
   bubble: { maxWidth: '75%', paddingHorizontal: Spacing.sm, paddingVertical: 10, borderRadius: 16 },
   bubbleMe: { backgroundColor: Colors.accent },
   bubbleThem: { backgroundColor: Colors.surface },
-  bubbleText: { ...Type.body(), color: Colors.textPrimary },
+  bubbleText: { ...Type.body(), color: Colors.ink },
   prompts: { padding: Spacing.xs, gap: Spacing.xs },
   promptChip: {
-    backgroundColor: 'rgba(108, 99, 255, 0.1)',
+    backgroundColor: 'rgba(255, 106, 26, 0.10)',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: Radius.chip,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     maxHeight: 120,
     backgroundColor: Colors.surface,
     borderRadius: Radius.input,
-    color: Colors.textPrimary,
+    color: Colors.ink,
     paddingHorizontal: 12,
     paddingVertical: 10,
     ...Type.body(),
@@ -148,5 +148,5 @@ const styles = StyleSheet.create({
   sendBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   sendIcon: { color: Colors.accent, fontSize: 28, fontWeight: '700' },
   headerTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  headerTitleText: { ...Type.label(), color: Colors.textPrimary, fontSize: 17 },
+  headerTitleText: { ...Type.label(), color: Colors.ink, fontSize: 17 },
 });

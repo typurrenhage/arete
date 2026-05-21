@@ -97,10 +97,10 @@ export default function Connections() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm },
-  title: { ...Type.headline(32), color: Colors.textPrimary, marginTop: Spacing.sm, marginBottom: Spacing.sm },
+  title: { ...Type.headline(32), color: Colors.ink, marginTop: Spacing.sm, marginBottom: Spacing.sm },
   list: { paddingBottom: Spacing.lg },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   emptyIcon: { fontSize: 60 },
-  emptyTitle: { ...Type.headline(22), color: Colors.textPrimary },
-  emptySub: { ...Type.body(), color: Colors.textSecondary },
+  emptyTitle: { ...Type.headline(22), color: Colors.ink },
+  emptySub: { ...Type.body(), color: Colors.inkSoft },
 });

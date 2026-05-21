@@ -108,8 +108,8 @@ export default function BlockedUsers() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md, gap: Spacing.xs },
-  emptyTitle: { ...Type.headline(22), color: Colors.textPrimary },
-  emptySub: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
+  emptyTitle: { ...Type.headline(22), color: Colors.ink },
+  emptySub: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
   list: { padding: Spacing.sm, gap: Spacing.xs },
   row: {
     flexDirection: 'row',
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   identity: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-  name: { ...Type.label(), color: Colors.textPrimary, fontSize: 16 },
+  name: { ...Type.label(), color: Colors.ink, fontSize: 16 },
   unblockBtn: {
     borderWidth: 1.5,
     borderColor: Colors.accent,

@@ -23,7 +23,7 @@ export default function Bio() {
           value={state.bio}
           onChangeText={(t) => update({ bio: t.slice(0, ProfileConfig.maxBioLength) })}
           placeholder="e.g., I'm a designer turned founder building a mental health app…"
-          placeholderTextColor={Colors.textSecondary}
+          placeholderTextColor={Colors.inkSoft}
           style={styles.input}
           multiline
           textAlignVertical="top"
@@ -33,7 +33,7 @@ export default function Bio() {
             <Text style={styles.warn}>Minimum {ProfileConfig.minBioLength} characters</Text>
           )}
           <View style={{ flex: 1 }} />
-          <Text style={[styles.micro, remaining < 50 && { color: Colors.accentSecondary }]}>{remaining}</Text>
+          <Text style={[styles.micro, remaining < 50 && { color: Colors.warning }]}>{remaining}</Text>
         </View>
         <Text style={styles.micro}>This is your hook. What would make someone want to match with you?</Text>
         <View style={styles.spacer} />
@@ -45,15 +45,15 @@ export default function Bio() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.lg },
-  title: { ...Type.headline(), color: Colors.textPrimary, marginTop: Spacing.sm },
-  urgent: { ...Type.micro(), color: Colors.accentSecondary, marginTop: Spacing.xs },
+  title: { ...Type.headline(), color: Colors.ink, marginTop: Spacing.sm },
+  urgent: { ...Type.micro(), color: Colors.warning, marginTop: Spacing.xs },
   input: {
-    ...Type.body(), color: Colors.textPrimary,
+    ...Type.body(), color: Colors.ink,
     backgroundColor: Colors.surface, borderRadius: Radius.input,
     padding: 14, minHeight: 180, marginTop: Spacing.sm,
   },
   row: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
-  warn: { ...Type.micro(), color: Colors.accentSecondary },
-  micro: { ...Type.micro(), color: Colors.textSecondary, marginTop: 4 },
+  warn: { ...Type.micro(), color: Colors.warning },
+  micro: { ...Type.micro(), color: Colors.inkSoft, marginTop: 4 },
   spacer: { flex: 1 },
 });

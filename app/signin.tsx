@@ -78,7 +78,7 @@ export default function SignIn() {
                 value={email}
                 onChangeText={setEmail}
                 placeholder="you@example.com"
-                placeholderTextColor={Colors.textSecondary}
+                placeholderTextColor={Colors.inkSoft}
                 autoCapitalize="none"
                 autoCorrect={false}
                 keyboardType="email-address"
@@ -95,7 +95,7 @@ export default function SignIn() {
                 value={code}
                 onChangeText={(t) => setCode(t.replace(/[^0-9]/g, '').slice(0, 10))}
                 placeholder="Code from email"
-                placeholderTextColor={Colors.textSecondary}
+                placeholderTextColor={Colors.inkSoft}
                 keyboardType="number-pad"
                 style={styles.input}
                 returnKeyType="done"
@@ -125,14 +125,14 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   content: { flex: 1, padding: Spacing.md, justifyContent: 'center', gap: Spacing.sm },
-  title: { ...Type.headline(32), color: Colors.textPrimary, textAlign: 'center' },
-  subtitle: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center', marginBottom: Spacing.md },
+  title: { ...Type.headline(32), color: Colors.ink, textAlign: 'center' },
+  subtitle: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center', marginBottom: Spacing.md },
   input: {
     ...Type.body(),
-    color: Colors.textPrimary,
+    color: Colors.ink,
     backgroundColor: Colors.surface,
     borderRadius: Radius.input,
     padding: 14,
   },
-  error: { ...Type.micro(), color: Colors.accentSecondary },
+  error: { ...Type.micro(), color: Colors.warning },
 });

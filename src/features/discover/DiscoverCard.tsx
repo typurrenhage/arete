@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     width: '50%',
   },
   body: { padding: Spacing.sm, gap: Spacing.xs },
-  name: { ...Type.headline(22), color: Colors.textPrimary },
-  bio: { ...Type.body(14), color: Colors.textSecondary },
-  more: { ...Type.micro(), color: Colors.textSecondary, alignSelf: 'center' },
+  name: { ...Type.headline(22), color: Colors.ink },
+  bio: { ...Type.body(14), color: Colors.inkSoft },
+  more: { ...Type.micro(), color: Colors.inkSoft, alignSelf: 'center' },
 });

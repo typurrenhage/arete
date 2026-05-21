@@ -81,7 +81,7 @@ export default function Profile() {
           />
           <PrimaryButton title="Sign out" onPress={confirmSignOut} variant="outlined" />
           {deleting ? (
-            <ActivityIndicator color={Colors.accentSecondary} />
+            <ActivityIndicator color={Colors.warning} />
           ) : (
             <Pressable onPress={confirmDelete} hitSlop={8}>
               <Text style={styles.deleteLink}>Delete account</Text>
@@ -107,12 +107,12 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.md, alignItems: 'center', gap: Spacing.sm },
   headerRow: { flexDirection: 'row', alignItems: 'center', width: '100%', marginBottom: Spacing.xs },
   editLink: { ...Type.label(), color: Colors.accent },
-  name: { ...Type.headline(28), color: Colors.textPrimary, marginTop: Spacing.sm },
-  bio: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
+  name: { ...Type.headline(28), color: Colors.ink, marginTop: Spacing.sm },
+  bio: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: Spacing.lg, marginTop: Spacing.md },
   stat: { alignItems: 'center', gap: 4 },
-  statValue: { ...Type.headline(22), color: Colors.textPrimary },
-  statLabel: { ...Type.micro(), color: Colors.textSecondary },
+  statValue: { ...Type.headline(22), color: Colors.ink },
+  statLabel: { ...Type.micro(), color: Colors.inkSoft },
   footer: { width: '100%', marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
-  deleteLink: { ...Type.micro(), color: Colors.accentSecondary, textDecorationLine: 'underline' },
+  deleteLink: { ...Type.micro(), color: Colors.warning, textDecorationLine: 'underline' },
 });

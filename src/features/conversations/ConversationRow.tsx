@@ -27,7 +27,7 @@ export function ConversationRow({ conversation, partner }: Props) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingVertical: 10, paddingHorizontal: Spacing.sm, backgroundColor: Colors.surface, borderRadius: 12, marginBottom: 8 },
   text: { flex: 1 },
-  name: { ...Type.label(), color: Colors.textPrimary },
-  last: { ...Type.body(14), color: Colors.textSecondary, marginTop: 2 },
-  time: { ...Type.micro(), color: Colors.textSecondary },
+  name: { ...Type.label(), color: Colors.ink },
+  last: { ...Type.body(14), color: Colors.inkSoft, marginTop: 2 },
+  time: { ...Type.micro(), color: Colors.inkSoft },
 });

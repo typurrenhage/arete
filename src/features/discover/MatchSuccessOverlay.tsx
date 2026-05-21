@@ -41,8 +41,8 @@ export function MatchSuccessOverlay({ match, allUsers, currentUserID, onDismiss 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.85)', alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
   content: { width: '100%', gap: Spacing.sm, alignItems: 'center' },
-  title: { ...Type.headline(32), color: Colors.textPrimary, textAlign: 'center' },
+  title: { ...Type.headline(32), color: Colors.ink, textAlign: 'center' },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginTop: Spacing.sm },
-  heart: { color: Colors.accentSecondary, fontSize: 32 },
-  sub: { ...Type.headline(20), color: Colors.textPrimary, textAlign: 'center', marginTop: Spacing.sm },
+  heart: { color: Colors.warning, fontSize: 32 },
+  sub: { ...Type.headline(20), color: Colors.ink, textAlign: 'center', marginTop: Spacing.sm },
 });

@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   filled: { backgroundColor: Colors.accent },
-  filledDisabled: { backgroundColor: Colors.textSecondary },
+  filledDisabled: { backgroundColor: Colors.inkSoft },
   outlined: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,

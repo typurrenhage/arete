@@ -71,7 +71,7 @@ export default function DiscoverScreen() {
           <View style={styles.actions}>
             <CircleBtn
               icon="×"
-              color={Colors.accentSecondary}
+              color={Colors.warning}
               onPress={() => {
                 Haptics.impactAsync();
                 d.swipeLeft();
@@ -119,7 +119,7 @@ function CircleBtn({
       onPress={onPress}
       disabled={disabled}
       style={[styles.circle, { shadowColor: color }, disabled && styles.circleDisabled]}>
-      <Text style={[styles.circleIcon, { color: disabled ? Colors.textSecondary : color }]}>
+      <Text style={[styles.circleIcon, { color: disabled ? Colors.inkSoft : color }]}>
         {icon}
       </Text>
     </Pressable>
@@ -134,10 +134,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingTop: Spacing.sm,
   },
-  title: { ...Type.headline(24), color: Colors.textPrimary, flex: 1 },
-  counter: { ...Type.label(), color: Colors.textSecondary },
+  title: { ...Type.headline(24), color: Colors.ink, flex: 1 },
+  counter: { ...Type.label(), color: Colors.inkSoft },
   capBanner: {
-    backgroundColor: 'rgba(108, 99, 255, 0.15)',
+    backgroundColor: 'rgba(255, 106, 26, 0.10)',
     marginHorizontal: Spacing.sm,
     marginTop: Spacing.xs,
     paddingHorizontal: 12,
@@ -146,10 +146,10 @@ const styles = StyleSheet.create({
   },
   capBannerText: { ...Type.micro(), color: Colors.accent, textAlign: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
-  empty: { ...Type.headline(22), color: Colors.textPrimary },
+  empty: { ...Type.headline(22), color: Colors.ink },
   emptySub: {
     ...Type.body(),
-    color: Colors.textSecondary,
+    color: Colors.inkSoft,
     textAlign: 'center',
     marginTop: Spacing.sm,
   },
