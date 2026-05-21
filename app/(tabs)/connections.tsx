@@ -67,11 +67,10 @@ export default function Connections() {
 
   return (
     <SafeAreaView style={styles.root}>
-      <Text style={styles.title}>Connections</Text>
+      <Text style={styles.title}>Friends</Text>
       {loaded && convs.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyIcon}>💬</Text>
-          <Text style={styles.emptyTitle}>No connections yet</Text>
+          <Text style={styles.emptyTitle}>No friends yet</Text>
           <Text style={styles.emptySub}>Start swiping to find your people.</Text>
         </View>
       ) : (
@@ -100,7 +99,6 @@ const styles = StyleSheet.create({
   title: { ...Type.headline(32), color: Colors.ink, marginTop: Spacing.sm, marginBottom: Spacing.sm },
   list: { paddingBottom: Spacing.lg },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
-  emptyIcon: { fontSize: 60 },
   emptyTitle: { ...Type.headline(22), color: Colors.ink },
   emptySub: { ...Type.body(), color: Colors.inkSoft },
 });
