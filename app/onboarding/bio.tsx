@@ -16,7 +16,7 @@ export default function Bio() {
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <SafeAreaView style={styles.root}>
-        <OnboardingProgress step={4} />
+        <OnboardingProgress step={3} />
         <Text style={styles.title}>Who are you and what are you working on?</Text>
         <Text style={styles.urgent}>This is the part most people skip. Don&apos;t.</Text>
         <TextInput

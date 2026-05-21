@@ -55,7 +55,7 @@ export default function Preview() {
 
   return (
     <SafeAreaView style={styles.root}>
-      <OnboardingProgress step={5} />
+      <OnboardingProgress step={4} />
       <Text style={styles.helper}>This is how you&apos;ll appear to others</Text>
       <View style={styles.cardWrap}>
         <DiscoverCard user={previewUser} />

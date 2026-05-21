@@ -83,7 +83,7 @@ export default function Tags() {
         </FlowWrap>
 
         <View style={{ height: Spacing.lg }} />
-        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/intent')} disabled={!isValid} />
+        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/bio' as never)} disabled={!isValid} />
       </ScrollView>
     </SafeAreaView>
   );
