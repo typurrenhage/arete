@@ -4,12 +4,13 @@ import { Colors, Radius, Type } from '@/src/constants/theme';
 interface Props {
   tag: string;
   onRemove?: () => void;
+  shared?: boolean;
 }
 
-export function TagChip({ tag, onRemove }: Props) {
+export function TagChip({ tag, onRemove, shared = false }: Props) {
   return (
-    <View style={styles.chip}>
-      <Text style={styles.tag}>{tag}</Text>
+    <View style={[styles.chip, shared && styles.chipShared]}>
+      <Text style={[styles.tag, shared && styles.tagShared]}>{tag}</Text>
       {onRemove && (
         <Pressable onPress={onRemove} hitSlop={6} style={styles.removeBtn}>
           <Text style={styles.removeTxt}>×</Text>
@@ -29,7 +30,11 @@ const styles = StyleSheet.create({
     borderRadius: Radius.chip,
     gap: 4,
   },
+  chipShared: {
+    backgroundColor: 'rgba(255, 106, 26, 0.10)',
+  },
   tag: { ...Type.micro(), color: Colors.ink },
+  tagShared: { color: Colors.warning },
   removeBtn: { marginLeft: 2 },
   removeTxt: { color: Colors.inkSoft, fontSize: 14, fontWeight: '700' },
 });
