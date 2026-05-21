@@ -6,8 +6,7 @@ import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { TagChip } from '@/src/components/TagChip';
-import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
-import { IntentCategoryIcons, IntentCategoryLabels } from '@/src/models/types';
+import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { useServices } from '@/src/services/ServicesContext';
 import { supabase } from '@/src/services/supabase';
 
@@ -64,11 +63,6 @@ export default function Profile() {
         </View>
         <Avatar name={currentUser.name} size={100} imageURL={currentUser.profileImageURLs[0] ?? null} />
         <Text style={styles.name}>{currentUser.name}</Text>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>
-            {IntentCategoryIcons[currentUser.intentCategory]} {IntentCategoryLabels[currentUser.intentCategory]}
-          </Text>
-        </View>
         <Text style={styles.bio}>{currentUser.bio}</Text>
         <FlowWrap>
           {currentUser.tags.map((t) => (
@@ -114,8 +108,6 @@ const styles = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', width: '100%', marginBottom: Spacing.xs },
   editLink: { ...Type.label(), color: Colors.accent },
   name: { ...Type.headline(28), color: Colors.textPrimary, marginTop: Spacing.sm },
-  badge: { backgroundColor: 'rgba(108, 99, 255, 0.15)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.chip },
-  badgeText: { ...Type.micro(), color: Colors.accent },
   bio: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: Spacing.lg, marginTop: Spacing.md },
   stat: { alignItems: 'center', gap: 4 },

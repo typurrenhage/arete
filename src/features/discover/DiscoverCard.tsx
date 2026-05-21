@@ -4,7 +4,7 @@ import { Avatar } from '@/src/components/Avatar';
 import { FlowWrap } from '@/src/components/FlowWrap';
 import { TagChip } from '@/src/components/TagChip';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
-import { IntentCategoryLabels, type User } from '@/src/models/types';
+import { type User } from '@/src/models/types';
 
 interface Props {
   user: User;
@@ -50,12 +50,7 @@ export function DiscoverCard({ user }: Props) {
         )}
       </View>
       <View style={styles.body}>
-        <View style={styles.header}>
-          <Text style={styles.name}>{user.name}</Text>
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{IntentCategoryLabels[user.intentCategory]}</Text>
-          </View>
-        </View>
+        <Text style={styles.name}>{user.name}</Text>
         <Text style={styles.bio} numberOfLines={3}>
           {user.bio}
         </Text>
@@ -107,15 +102,7 @@ const styles = StyleSheet.create({
     width: '50%',
   },
   body: { padding: Spacing.sm, gap: Spacing.xs },
-  header: { flexDirection: 'row', alignItems: 'center' },
-  name: { ...Type.headline(22), color: Colors.textPrimary, flex: 1 },
-  badge: {
-    backgroundColor: 'rgba(108, 99, 255, 0.15)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: Radius.chip,
-  },
-  badgeText: { ...Type.micro(), color: Colors.accent },
+  name: { ...Type.headline(22), color: Colors.textPrimary },
   bio: { ...Type.body(14), color: Colors.textSecondary },
   more: { ...Type.micro(), color: Colors.textSecondary, alignSelf: 'center' },
 });

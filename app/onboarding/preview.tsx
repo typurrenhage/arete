@@ -24,8 +24,6 @@ export default function Preview() {
     profileImageURLs: state.profileImageURLs,
     bio: state.bio,
     tags: state.tags,
-    intent: state.intent,
-    intentCategory: state.intentCategory ?? 'justChat',
     weeklyMatchCount: 0,
     matchedUserIDs: [],
     passedUserIDs: [],

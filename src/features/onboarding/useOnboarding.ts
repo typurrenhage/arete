@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useState } from 'react';
-import type { IntentCategory } from '@/src/models/types';
 
 const KEY = 'onboarding_v1';
 
@@ -8,8 +7,6 @@ export interface OnboardingState {
   name: string;
   profileImageURLs: string[];
   tags: string[];
-  intentCategory: IntentCategory | null;
-  intent: string;
   bio: string;
 }
 
@@ -17,8 +14,6 @@ const initial: OnboardingState = {
   name: '',
   profileImageURLs: [],
   tags: [],
-  intentCategory: null,
-  intent: '',
   bio: '',
 };
 

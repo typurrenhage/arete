@@ -93,12 +93,6 @@ export default function PublicProfile() {
       <Stack.Screen options={{ title: user.name }} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <DiscoverCard user={user} />
-        {user.intent.length > 0 && (
-          <>
-            <Text style={styles.section}>Looking for</Text>
-            <Text style={styles.body}>{user.intent}</Text>
-          </>
-        )}
         {!isSelf && (
           <View style={styles.modActions}>
             <PrimaryButton title={`Block ${user.name}`} onPress={confirmBlock} variant="outlined" />
@@ -118,8 +112,6 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md, gap: Spacing.sm },
   title: { ...Type.headline(22), color: Colors.textPrimary },
   sub: { ...Type.body(), color: Colors.textSecondary, textAlign: 'center' },
-  section: { ...Type.label(), color: Colors.textSecondary, marginTop: Spacing.sm },
-  body: { ...Type.body(), color: Colors.textPrimary },
   modActions: { marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
   reportLink: { ...Type.micro(), color: Colors.accentSecondary, textDecorationLine: 'underline' },
 });

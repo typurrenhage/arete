@@ -1,46 +1,9 @@
-export type IntentCategory =
-  | 'cofounder'
-  | 'brainstorm'
-  | 'accountability'
-  | 'justChat'
-  | 'friends'
-  | 'collaboration';
-
-export const IntentCategoryLabels: Record<IntentCategory, string> = {
-  cofounder: 'Looking for a Cofounder',
-  brainstorm: 'Brainstorming Partner',
-  accountability: 'Accountability Partner',
-  justChat: 'Just Chatting',
-  friends: 'High-Performing Friends',
-  collaboration: 'Collaboration',
-};
-
-export const IntentCategoryIcons: Record<IntentCategory, string> = {
-  cofounder: '🚀',
-  brainstorm: '💡',
-  accountability: '🎯',
-  justChat: '💬',
-  friends: '⚡',
-  collaboration: '🤝',
-};
-
-export const ALL_INTENT_CATEGORIES: IntentCategory[] = [
-  'cofounder',
-  'brainstorm',
-  'accountability',
-  'friends',
-  'collaboration',
-  'justChat',
-];
-
 export interface User {
   id: string;
   name: string;
   profileImageURLs: string[];
   bio: string;
   tags: string[];
-  intent: string;
-  intentCategory: IntentCategory;
   weeklyMatchCount: number;
   matchedUserIDs: string[];
   passedUserIDs: string[];

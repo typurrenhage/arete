@@ -9,7 +9,6 @@ export const ProfileConfig = {
   minTags: 3,
   maxBioLength: 300,
   minBioLength: 50,
-  maxIntentLength: 200,
   maxNameLength: 30,
   maxPhotos: 10,
 } as const;

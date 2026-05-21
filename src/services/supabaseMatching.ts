@@ -71,7 +71,5 @@ export class SupabaseMatching implements MatchingService {
 
 function score(candidate: User, current: User): number {
   const shared = candidate.tags.filter((t) => current.tags.includes(t)).length;
-  let s = shared * 10;
-  if (candidate.intentCategory === current.intentCategory) s += 5;
-  return s;
+  return shared * 10;
 }

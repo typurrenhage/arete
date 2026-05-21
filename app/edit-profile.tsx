@@ -19,13 +19,7 @@ import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { TagChip } from '@/src/components/TagChip';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { ProfileConfig } from '@/src/constants/config';
-import {
-  ALL_INTENT_CATEGORIES,
-  IntentCategoryIcons,
-  IntentCategoryLabels,
-  type IntentCategory,
-  type User,
-} from '@/src/models/types';
+import { type User } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 import { uploadPhotos } from '@/src/services/photoUpload';
 
@@ -48,8 +42,6 @@ export default function EditProfile() {
   const [name, setName] = useState(initial.name);
   const [tags, setTags] = useState<string[]>(initial.tags);
   const [tagInput, setTagInput] = useState('');
-  const [intentCategory, setIntentCategory] = useState<IntentCategory>(initial.intentCategory);
-  const [intent, setIntent] = useState(initial.intent);
   const [bio, setBio] = useState(initial.bio);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -97,8 +89,6 @@ export default function EditProfile() {
         name: name.trim(),
         bio: bio.trim(),
         tags,
-        intent: intent.trim(),
-        intentCategory,
         profileImageURLs: uploadedURLs,
       };
       await auth.updateCurrentUser(updated);
@@ -177,29 +167,6 @@ export default function EditProfile() {
             ))}
           </FlowWrap>
 
-          <Text style={styles.section}>What are you here for?</Text>
-          {ALL_INTENT_CATEGORIES.map((cat) => {
-            const sel = intentCategory === cat;
-            return (
-              <Pressable key={cat} onPress={() => setIntentCategory(cat)} style={[styles.card, sel && styles.cardSelected]}>
-                <Text style={styles.icon}>{IntentCategoryIcons[cat]}</Text>
-                <Text style={[styles.cardLabel, sel && { color: '#FFFFFF' }]}>{IntentCategoryLabels[cat]}</Text>
-                {sel && <Text style={styles.check}>✓</Text>}
-              </Pressable>
-            );
-          })}
-
-          <Text style={styles.section}>Anything specific? (optional)</Text>
-          <TextInput
-            value={intent}
-            onChangeText={(t) => setIntent(t.slice(0, ProfileConfig.maxIntentLength))}
-            placeholder="e.g., a technical cofounder for my health app…"
-            placeholderTextColor={Colors.textSecondary}
-            style={[styles.input, { minHeight: 80 }]}
-            multiline
-            textAlignVertical="top"
-          />
-
           <Text style={styles.section}>Bio</Text>
           <TextInput
             value={bio}
@@ -267,14 +234,5 @@ const styles = StyleSheet.create({
   tagInput: { flex: 1, ...Type.body(), color: Colors.textPrimary, paddingVertical: 14 },
   addBtn: { ...Type.label(), color: Colors.accent, paddingHorizontal: 8 },
   micro: { ...Type.micro(), color: Colors.textSecondary },
-  card: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    backgroundColor: Colors.surface, borderRadius: Radius.input,
-    padding: 14, borderWidth: 1.5, borderColor: 'transparent',
-  },
-  cardSelected: { backgroundColor: 'rgba(108, 99, 255, 0.2)', borderColor: Colors.accent },
-  icon: { fontSize: 22 },
-  cardLabel: { ...Type.body(), color: Colors.textPrimary, flex: 1 },
-  check: { color: Colors.accent, fontSize: 18, fontWeight: '700' },
   error: { ...Type.micro(), color: Colors.accentSecondary, textAlign: 'center', marginTop: Spacing.sm },
 });
