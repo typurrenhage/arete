@@ -7,7 +7,9 @@
 
 ## Why
 
-The user wants a cleaner profile model. Tags already capture topical interests; the intent buckets were a separate "looking for" axis that the user has decided isn't needed. The free-text "intent" supplement goes with it.
+The product is built on the principle that the best relationships aren't created for the sake of networking. The most useful connections come from exposure to many perspectives — especially ambitious ones — not from sorting people into "what they want out of this." The only common ground Arete asserts between any two users is that they hold high standards for themselves and for their lives. Asking users to declare a category ("I'm here for a cofounder" / "I'm here to make friends") forces them to narrow that surface before they've met anyone, which is the opposite of what the product is trying to enable.
+
+Removing the intent enum and the free-text "anything specific?" supplement collapses the profile model back to who someone *is* (bio, tags, photos) rather than what transactional outcome they want. Matching falls back to shared tags only — overlap in what people are thinking about — which is a softer, less goal-shaped signal.
 
 ## In scope
 
