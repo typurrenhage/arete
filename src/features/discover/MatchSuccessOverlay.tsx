@@ -14,24 +14,31 @@ interface Props {
 export function MatchSuccessOverlay({ match, allUsers, currentUserID, onDismiss }: Props) {
   const partnerID = match.userIDs.find((id) => id !== currentUserID);
   const partner = allUsers.find((u) => u.id === partnerID);
+  const me = allUsers.find((u) => u.id === currentUserID);
 
   return (
     <Modal transparent animationType="fade" visible>
       <View style={styles.overlay}>
-        <View style={styles.content}>
-          <Text style={styles.title}>🎉 You matched!</Text>
+        <View style={styles.sheet}>
           {partner && (
             <>
               <View style={styles.avatarRow}>
-                <Avatar name="You" size={80} />
-                <Text style={styles.heart}>♥</Text>
-                <Avatar name={partner.name} size={80} />
+                <Avatar
+                  name={me?.name ?? 'You'}
+                  size={88}
+                  imageURL={me?.profileImageURLs[0] ?? null}
+                />
+                <Avatar
+                  name={partner.name}
+                  size={88}
+                  imageURL={partner.profileImageURLs[0] ?? null}
+                />
               </View>
-              <Text style={styles.sub}>You matched with {partner.name}!</Text>
+              <Text style={styles.headline}>You and {partner.name}.</Text>
             </>
           )}
           <View style={{ height: Spacing.sm }} />
-          <PrimaryButton title="Keep Swiping" onPress={onDismiss} />
+          <PrimaryButton title="Say hello" onPress={onDismiss} />
         </View>
       </View>
     </Modal>
@@ -39,10 +46,14 @@ export function MatchSuccessOverlay({ match, allUsers, currentUserID, onDismiss 
 }
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.85)', alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
-  content: { width: '100%', gap: Spacing.sm, alignItems: 'center' },
-  title: { ...Type.headline(32), color: Colors.ink, textAlign: 'center' },
+  overlay: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: Spacing.md,
+  },
+  sheet: { width: '100%', gap: Spacing.sm, alignItems: 'center' },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, marginTop: Spacing.sm },
-  heart: { color: Colors.warning, fontSize: 32 },
-  sub: { ...Type.headline(20), color: Colors.ink, textAlign: 'center', marginTop: Spacing.sm },
+  headline: { ...Type.headline(28), color: Colors.ink, textAlign: 'center', marginTop: Spacing.sm },
 });
