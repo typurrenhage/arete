@@ -35,5 +35,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  initial: { color: Colors.accent, fontWeight: '700' },
+  initial: { color: Colors.ink, fontWeight: '700' },
 });
