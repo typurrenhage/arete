@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { DiscoverCard } from './DiscoverCard';
 import { MatchingConfig } from '@/src/constants/config';
+import { Colors } from '@/src/constants/theme';
 import type { User } from '@/src/models/types';
 
 interface Props {
@@ -124,8 +125,8 @@ const styles = StyleSheet.create({
   layer: { position: 'absolute', left: 16, right: 16 },
   labelLeft: { position: 'absolute', top: 16, left: 16, transform: [{ rotate: '-15deg' }] },
   labelRight: { position: 'absolute', top: 16, right: 16, transform: [{ rotate: '15deg' }] },
-  connectBox: { borderWidth: 3, borderColor: '#43D9A2', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
-  connectText: { color: '#43D9A2', fontSize: 22, fontWeight: '900' },
-  passBox: { borderWidth: 3, borderColor: '#FF6584', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
-  passText: { color: '#FF6584', fontSize: 22, fontWeight: '900' },
+  connectBox: { borderWidth: 3, borderColor: Colors.accent, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
+  connectText: { color: Colors.accent, fontSize: 22, fontWeight: '900' },
+  passBox: { borderWidth: 3, borderColor: Colors.inkSoft, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
+  passText: { color: Colors.inkSoft, fontSize: 22, fontWeight: '900' },
 });
