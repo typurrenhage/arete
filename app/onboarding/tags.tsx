@@ -101,6 +101,6 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1, ...Type.body(), color: Colors.ink, paddingVertical: 14 },
   addBtn: { ...Type.label(), color: Colors.accent, paddingHorizontal: 8 },
-  counter: { ...Type.micro(), color: Colors.inkSoft, marginTop: Spacing.xs },
+  counter: { ...Type.mono(12), color: Colors.inkSoft, marginTop: Spacing.xs },
   affirmation: { ...Type.micro(), color: Colors.success, marginTop: Spacing.xs },
 });

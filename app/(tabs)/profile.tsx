@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   bio: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
   stats: { flexDirection: 'row', gap: Spacing.lg, marginTop: Spacing.md },
   stat: { alignItems: 'center', gap: 4 },
-  statValue: { ...Type.headline(22), color: Colors.ink },
+  statValue: { ...Type.mono(22), color: Colors.ink },
   statLabel: { ...Type.micro(), color: Colors.inkSoft },
   footer: { width: '100%', marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
   deleteLink: { ...Type.micro(), color: Colors.warning, textDecorationLine: 'underline' },
