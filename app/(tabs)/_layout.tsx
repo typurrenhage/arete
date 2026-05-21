@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import { Compass, User, Users } from 'lucide-react-native';
 import { Colors } from '@/src/constants/theme';
 
 export default function TabsLayout() {
@@ -9,27 +9,27 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: Colors.accent,
         tabBarInactiveTintColor: Colors.inkSoft,
-        tabBarStyle: { backgroundColor: Colors.surface, borderTopColor: Colors.surface2 },
+        tabBarStyle: { backgroundColor: Colors.surface, borderTopColor: Colors.divider },
       }}>
       <Tabs.Screen
         name="discover"
         options={{
           title: 'Discover',
-          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>🔥</Text>,
+          tabBarIcon: ({ color }) => <Compass color={color} size={22} strokeWidth={1.75} />,
         }}
       />
       <Tabs.Screen
         name="connections"
         options={{
-          title: 'Connections',
-          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>💬</Text>,
+          title: 'Friends',
+          tabBarIcon: ({ color }) => <Users color={color} size={22} strokeWidth={1.75} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>👤</Text>,
+          title: 'You',
+          tabBarIcon: ({ color }) => <User color={color} size={22} strokeWidth={1.75} />,
         }}
       />
     </Tabs>
