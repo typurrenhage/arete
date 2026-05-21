@@ -5,20 +5,29 @@ import { FlowWrap } from '@/src/components/FlowWrap';
 import { TagChip } from '@/src/components/TagChip';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { type User } from '@/src/models/types';
+import { useServices } from '@/src/services/ServicesContext';
 
 interface Props {
   user: User;
 }
 
 export function DiscoverCard({ user }: Props) {
+  const { currentUser } = useServices();
+  const sharedTags = new Set(currentUser?.tags ?? []);
+
   const photos = user.profileImageURLs;
   const hasPhotos = photos.length > 0;
   const [photoIdx, setPhotoIdx] = useState(0);
   // Clamp index if photos list shrinks (e.g. live preview during onboarding edit).
   const safeIdx = Math.min(photoIdx, Math.max(0, photos.length - 1));
 
-  const visibleTags = user.tags.slice(0, 5);
-  const extra = user.tags.length - visibleTags.length;
+  // Show shared tags first so the viewer immediately sees common ground.
+  const orderedTags = [
+    ...user.tags.filter((t) => sharedTags.has(t)),
+    ...user.tags.filter((t) => !sharedTags.has(t)),
+  ];
+  const visibleTags = orderedTags.slice(0, 5);
+  const extra = orderedTags.length - visibleTags.length;
 
   const goPrev = () => setPhotoIdx((i) => Math.max(0, i - 1));
   const goNext = () => setPhotoIdx((i) => Math.min(photos.length - 1, i + 1));
@@ -34,7 +43,6 @@ export function DiscoverCard({ user }: Props) {
 
         {photos.length > 1 && (
           <>
-            {/* Progress bars at top */}
             <View style={styles.bars}>
               {photos.map((_, i) => (
                 <View
@@ -43,7 +51,6 @@ export function DiscoverCard({ user }: Props) {
                 />
               ))}
             </View>
-            {/* Tap zones: left half = prev, right half = next */}
             <Pressable style={[styles.tapZone, { left: 0 }]} onPress={goPrev} />
             <Pressable style={[styles.tapZone, { right: 0 }]} onPress={goNext} />
           </>
@@ -56,7 +63,7 @@ export function DiscoverCard({ user }: Props) {
         </Text>
         <FlowWrap spacing={6}>
           {visibleTags.map((t) => (
-            <TagChip key={t} tag={t} />
+            <TagChip key={t} tag={t} shared={sharedTags.has(t)} />
           ))}
           {extra > 0 && <Text style={styles.more}>+{extra} more</Text>}
         </FlowWrap>
@@ -70,11 +77,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderRadius: Radius.card,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOpacity: 0.3,
+    shadowColor: '#2A1F14',
+    shadowOpacity: 0.06,
+    shadowRadius: 16,
     shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 8,
-    elevation: 4,
+    elevation: 2,
   },
   photo: {
     width: '100%',
