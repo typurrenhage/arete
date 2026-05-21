@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
+import { Check, X, type LucideIcon } from 'lucide-react-native';
 import { MatchingConfig } from '@/src/constants/config';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
@@ -38,7 +39,7 @@ export default function DiscoverScreen() {
       {showCapBanner && (
         <View style={styles.capBanner}>
           <Text style={styles.capBannerText}>
-            🔒 {d.pendingCount > 0
+            {d.pendingCount > 0
               ? `${d.pendingCount} ${d.pendingCount === 1 ? 'person likes' : 'people like'} you — they’ll match when your week resets.`
               : "You're at the cap. New matches reset Wednesday."}
           </Text>
@@ -70,16 +71,16 @@ export default function DiscoverScreen() {
           />
           <View style={styles.actions}>
             <CircleBtn
-              icon="×"
-              color={Colors.warning}
+              Icon={X}
+              color={Colors.inkSoft}
               onPress={() => {
                 Haptics.impactAsync();
                 d.swipeLeft();
               }}
             />
             <CircleBtn
-              icon="♥"
-              color={Colors.success}
+              Icon={Check}
+              color={Colors.accent}
               disabled={d.isAtLimit}
               onPress={() => {
                 if (d.isAtLimit) return;
@@ -104,12 +105,12 @@ export default function DiscoverScreen() {
 }
 
 function CircleBtn({
-  icon,
+  Icon,
   color,
   onPress,
   disabled = false,
 }: {
-  icon: string;
+  Icon: LucideIcon;
   color: string;
   onPress: () => void;
   disabled?: boolean;
@@ -118,10 +119,8 @@ function CircleBtn({
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      style={[styles.circle, { shadowColor: color }, disabled && styles.circleDisabled]}>
-      <Text style={[styles.circleIcon, { color: disabled ? Colors.inkSoft : color }]}>
-        {icon}
-      </Text>
+      style={[styles.circle, disabled && styles.circleDisabled]}>
+      <Icon color={disabled ? Colors.inkSoft : color} size={28} strokeWidth={1.75} />
     </Pressable>
   );
 }
@@ -135,7 +134,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
   },
   title: { ...Type.headline(24), color: Colors.ink, flex: 1 },
-  counter: { ...Type.label(), color: Colors.inkSoft },
+  counter: { ...Type.mono(14), color: Colors.inkSoft },
   capBanner: {
     backgroundColor: 'rgba(255, 106, 26, 0.10)',
     marginHorizontal: Spacing.sm,
@@ -144,7 +143,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: Radius.chip,
   },
-  capBannerText: { ...Type.micro(), color: Colors.accent, textAlign: 'center' },
+  capBannerText: { ...Type.micro(), color: Colors.warning, textAlign: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
   empty: { ...Type.headline(22), color: Colors.ink },
   emptySub: {
@@ -166,11 +165,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 4,
+    shadowColor: '#2A1F14',
+    shadowOpacity: 0.06,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
   },
-  circleDisabled: { opacity: 0.4, shadowOpacity: 0 },
-  circleIcon: { fontSize: 26, fontWeight: '700' },
+  circleDisabled: { opacity: 0.4 },
 });
