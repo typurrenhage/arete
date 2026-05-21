@@ -4,8 +4,6 @@ create table public.profiles (
   id uuid primary key,
   name text not null,
   bio text not null default '',
-  intent text not null default '',
-  intent_category text not null default 'justChat',
   tags text[] not null default '{}',
   photo_urls text[] not null default '{}',
   weekly_match_count int not null default 0,
