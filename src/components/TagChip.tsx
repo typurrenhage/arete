@@ -5,15 +5,28 @@ interface Props {
   tag: string;
   onRemove?: () => void;
   shared?: boolean;
+  onDark?: boolean;
 }
 
-export function TagChip({ tag, onRemove, shared = false }: Props) {
+export function TagChip({ tag, onRemove, shared = false, onDark = false }: Props) {
+  const containerStyle = [
+    styles.chip,
+    !shared && !onDark && styles.chipOutlineLight,
+    !shared && onDark && styles.chipOutlineDark,
+    shared && styles.chipShared,
+  ];
+  const textStyle = [
+    styles.tag,
+    onDark && styles.tagOnDark,
+    shared && styles.tagShared,
+  ];
+
   return (
-    <View style={[styles.chip, shared && styles.chipShared]}>
-      <Text style={[styles.tag, shared && styles.tagShared]}>{tag}</Text>
+    <View style={containerStyle}>
+      <Text style={textStyle}>{tag}</Text>
       {onRemove && (
         <Pressable onPress={onRemove} hitSlop={6} style={styles.removeBtn}>
-          <Text style={styles.removeTxt}>×</Text>
+          <Text style={[styles.removeTxt, onDark && { color: 'rgba(255,255,255,0.85)' }]}>×</Text>
         </Pressable>
       )}
     </View>
@@ -26,15 +39,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     paddingVertical: 6,
-    backgroundColor: Colors.surface2,
     borderRadius: Radius.chip,
+    borderWidth: 1,
     gap: 4,
   },
+  chipOutlineLight: {
+    backgroundColor: 'transparent',
+    borderColor: Colors.ink,
+  },
+  chipOutlineDark: {
+    backgroundColor: 'transparent',
+    borderColor: 'rgba(255,255,255,0.6)',
+  },
   chipShared: {
-    backgroundColor: 'rgba(255, 106, 26, 0.10)',
+    backgroundColor: Colors.accent,
+    borderColor: Colors.accent,
   },
   tag: { ...Type.micro(), color: Colors.ink },
-  tagShared: { color: Colors.warning },
+  tagOnDark: { color: Colors.surface },
+  tagShared: { color: Colors.surface },
   removeBtn: { marginLeft: 2 },
   removeTxt: { color: Colors.inkSoft, fontSize: 14, fontWeight: '700' },
 });
