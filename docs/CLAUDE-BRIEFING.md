@@ -30,7 +30,7 @@ The product principle: the best relationships aren't created for the sake of net
 - [`app/`](../app/) — expo-router file-based routing. Tabs in `app/(tabs)/`. Onboarding in `app/onboarding/`.
 - [`src/components/`](../src/components/) — `Avatar`, `PrimaryButton`, `TagChip` (has a `shared` variant for tags shared between viewer and profile), `FlowWrap`.
 - [`src/features/`](../src/features/) — feature modules: `discover/`, `conversations/`, `onboarding/`.
-- [`src/services/`](../src/services/) — Supabase wrappers: `supabaseAuth.ts`, `supabaseMatching.ts`, `ServicesContext.tsx`.
+- [`src/services/`](../src/services/) — Supabase wrappers: `supabaseAuth.ts`, `supabaseMatching.ts`, `supabaseMessaging.ts`, `supabaseModeration.ts`, `photoUpload.ts`, `pushNotifications.ts`, `supabase.ts` (client), `ServicesContext.tsx` (DI provider).
 - [`src/models/types.ts`](../src/models/types.ts) — `User`, `Match`, `Message`, `Conversation`.
 - [`supabase/`](../supabase/) — schema (`01_schema.sql`), seed (`05_seed.sql`), incremental migrations (`NN_*.sql`), rollback (`99_rollback.sql`).
 - [`docs/superpowers/plans/`](./superpowers/plans/) — implementation plans (history).
@@ -48,13 +48,11 @@ The product principle: the best relationships aren't created for the sake of net
 
 Verify each with the actual repo state — this list ages.
 
-1. [`app.json`](../app.json) needs `expo.ios.infoPlist` with `NSPhotoLibraryUsageDescription`, `NSCameraUsageDescription`, `ITSAppUsesNonExemptEncryption: false`. Without these the app crashes when iOS requests permission.
-2. No [`eas.json`](../eas.json) yet — `eas build:configure` is the next step for producing an `.ipa`.
-3. Privacy policy URL + EULA are required by Apple for any UGC/login app. Not in repo.
-4. Version is `0.1.0` in `app.json` — bump to `1.0.0`.
-5. [`supabase/05_seed.sql`](../supabase/05_seed.sql) contains placeholder profiles (Sam, Riley, Morgan, Casey, Drew, Taylor). Remove before production launch — real users would see fake people in their deck.
-6. Custom SMTP for magic-link email (currently Supabase's default → spam risk).
-7. [`supabase/16_drop_intent.sql`](../supabase/16_drop_intent.sql) is a one-time migration the user needs to paste into the Supabase SQL editor. Check whether it's been applied before assuming the columns are gone.
+1. No [`eas.json`](../eas.json) yet — `eas build:configure` (after `eas init`) is the next step for producing an `.ipa`. Push tokens are also gated on `eas init` populating `extra.eas.projectId` in `app.json`.
+2. Privacy policy URL + EULA are required by Apple for any UGC/login app. Not in repo.
+3. [`supabase/05_seed.sql`](../supabase/05_seed.sql) contains placeholder profiles (Sam, Riley, Morgan, Casey, Drew, Taylor). Removal deferred per user — must come out before production launch.
+4. Custom SMTP for magic-link email (currently Supabase's default → spam risk).
+5. [`supabase/16_drop_intent.sql`](../supabase/16_drop_intent.sql) is a one-time migration the user needs to paste into the Supabase SQL editor. Check whether it's been applied before assuming the columns are gone.
 
 ## Communication preferences
 
