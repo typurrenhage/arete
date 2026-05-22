@@ -2,7 +2,7 @@
   "expo": {
     "name": "Arete",
     "slug": "arete",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "arete",
@@ -10,7 +10,12 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.arete.app"
+      "bundleIdentifier": "com.arete.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Arete needs access to your photos so you can add them to your profile.",
+        "NSCameraUsageDescription": "Arete uses the camera so you can take a profile photo directly.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -24,6 +29,10 @@
       "bundler": "metro",
       "output": "static"
     },
+    "notification": {
+      "icon": "./assets/images/icon.png",
+      "color": "#FF6A1A"
+    },
     "plugins": [
       "expo-router",
       "expo-font",
@@ -35,7 +44,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#F8F5EF"
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
