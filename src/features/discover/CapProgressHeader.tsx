@@ -15,7 +15,10 @@ export function CapProgressHeader({ remaining, total, resetDayLabel }: Props) {
 
   return (
     <View style={styles.row}>
-      <Text style={styles.wordmark}>αrete</Text>
+      <Text style={styles.wordmark}>
+        <Text style={styles.wordmarkAlpha}>α</Text>
+        <Text>rete</Text>
+      </Text>
       <View style={styles.right}>
         <Text style={[styles.label, atCap && { color: Colors.warning }]}>{label}</Text>
         <View style={styles.track}>
@@ -38,6 +41,13 @@ const styles = StyleSheet.create({
     ...Type.headline(20),
     color: Colors.ink,
     flex: 1,
+  },
+  wordmarkAlpha: {
+    // Geist Sans does not include the Greek alpha (U+03B1) glyph, so we let the
+    // system font supply it — that yields the single-storey curved alpha shape
+    // distinct from the Latin "a" in Geist.
+    fontFamily: undefined,
+    fontWeight: '700',
   },
   right: {
     flexDirection: 'row',

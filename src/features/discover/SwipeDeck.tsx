@@ -93,12 +93,12 @@ export function SwipeDeck({ candidates, currentIndex, onSwipeRight, onSwipeLeft 
     <View style={styles.deck}>
       {third && (
         <View style={[styles.layer, { transform: [{ scale: 0.9 }, { translateY: 24 }] }]}>
-          <DiscoverCard user={third} />
+          <DiscoverCard user={third} showBio={false} />
         </View>
       )}
       {next && (
         <View style={[styles.layer, { transform: [{ scale: 0.95 }, { translateY: 12 }] }]}>
-          <DiscoverCard user={next} />
+          <DiscoverCard user={next} showBio={false} />
         </View>
       )}
       <GestureDetector gesture={pan}>

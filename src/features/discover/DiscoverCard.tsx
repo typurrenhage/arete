@@ -10,9 +10,10 @@ import { useServices } from '@/src/services/ServicesContext';
 
 interface Props {
   user: User;
+  showBio?: boolean;
 }
 
-export function DiscoverCard({ user }: Props) {
+export function DiscoverCard({ user, showBio = true }: Props) {
   const { currentUser } = useServices();
   const sharedTags = new Set(currentUser?.tags ?? []);
 
@@ -81,9 +82,11 @@ export function DiscoverCard({ user }: Props) {
         </View>
       </View>
 
-      <Text style={styles.bio} numberOfLines={3}>
-        {user.bio}
-      </Text>
+      {showBio && (
+        <Text style={styles.bio} numberOfLines={3}>
+          {user.bio}
+        </Text>
+      )}
     </View>
   );
 }
