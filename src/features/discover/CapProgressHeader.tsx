@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
 
 interface Props {
@@ -43,10 +43,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   wordmarkAlpha: {
-    // Geist Sans does not include the Greek alpha (U+03B1) glyph, so we let the
-    // system font supply it — that yields the single-storey curved alpha shape
-    // distinct from the Latin "a" in Geist.
-    fontFamily: undefined,
+    // Render the Greek alpha in a font whose alpha glyph is visually distinct
+    // from Geist's Latin "a" (Geist's alpha, if present at all, looks identical
+    // to its Latin a). Times has a clearly curved single-storey alpha.
+    fontFamily: Platform.select({ ios: 'Times New Roman', android: 'serif', default: 'serif' }),
+    fontStyle: 'italic',
     fontWeight: '700',
   },
   right: {

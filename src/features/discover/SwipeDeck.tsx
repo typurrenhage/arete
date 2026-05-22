@@ -35,8 +35,6 @@ export function SwipeDeck({ candidates, currentIndex, onSwipeRight, onSwipeLeft 
   }, [currentIndex, x, y]);
 
   const top = candidates[currentIndex];
-  const next = candidates[currentIndex + 1];
-  const third = candidates[currentIndex + 2];
 
   const animStyle = useAnimatedStyle(() => {
     const rot = interpolate(
@@ -91,16 +89,6 @@ export function SwipeDeck({ candidates, currentIndex, onSwipeRight, onSwipeLeft 
 
   return (
     <View style={styles.deck}>
-      {third && (
-        <View style={[styles.layer, { transform: [{ scale: 0.9 }, { translateY: 24 }] }]}>
-          <DiscoverCard user={third} showBio={false} />
-        </View>
-      )}
-      {next && (
-        <View style={[styles.layer, { transform: [{ scale: 0.95 }, { translateY: 12 }] }]}>
-          <DiscoverCard user={next} showBio={false} />
-        </View>
-      )}
       <GestureDetector gesture={pan}>
         <Animated.View style={[styles.layer, animStyle]}>
           <DiscoverCard user={top} />
