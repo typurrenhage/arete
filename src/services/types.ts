@@ -28,6 +28,9 @@ export interface MessagingService {
   sendMessage(text: string, conversationID: string, senderID: string): Promise<Message>;
   // Subscribes to new messages in this conversation. Returns an unsubscribe function.
   subscribeToMessages(conversationID: string, onMessage: (m: Message) => void): () => void;
+  // Returns epoch ms of when the match for this conversation was created, or null if no
+  // matching row exists. Used by the chat screen to compute match age for the meet nudge.
+  fetchMatchCreatedAt(conversationID: string): Promise<number | null>;
 }
 
 export interface ModerationService {

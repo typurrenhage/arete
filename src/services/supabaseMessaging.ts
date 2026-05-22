@@ -83,6 +83,17 @@ export class SupabaseMessaging implements MessagingService {
       supabase.removeChannel(channel);
     };
   }
+
+  async fetchMatchCreatedAt(conversationID: string): Promise<number | null> {
+    const { data, error } = await supabase
+      .from('matches')
+      .select('created_at')
+      .eq('conversation_id', conversationID)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data?.created_at) return null;
+    return new Date(data.created_at).getTime();
+  }
 }
 
 function rowToMessage(row: any): Message {
