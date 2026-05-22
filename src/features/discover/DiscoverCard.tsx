@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     bottom: Spacing.sm,
     gap: 6,
   },
-  name: { ...Type.headline(24), color: Colors.surface },
+  name: { ...Type.headline(22), color: Colors.surface },
   location: { ...Type.body(14), color: 'rgba(255,255,255,0.85)' },
   tagRow: { marginTop: 6 },
   more: {
