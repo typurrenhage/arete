@@ -1,11 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -14,9 +13,13 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar } from '@/src/components/Avatar';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
+import { MeetNudge } from '@/src/features/conversations/MeetNudge';
+import { PromptCard } from '@/src/features/conversations/PromptCard';
 import { useChat } from '@/src/features/conversations/useChat';
 import type { Message } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
+
+const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,6 +27,7 @@ export default function ChatScreen() {
   const { currentUser, allUsers } = useServices();
   const chat = useChat(id);
   const listRef = useRef<FlatList<Message>>(null);
+  const [nudgeDismissed, setNudgeDismissed] = useState(false);
 
   useEffect(() => {
     if (chat.messages.length > 0) listRef.current?.scrollToEnd({ animated: true });
@@ -33,6 +37,11 @@ export default function ChatScreen() {
 
   const partnerID = chat.conversation?.participantIDs.find((p) => p !== currentUser.id);
   const partner = allUsers.find((u) => u.id === partnerID);
+
+  const matchAgeMs =
+    chat.matchCreatedAt != null ? Date.now() - chat.matchCreatedAt : null;
+  const showNudge =
+    !nudgeDismissed && matchAgeMs != null && matchAgeMs >= THREE_DAYS_MS;
 
   return (
     <SafeAreaView style={styles.root} edges={['bottom']}>
@@ -62,24 +71,22 @@ export default function ChatScreen() {
           contentContainerStyle={styles.list}
           renderItem={({ item }) => <MessageBubble msg={item} isMe={item.senderID === currentUser.id} />}
         />
+
         {chat.showPrompts && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.prompts}>
+          <View style={styles.promptStack}>
             {chat.prompts.map((p) => (
-              <Pressable key={p} onPress={() => chat.setInput(p)}>
-                <View style={styles.promptChip}>
-                  <Text style={styles.promptText} numberOfLines={2}>
-                    {p}
-                  </Text>
-                </View>
-              </Pressable>
+              <PromptCard key={p} text={p} onPress={() => chat.setInput(p)} />
             ))}
-          </ScrollView>
+          </View>
         )}
+
+        {showNudge && <MeetNudge onDismiss={() => setNudgeDismissed(true)} />}
+
         <View style={styles.inputRow}>
           <TextInput
             value={chat.input}
             onChangeText={chat.setInput}
-            placeholder="Message…"
+            placeholder="Reply…"
             placeholderTextColor={Colors.inkSoft}
             style={styles.input}
             multiline
@@ -102,7 +109,7 @@ function MessageBubble({ msg, isMe }: { msg: Message; isMe: boolean }) {
   return (
     <View style={[styles.bubbleRow, isMe ? styles.alignRight : styles.alignLeft]}>
       <View style={[styles.bubble, isMe ? styles.bubbleMe : styles.bubbleThem]}>
-        <Text style={styles.bubbleText}>{msg.text}</Text>
+        <Text style={[styles.bubbleText, isMe && styles.bubbleTextMe]}>{msg.text}</Text>
       </View>
     </View>
   );
@@ -118,15 +125,12 @@ const styles = StyleSheet.create({
   bubbleMe: { backgroundColor: Colors.accent },
   bubbleThem: { backgroundColor: Colors.surface },
   bubbleText: { ...Type.body(), color: Colors.ink },
-  prompts: { padding: Spacing.xs, gap: Spacing.xs },
-  promptChip: {
-    backgroundColor: 'rgba(255, 106, 26, 0.10)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: Radius.chip,
-    maxWidth: 220,
+  bubbleTextMe: { color: Colors.surface },
+  promptStack: {
+    paddingHorizontal: Spacing.sm,
+    paddingBottom: Spacing.xs,
+    gap: Spacing.xs,
   },
-  promptText: { ...Type.micro(), color: Colors.accent },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
