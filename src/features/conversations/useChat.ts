@@ -7,6 +7,7 @@ export function useChat(conversationID: string) {
   const { messaging, currentUser } = useServices();
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [matchCreatedAt, setMatchCreatedAt] = useState<number | null>(null);
   const [input, setInput] = useState('');
   const sendingRef = useRef(false);
 
@@ -17,13 +18,12 @@ export function useChat(conversationID: string) {
       setConversation(conv);
     });
     messaging.fetchMessages(conversationID).then(setMessages);
+    messaging.fetchMatchCreatedAt(conversationID).then(setMatchCreatedAt);
   }, [conversationID, currentUser, messaging]);
 
-  // Realtime subscription — receive other party's messages live.
   useEffect(() => {
     if (!currentUser) return;
     const unsub = messaging.subscribeToMessages(conversationID, (m) => {
-      // Avoid duplicating our own optimistic insert.
       setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
     });
     return unsub;
@@ -44,5 +44,5 @@ export function useChat(conversationID: string) {
   const showPrompts = messages.filter((m) => !m.isPrompt).length === 0;
   const prompts = conversation?.assignedPrompts ?? [];
 
-  return { conversation, messages, input, setInput, send, showPrompts, prompts };
+  return { conversation, messages, input, setInput, send, showPrompts, prompts, matchCreatedAt };
 }
