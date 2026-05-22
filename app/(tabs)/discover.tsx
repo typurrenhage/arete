@@ -5,8 +5,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Check, X, type LucideIcon } from 'lucide-react-native';
 import { MatchingConfig } from '@/src/constants/config';
-import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
+import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
+import { CapProgressHeader } from '@/src/features/discover/CapProgressHeader';
 import { MatchLimitView } from '@/src/features/discover/MatchLimitView';
 import { MatchSuccessOverlay } from '@/src/features/discover/MatchSuccessOverlay';
 import { SwipeDeck } from '@/src/features/discover/SwipeDeck';
@@ -27,24 +28,14 @@ export default function DiscoverScreen() {
   );
 
   const showLockedFullScreen = d.isAtLimit && d.isDeckEmpty;
-  const showCapBanner = d.isAtLimit && !d.isDeckEmpty;
 
   return (
     <SafeAreaView style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Discover</Text>
-        <Text style={styles.counter}>{d.weekly}/{MatchingConfig.weeklyLimit} matches</Text>
-      </View>
-
-      {showCapBanner && (
-        <View style={styles.capBanner}>
-          <Text style={styles.capBannerText}>
-            {d.pendingCount > 0
-              ? `${d.pendingCount} ${d.pendingCount === 1 ? 'person likes' : 'people like'} you — they’ll match when your week resets.`
-              : "You're at the cap. New matches reset Wednesday."}
-          </Text>
-        </View>
-      )}
+      <CapProgressHeader
+        remaining={Math.max(0, MatchingConfig.weeklyLimit - d.weekly)}
+        total={MatchingConfig.weeklyLimit}
+        resetDayLabel="Wed"
+      />
 
       {d.loading ? (
         <View style={styles.center}>
@@ -127,23 +118,6 @@ function CircleBtn({
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: Spacing.sm,
-    paddingTop: Spacing.sm,
-  },
-  title: { ...Type.headline(24), color: Colors.ink, flex: 1 },
-  counter: { ...Type.mono(14), color: Colors.inkSoft },
-  capBanner: {
-    backgroundColor: 'rgba(255, 106, 26, 0.10)',
-    marginHorizontal: Spacing.sm,
-    marginTop: Spacing.xs,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: Radius.chip,
-  },
-  capBannerText: { ...Type.micro(), color: Colors.warning, textAlign: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
   empty: { ...Type.headline(22), color: Colors.ink },
   emptySub: {
