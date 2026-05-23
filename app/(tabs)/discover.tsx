@@ -1,33 +1,53 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { Check, X, type LucideIcon } from 'lucide-react-native';
 import { MatchingConfig } from '@/src/constants/config';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { CapProgressHeader } from '@/src/features/discover/CapProgressHeader';
+import { DiscoverActionBar } from '@/src/features/discover/DiscoverActionBar';
 import { MatchLimitView } from '@/src/features/discover/MatchLimitView';
-import { MatchSuccessOverlay } from '@/src/features/discover/MatchSuccessOverlay';
 import { SwipeDeck } from '@/src/features/discover/SwipeDeck';
 import { useDiscover } from '@/src/features/discover/useDiscover';
-import { useServices } from '@/src/services/ServicesContext';
 
 export default function DiscoverScreen() {
-  const { currentUser, allUsers } = useServices();
   const d = useDiscover();
+  const [sentFlash, setSentFlash] = useState(false);
+  const ackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Refetch the deck every time the tab gains focus. Combined with the "only exclude
-  // likes" filter, this means previously-passed users re-appear when the user returns
-  // to Discover from another tab.
   useFocusEffect(
     useCallback(() => {
       d.refresh();
     }, [d.refresh]),
   );
 
+  useEffect(() => {
+    return () => {
+      if (ackTimer.current) clearTimeout(ackTimer.current);
+    };
+  }, []);
+
   const showLockedFullScreen = d.isAtLimit && d.isDeckEmpty;
+  const currentCandidate = d.candidates[d.index];
+
+  const handleConnect = () => {
+    if (d.isAtLimit) return;
+    Haptics.impactAsync();
+    setSentFlash(true);
+    d.swipeRight();
+    if (ackTimer.current) clearTimeout(ackTimer.current);
+    ackTimer.current = setTimeout(() => {
+      setSentFlash(false);
+      d.clearAck();
+    }, 1500);
+  };
+
+  const handlePass = () => {
+    Haptics.impactAsync();
+    d.swipeLeft();
+  };
 
   return (
     <SafeAreaView style={styles.root}>
@@ -45,9 +65,9 @@ export default function DiscoverScreen() {
         <MatchLimitView pendingCount={d.pendingCount} />
       ) : d.isDeckEmpty ? (
         <View style={styles.center}>
-          <Text style={styles.empty}>You’re all caught up</Text>
+          <Text style={styles.empty}>You&apos;re all caught up</Text>
           <Text style={styles.emptySub}>
-            You’ve seen everyone available right now. Tap below to look again — you might want a second look at someone.
+            You&apos;ve seen everyone available right now. Tap below to look again — you might want a second look at someone.
           </Text>
           <View style={{ height: Spacing.md }} />
           <PrimaryButton title="Show me again" onPress={d.refresh} />
@@ -57,62 +77,20 @@ export default function DiscoverScreen() {
           <SwipeDeck
             candidates={d.candidates}
             currentIndex={d.index}
-            onSwipeRight={d.swipeRight}
-            onSwipeLeft={d.swipeLeft}
+            onSwipeRight={handleConnect}
+            onSwipeLeft={handlePass}
           />
-          <View style={styles.actions}>
-            <CircleBtn
-              Icon={X}
-              color={Colors.inkSoft}
-              onPress={() => {
-                Haptics.impactAsync();
-                d.swipeLeft();
-              }}
-            />
-            <CircleBtn
-              Icon={Check}
-              color={Colors.accent}
-              disabled={d.isAtLimit}
-              onPress={() => {
-                if (d.isAtLimit) return;
-                Haptics.impactAsync();
-                d.swipeRight();
-              }}
-            />
-          </View>
+          <DiscoverActionBar
+            candidateName={currentCandidate?.name ?? ''}
+            sent={sentFlash}
+            ackName={d.ackName}
+            disabled={d.isAtLimit}
+            onPass={handlePass}
+            onConnect={handleConnect}
+          />
         </>
       )}
-
-      {d.newMatch && currentUser && (
-        <MatchSuccessOverlay
-          match={d.newMatch}
-          allUsers={allUsers}
-          currentUserID={currentUser.id}
-          onDismiss={d.dismissMatch}
-        />
-      )}
     </SafeAreaView>
-  );
-}
-
-function CircleBtn({
-  Icon,
-  color,
-  onPress,
-  disabled = false,
-}: {
-  Icon: LucideIcon;
-  color: string;
-  onPress: () => void;
-  disabled?: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      style={[styles.circle, disabled && styles.circleDisabled]}>
-      <Icon color={disabled ? Colors.inkSoft : color} size={28} strokeWidth={1.75} />
-    </Pressable>
   );
 }
 
@@ -126,24 +104,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: Spacing.sm,
   },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: Spacing.lg,
-    paddingBottom: Spacing.lg,
-  },
-  circle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: Colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#2A1F14',
-    shadowOpacity: 0.06,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-  circleDisabled: { opacity: 0.4 },
 });
