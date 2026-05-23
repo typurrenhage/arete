@@ -8,6 +8,8 @@ export interface User {
   matchedUserIDs: string[];
   passedUserIDs: string[];
   isActive: boolean;
+  savedAnswer: string | null;
+  savedAnswerQuestionID: string | null;
 }
 
 export interface Match {
@@ -15,6 +17,11 @@ export interface Match {
   userIDs: string[];
   createdAt: number; // epoch ms
   conversationID: string;
+  // Keyed by user id. null/undefined means that participant has not yet unlocked.
+  unlockAnswers: Record<string, string | null>;
+  // Keyed by user id. null/undefined means that participant has not yet seen the
+  // match celebration overlay.
+  seenAt: Record<string, number | null>;
 }
 
 export interface Message {
@@ -31,4 +38,9 @@ export interface Conversation {
   lastMessage: string;
   lastMessageTimestamp: number;
   assignedPrompts: string[];
+}
+
+export interface StandingQuestion {
+  id: string;
+  text: string;
 }
