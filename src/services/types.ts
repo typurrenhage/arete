@@ -14,13 +14,17 @@ export interface AuthService {
 export interface MatchingService {
   registerCurrentUser(user: User): Promise<void>;
   fetchCandidates(forUser: User): Promise<User[]>;
-  // Returns a Match if both users have right-swiped each other AND neither is at the cap.
-  // Returns null and skips recording the swipe if currentUser is at cap.
-  // Returns null but records the swipe if candidate is at cap (queued for next reset).
   swipeRight(candidateID: string, currentUserID: string): Promise<Match | null>;
   swipeLeft(candidateID: string, currentUserID: string): Promise<void>;
-  // Number of users who right-swiped on this user AND this user hasn't responded yet.
   getPendingLikeCount(userID: string): Promise<number>;
+  // Matches where this user has not yet seen the celebration overlay. Oldest first.
+  getUnseenMatches(userID: string): Promise<Match[]>;
+  // Stamp this user's seen-at column for the match row.
+  markMatchSeen(matchID: string, userID: string): Promise<void>;
+  // Persist the user's unlock-prompt answer on the match row + stamp seen.
+  submitUnlockAnswer(matchID: string, userID: string, answer: string): Promise<Match>;
+  // Locate the match backing a conversation (used for chat unlock gating).
+  fetchMatchByConversation(conversationID: string): Promise<Match | null>;
 }
 
 export interface MessagingService {

@@ -5,8 +5,6 @@ import { supabase } from './supabase';
 
 export class SupabaseMatching implements MatchingService {
   async registerCurrentUser(_user: User): Promise<void> {
-    // Profile creation is handled by SupabaseAuth.updateCurrentUser; this is a no-op shim.
-    // The interface keeps this method so the rest of the app doesn't change.
     return;
   }
 
@@ -28,8 +26,6 @@ export class SupabaseMatching implements MatchingService {
     const profiles = profilesRes.data ?? [];
     const liked = new Set((swipesRes.data ?? []).map((s) => s.target_id));
 
-    // Compute users blocked in either direction. RLS only returns blocks where I'm a party,
-    // so the "other side" of each block is someone I should not see.
     const blockedIDs = new Set<string>();
     for (const row of blocksRes.data ?? []) {
       if (row.blocker_id === forUser.id) blockedIDs.add(row.blocked_id);
@@ -48,13 +44,7 @@ export class SupabaseMatching implements MatchingService {
     const { data, error } = await supabase.rpc('swipe_right', { target: candidateID });
     if (error) throw error;
     if (!data || !data.match) return null;
-    const m = data.match;
-    return {
-      id: m.id,
-      userIDs: [m.user_a_id, m.user_b_id],
-      createdAt: new Date(m.created_at).getTime(),
-      conversationID: m.conversation_id,
-    };
+    return rowToMatch(data.match);
   }
 
   async swipeLeft(candidateID: string, _currentUserID: string): Promise<void> {
@@ -67,9 +57,88 @@ export class SupabaseMatching implements MatchingService {
     if (error) throw error;
     return typeof data === 'number' ? data : 0;
   }
+
+  async getUnseenMatches(userID: string): Promise<Match[]> {
+    const { data, error } = await supabase
+      .from('matches')
+      .select('*')
+      .or(`and(user_a_id.eq.${userID},user_a_seen_at.is.null),and(user_b_id.eq.${userID},user_b_seen_at.is.null)`)
+      .order('created_at', { ascending: true });
+    if (error) throw error;
+    return (data ?? []).map(rowToMatch);
+  }
+
+  async markMatchSeen(matchID: string, userID: string): Promise<void> {
+    const { data: match, error: readErr } = await supabase
+      .from('matches')
+      .select('user_a_id, user_b_id')
+      .eq('id', matchID)
+      .single();
+    if (readErr) throw readErr;
+    const col = match.user_a_id === userID ? 'user_a_seen_at' : 'user_b_seen_at';
+    const { error } = await supabase
+      .from('matches')
+      .update({ [col]: new Date().toISOString() })
+      .eq('id', matchID);
+    if (error) throw error;
+  }
+
+  async submitUnlockAnswer(matchID: string, userID: string, answer: string): Promise<Match> {
+    const { data: match, error: readErr } = await supabase
+      .from('matches')
+      .select('user_a_id, user_b_id, user_a_seen_at, user_b_seen_at')
+      .eq('id', matchID)
+      .single();
+    if (readErr) throw readErr;
+
+    const isA = match.user_a_id === userID;
+    const answerCol = isA ? 'user_a_unlock_answer' : 'user_b_unlock_answer';
+    const seenCol = isA ? 'user_a_seen_at' : 'user_b_seen_at';
+    const currentSeen = isA ? match.user_a_seen_at : match.user_b_seen_at;
+
+    const patch: Record<string, any> = { [answerCol]: answer };
+    if (!currentSeen) patch[seenCol] = new Date().toISOString();
+
+    const { data, error } = await supabase
+      .from('matches')
+      .update(patch)
+      .eq('id', matchID)
+      .select()
+      .single();
+    if (error) throw error;
+    return rowToMatch(data);
+  }
+
+  async fetchMatchByConversation(conversationID: string): Promise<Match | null> {
+    const { data, error } = await supabase
+      .from('matches')
+      .select('*')
+      .eq('conversation_id', conversationID)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+    return rowToMatch(data);
+  }
 }
 
 function score(candidate: User, current: User): number {
   const shared = candidate.tags.filter((t) => current.tags.includes(t)).length;
   return shared * 10;
+}
+
+export function rowToMatch(row: any): Match {
+  return {
+    id: row.id,
+    userIDs: [row.user_a_id, row.user_b_id],
+    createdAt: new Date(row.created_at).getTime(),
+    conversationID: row.conversation_id,
+    unlockAnswers: {
+      [row.user_a_id]: row.user_a_unlock_answer ?? null,
+      [row.user_b_id]: row.user_b_unlock_answer ?? null,
+    },
+    seenAt: {
+      [row.user_a_id]: row.user_a_seen_at ? new Date(row.user_a_seen_at).getTime() : null,
+      [row.user_b_id]: row.user_b_seen_at ? new Date(row.user_b_seen_at).getTime() : null,
+    },
+  };
 }
