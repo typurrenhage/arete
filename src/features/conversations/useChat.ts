@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
-import type { Conversation, Message } from '@/src/models/types';
+import type { Conversation, Match, Message } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 
 export function useChat(conversationID: string) {
-  const { messaging, currentUser } = useServices();
+  const { messaging, matching, currentUser } = useServices();
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [match, setMatch] = useState<Match | null>(null);
   const [matchCreatedAt, setMatchCreatedAt] = useState<number | null>(null);
   const [input, setInput] = useState('');
   const sendingRef = useRef(false);
@@ -19,7 +20,8 @@ export function useChat(conversationID: string) {
     });
     messaging.fetchMessages(conversationID).then(setMessages);
     messaging.fetchMatchCreatedAt(conversationID).then(setMatchCreatedAt);
-  }, [conversationID, currentUser, messaging]);
+    matching.fetchMatchByConversation(conversationID).then(setMatch);
+  }, [conversationID, currentUser, messaging, matching]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -44,5 +46,22 @@ export function useChat(conversationID: string) {
   const showPrompts = messages.filter((m) => !m.isPrompt).length === 0;
   const prompts = conversation?.assignedPrompts ?? [];
 
-  return { conversation, messages, input, setInput, send, showPrompts, prompts, matchCreatedAt };
+  // Unlock-answer accessors keyed by the current user.
+  const myUnlockAnswer = currentUser ? (match?.unlockAnswers[currentUser.id] ?? null) : null;
+  const partnerID = currentUser ? match?.userIDs.find((u) => u !== currentUser.id) ?? null : null;
+  const theirUnlockAnswer = partnerID ? (match?.unlockAnswers[partnerID] ?? null) : null;
+
+  return {
+    conversation,
+    messages,
+    input,
+    setInput,
+    send,
+    showPrompts,
+    prompts,
+    matchCreatedAt,
+    match,
+    myUnlockAnswer,
+    theirUnlockAnswer,
+  };
 }

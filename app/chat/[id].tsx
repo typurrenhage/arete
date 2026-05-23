@@ -1,4 +1,4 @@
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -12,7 +12,9 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar } from '@/src/components/Avatar';
+import { FeatureFlags } from '@/src/constants/config';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
+import { ChatContextCard } from '@/src/features/conversations/ChatContextCard';
 import { MeetNudge } from '@/src/features/conversations/MeetNudge';
 import { PromptCard } from '@/src/features/conversations/PromptCard';
 import { useChat } from '@/src/features/conversations/useChat';
@@ -35,13 +37,25 @@ export default function ChatScreen() {
 
   if (!currentUser) return null;
 
+  // Gating: if the match has loaded but the current user has no unlock answer,
+  // route them to the unlock prompt for this match first.
+  if (chat.match && chat.myUnlockAnswer == null) {
+    return <Redirect href={`/match/${chat.match.id}/unlock` as never} />;
+  }
+
   const partnerID = chat.conversation?.participantIDs.find((p) => p !== currentUser.id);
   const partner = allUsers.find((u) => u.id === partnerID);
 
   const matchAgeMs =
     chat.matchCreatedAt != null ? Date.now() - chat.matchCreatedAt : null;
   const showNudge =
-    !nudgeDismissed && matchAgeMs != null && matchAgeMs >= THREE_DAYS_MS;
+    FeatureFlags.SHOW_MEET_NUDGE &&
+    !nudgeDismissed &&
+    matchAgeMs != null &&
+    matchAgeMs >= THREE_DAYS_MS;
+
+  const showContextCard =
+    chat.myUnlockAnswer != null && chat.theirUnlockAnswer != null && partner != null;
 
   return (
     <SafeAreaView style={styles.root} edges={['bottom']}>
@@ -69,10 +83,19 @@ export default function ChatScreen() {
           data={chat.messages}
           keyExtractor={(m) => m.id}
           contentContainerStyle={styles.list}
+          ListHeaderComponent={
+            showContextCard ? (
+              <ChatContextCard
+                myAnswer={chat.myUnlockAnswer ?? ''}
+                theirAnswer={chat.theirUnlockAnswer ?? ''}
+                theirName={partner!.name}
+              />
+            ) : null
+          }
           renderItem={({ item }) => <MessageBubble msg={item} isMe={item.senderID === currentUser.id} />}
         />
 
-        {chat.showPrompts && (
+        {FeatureFlags.SHOW_LEGACY_PROMPTS && chat.showPrompts && (
           <View style={styles.promptStack}>
             {chat.prompts.map((p) => (
               <PromptCard key={p} text={p} onPress={() => chat.setInput(p)} />
