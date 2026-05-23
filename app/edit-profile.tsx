@@ -18,7 +18,7 @@ import { FlowWrap } from '@/src/components/FlowWrap';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { TagChip } from '@/src/components/TagChip';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
-import { ProfileConfig } from '@/src/constants/config';
+import { ProfileConfig, SavedAnswerConfig } from '@/src/constants/config';
 import { type User } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 import { uploadPhotos } from '@/src/services/photoUpload';
@@ -35,7 +35,7 @@ const SUGGESTIONS = [
 
 export default function EditProfile() {
   const router = useRouter();
-  const { auth, currentUser, setCurrentUser, refreshAllUsers, authUserID } = useServices();
+  const { auth, currentUser, setCurrentUser, refreshAllUsers, authUserID, standingQuestion } = useServices();
 
   const initial = currentUser!;
   const [photos, setPhotos] = useState<string[]>(initial.profileImageURLs);
@@ -43,6 +43,7 @@ export default function EditProfile() {
   const [tags, setTags] = useState<string[]>(initial.tags);
   const [tagInput, setTagInput] = useState('');
   const [bio, setBio] = useState(initial.bio);
+  const [savedAnswer, setSavedAnswer] = useState(initial.savedAnswer ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -90,6 +91,11 @@ export default function EditProfile() {
         bio: bio.trim(),
         tags,
         profileImageURLs: uploadedURLs,
+        savedAnswer: savedAnswer.trim().length > 0 ? savedAnswer.trim() : null,
+        savedAnswerQuestionID:
+          savedAnswer.trim().length > 0
+            ? (standingQuestion?.id ?? initial.savedAnswerQuestionID ?? null)
+            : null,
       };
       await auth.updateCurrentUser(updated);
       setCurrentUser(updated);
@@ -181,6 +187,23 @@ export default function EditProfile() {
             {bio.trim().length < ProfileConfig.minBioLength
               ? `${ProfileConfig.minBioLength - bio.trim().length} more characters needed`
               : `${ProfileConfig.maxBioLength - bio.length} characters left`}
+          </Text>
+
+          <Text style={styles.section}>Your answer</Text>
+          {standingQuestion && (
+            <Text style={styles.micro}>{standingQuestion.text}</Text>
+          )}
+          <TextInput
+            value={savedAnswer}
+            onChangeText={(t) => setSavedAnswer(t.slice(0, SavedAnswerConfig.maxLength))}
+            placeholder="What you're building, what you can't stop thinking about…"
+            placeholderTextColor={Colors.inkSoft}
+            style={[styles.input, { minHeight: 120 }]}
+            multiline
+            textAlignVertical="top"
+          />
+          <Text style={styles.micro}>
+            {SavedAnswerConfig.maxLength - savedAnswer.length} characters left
           </Text>
 
           {error && <Text style={styles.error}>{error}</Text>}
