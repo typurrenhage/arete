@@ -1,4 +1,4 @@
-import type { Conversation, Match, Message, User } from '@/src/models/types';
+import type { Conversation, Match, Message, StandingQuestion, User } from '@/src/models/types';
 
 export interface AuthService {
   getCurrentUser(): User | null;
@@ -61,4 +61,9 @@ export interface ModerationService {
     category: 'spam' | 'inappropriate' | 'harassment' | 'fake' | 'other',
     text: string,
   ): Promise<void>;
+}
+
+export interface ContentService {
+  // Returns the currently active global standing question. Throws if none active.
+  fetchActiveStandingQuestion(): Promise<StandingQuestion>;
 }
