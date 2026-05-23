@@ -2,13 +2,13 @@ import { StyleSheet, View } from 'react-native';
 import { Colors } from '@/src/constants/theme';
 
 interface Props {
-  step: number; // 1..4 — name=1, tags=2, bio=3, preview=4
+  step: number; // 1..5 — name=1, tags=2, bio=3, answer=4, preview=5
 }
 
-const TOTAL = 4;
+const TOTAL = 5;
 
 export function OnboardingProgress({ step }: Props) {
-  // Always cap at 95% during onboarding. Submit navigates away before 100% would render.
+  // Cap at 95% during onboarding. Submit navigates away before 100% would render.
   const pct = Math.min(step / TOTAL, 0.95);
   return (
     <View style={styles.track}>

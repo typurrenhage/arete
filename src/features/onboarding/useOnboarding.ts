@@ -8,6 +8,7 @@ export interface OnboardingState {
   profileImageURLs: string[];
   tags: string[];
   bio: string;
+  savedAnswer: string;
 }
 
 const initial: OnboardingState = {
@@ -15,6 +16,7 @@ const initial: OnboardingState = {
   profileImageURLs: [],
   tags: [],
   bio: '',
+  savedAnswer: '',
 };
 
 export function useOnboarding() {
