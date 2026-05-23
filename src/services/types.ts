@@ -8,6 +8,7 @@ export interface AuthService {
   // messages via cascading FKs), and their auth.users row. After this resolves, the
   // session is invalid — caller should navigate to /signin.
   deleteAccount(): Promise<void>;
+  updateSavedAnswer(userID: string, answer: string, questionID: string): Promise<void>;
 }
 
 export interface MatchingService {

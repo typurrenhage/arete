@@ -28,10 +28,27 @@ export class SupabaseAuth implements AuthService {
       photo_urls: user.profileImageURLs,
       weekly_match_count: user.weeklyMatchCount,
       is_active: user.isActive,
+      saved_answer: user.savedAnswer,
+      saved_answer_question_id: user.savedAnswerQuestionID,
       updated_at: new Date().toISOString(),
     });
     if (error) throw error;
     this.current = user;
+  }
+
+  async updateSavedAnswer(userID: string, answer: string, questionID: string): Promise<void> {
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        saved_answer: answer,
+        saved_answer_question_id: questionID,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', userID);
+    if (error) throw error;
+    if (this.current && this.current.id === userID) {
+      this.current = { ...this.current, savedAnswer: answer, savedAnswerQuestionID: questionID };
+    }
   }
 
   async deleteAccount(): Promise<void> {
@@ -86,5 +103,7 @@ export function rowToUser(row: any): User {
     matchedUserIDs: [],
     passedUserIDs: [],
     isActive: row.is_active,
+    savedAnswer: row.saved_answer ?? null,
+    savedAnswerQuestionID: row.saved_answer_question_id ?? null,
   };
 }
