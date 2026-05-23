@@ -37,7 +37,7 @@ export default function Bio() {
         </View>
         <Text style={styles.micro}>This is your hook. What would make someone want to match with you?</Text>
         <View style={styles.spacer} />
-        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/preview')} disabled={!isValid} />
+        <PrimaryButton title="Continue" onPress={() => router.push('/onboarding/answer' as never)} disabled={!isValid} />
       </SafeAreaView>
     </TouchableWithoutFeedback>
   );

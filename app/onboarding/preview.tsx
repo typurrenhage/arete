@@ -14,7 +14,7 @@ import type { User } from '@/src/models/types';
 export default function Preview() {
   const router = useRouter();
   const { state, reset } = useOnboarding();
-  const { auth, setCurrentUser, authUserID, refreshAllUsers } = useServices();
+  const { auth, setCurrentUser, authUserID, refreshAllUsers, standingQuestion } = useServices();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,6 +28,8 @@ export default function Preview() {
     matchedUserIDs: [],
     passedUserIDs: [],
     isActive: true,
+    savedAnswer: null,
+    savedAnswerQuestionID: null,
   };
 
   const submit = async () => {
@@ -39,7 +41,13 @@ export default function Preview() {
     setError(null);
     try {
       const uploadedURLs = await uploadPhotos(state.profileImageURLs, authUserID);
-      const real: User = { ...previewUser, id: authUserID, profileImageURLs: uploadedURLs };
+      const real: User = {
+        ...previewUser,
+        id: authUserID,
+        profileImageURLs: uploadedURLs,
+        savedAnswer: state.savedAnswer.trim(),
+        savedAnswerQuestionID: standingQuestion?.id ?? null,
+      };
       await auth.updateCurrentUser(real);
       setCurrentUser(real);
       await refreshAllUsers();
@@ -53,7 +61,7 @@ export default function Preview() {
 
   return (
     <SafeAreaView style={styles.root}>
-      <OnboardingProgress step={4} />
+      <OnboardingProgress step={5} />
       <Text style={styles.helper}>This is how you&apos;ll appear to others</Text>
       <View style={styles.cardWrap}>
         <DiscoverCard user={previewUser} />
