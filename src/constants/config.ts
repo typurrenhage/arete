@@ -1,7 +1,5 @@
 export const MatchingConfig = {
   weeklyLimit: 3,
-  swipeThreshold: 100,
-  maxRotationDeg: 15,
 } as const;
 
 export const ProfileConfig = {
