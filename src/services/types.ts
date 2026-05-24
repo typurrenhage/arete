@@ -14,8 +14,8 @@ export interface AuthService {
 export interface MatchingService {
   registerCurrentUser(user: User): Promise<void>;
   fetchCandidates(forUser: User): Promise<User[]>;
-  swipeRight(candidateID: string, currentUserID: string): Promise<Match | null>;
-  swipeLeft(candidateID: string, currentUserID: string): Promise<void>;
+  connect(candidateID: string, currentUserID: string): Promise<Match | null>;
+  pass(candidateID: string, currentUserID: string): Promise<void>;
   getPendingLikeCount(userID: string): Promise<number>;
   // Matches where this user has not yet seen the celebration overlay. Oldest first.
   getUnseenMatches(userID: string): Promise<Match[]>;

@@ -36,7 +36,7 @@ export default function DiscoverScreen() {
     if (d.isAtLimit) return;
     Haptics.impactAsync();
     setSentFlash(true);
-    d.swipeRight();
+    d.connect();
     if (ackTimer.current) clearTimeout(ackTimer.current);
     ackTimer.current = setTimeout(() => {
       setSentFlash(false);
@@ -46,7 +46,7 @@ export default function DiscoverScreen() {
 
   const handlePass = () => {
     Haptics.impactAsync();
-    d.swipeLeft();
+    d.pass();
   };
 
   return (

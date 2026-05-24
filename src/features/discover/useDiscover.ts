@@ -38,12 +38,12 @@ export function useDiscover() {
   const isAtLimit = weekly >= MatchingConfig.weeklyLimit;
   const isDeckEmpty = !loading && index >= candidates.length;
 
-  const swipeRight = async () => {
+  const connect = async () => {
     if (!currentUser || index >= candidates.length) return;
     const candidate = candidates[index];
     setAckName(candidate.name);
     setIndex(index + 1);
-    const match = await matching.swipeRight(candidate.id, currentUser.id);
+    const match = await matching.connect(candidate.id, currentUser.id);
     if (match) {
       setWeekly((w) => w + 1);
       // Match is server-side; let the deferred overlay handle the celebration on
@@ -54,11 +54,11 @@ export function useDiscover() {
     refreshPendingCount();
   };
 
-  const swipeLeft = async () => {
+  const pass = async () => {
     if (!currentUser || index >= candidates.length) return;
     const candidate = candidates[index];
     setIndex(index + 1);
-    await matching.swipeLeft(candidate.id, currentUser.id);
+    await matching.pass(candidate.id, currentUser.id);
     refreshPendingCount();
   };
 
@@ -74,8 +74,8 @@ export function useDiscover() {
     isDeckEmpty,
     ackName,
     refresh,
-    swipeRight,
-    swipeLeft,
+    connect,
+    pass,
     clearAck,
   };
 }
