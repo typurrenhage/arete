@@ -8,8 +8,8 @@ import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { PrimaryButton } from '@/src/components/PrimaryButton';
 import { CapProgressHeader } from '@/src/features/discover/CapProgressHeader';
 import { DiscoverActionBar } from '@/src/features/discover/DiscoverActionBar';
+import { DiscoverCard } from '@/src/features/discover/DiscoverCard';
 import { MatchLimitView } from '@/src/features/discover/MatchLimitView';
-import { SwipeDeck } from '@/src/features/discover/SwipeDeck';
 import { useDiscover } from '@/src/features/discover/useDiscover';
 
 export default function DiscoverScreen() {
@@ -36,7 +36,7 @@ export default function DiscoverScreen() {
     if (d.isAtLimit) return;
     Haptics.impactAsync();
     setSentFlash(true);
-    d.swipeRight();
+    d.connect();
     if (ackTimer.current) clearTimeout(ackTimer.current);
     ackTimer.current = setTimeout(() => {
       setSentFlash(false);
@@ -46,7 +46,7 @@ export default function DiscoverScreen() {
 
   const handlePass = () => {
     Haptics.impactAsync();
-    d.swipeLeft();
+    d.pass();
   };
 
   return (
@@ -74,12 +74,9 @@ export default function DiscoverScreen() {
         </View>
       ) : (
         <>
-          <SwipeDeck
-            candidates={d.candidates}
-            currentIndex={d.index}
-            onSwipeRight={handleConnect}
-            onSwipeLeft={handlePass}
-          />
+          <View style={styles.cardWrap}>
+            {currentCandidate && <DiscoverCard user={currentCandidate} />}
+          </View>
           <DiscoverActionBar
             candidateName={currentCandidate?.name ?? ''}
             sent={sentFlash}
@@ -97,6 +94,7 @@ export default function DiscoverScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md },
+  cardWrap: { flex: 1, paddingHorizontal: 16 },
   empty: { ...Type.headline(22), color: Colors.ink },
   emptySub: {
     ...Type.body(),

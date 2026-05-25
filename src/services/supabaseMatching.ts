@@ -40,14 +40,14 @@ export class SupabaseMatching implements MatchingService {
     return candidates;
   }
 
-  async swipeRight(candidateID: string, _currentUserID: string): Promise<Match | null> {
+  async connect(candidateID: string, _currentUserID: string): Promise<Match | null> {
     const { data, error } = await supabase.rpc('swipe_right', { target: candidateID });
     if (error) throw error;
     if (!data || !data.match) return null;
     return rowToMatch(data.match);
   }
 
-  async swipeLeft(candidateID: string, _currentUserID: string): Promise<void> {
+  async pass(candidateID: string, _currentUserID: string): Promise<void> {
     const { error } = await supabase.rpc('swipe_left', { target: candidateID });
     if (error) throw error;
   }
