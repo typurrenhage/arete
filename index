@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Arete — Your circle is your ceiling</title>
+<meta name="description" content="An app that builds you a circle of high-standard builders. Curated 1:1 introductions, async, no events." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:        #F8F5EF;
+    --surface:   #FFFFFF;
+    --surface-2: #F1ECE3;
+    --accent:    #FF6A1A;
+    --accent-d:  #F25F0F;
+    --ink:       #1A1614;
+    --ink-soft:  #6B645C;
+    --divider:   rgba(26, 22, 20, 0.08);
+    --shadow:    0 4px 16px rgba(42, 31, 20, 0.06);
+    --shadow-sm: 0 2px 8px rgba(42, 31, 20, 0.05);
+
+    --r-card:   12px;
+    --r-button: 10px;
+
+    --s-1:  8px;
+    --s-2: 16px;
+    --s-3: 24px;
+    --s-4: 32px;
+    --s-5: 48px;
+
+    --font:  "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Brand mark ---------- */
+  .alpha {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+    line-height: 0.85;
+    display: inline-block;
+    transform: translateY(0.04em);
+  }
+  .wordmark {
+    font-family: var(--font);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    padding: var(--s-3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar .alpha    { font-size: 28px; }
+  .topbar .wordmark { font-size: 18px; }
+
+  /* ---------- Page frame ---------- */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: var(--s-2) var(--s-3) var(--s-5);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Eyebrow ---------- */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: var(--s-1) 0 var(--s-3);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ---------- Hero ---------- */
+  h1 {
+    margin: 0 0 var(--s-3);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: clamp(38px, 10.5vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  h1 .accent { color: var(--accent); }
+
+  .lede {
+    margin: 0 0 var(--s-4);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 40ch;
+    text-wrap: pretty;
+  }
+  .lede strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    border: 0;
+    border-radius: var(--r-button);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cta:hover  { background: var(--accent-d); }
+  .cta:active { transform: translateY(1px); box-shadow: var(--shadow-sm); }
+  .cta:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .cta-arrow {
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 160ms ease;
+  }
+  .cta:hover .cta-arrow { transform: translateX(2px); }
+
+  /* ---------- Quality note (selectivity, understated) ---------- */
+  .quality {
+    margin: var(--s-3) 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .quality::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 1px;
+    background: var(--ink-soft);
+    opacity: 0.5;
+    margin-top: 0.7em;
+  }
+
+  /* ---------- Product points ---------- */
+  .points {
+    margin: var(--s-5) 0 0;
+    padding: var(--s-3) 0 0;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    list-style: none;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: baseline;
+    gap: var(--s-2);
+  }
+  .points .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .points .label {
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: auto;
+    padding: var(--s-5) var(--s-3) var(--s-4);
+  }
+  .footer-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: var(--s-4) var(--s-3);
+    background: var(--surface);
+    border-radius: var(--r-card);
+    border: 1px solid var(--divider);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .footer-inner .alpha-large {
+    font-size: 40px;
+    display: block;
+    margin-bottom: var(--s-2);
+  }
+  .footer-line {
+    margin: 0 0 var(--s-3);
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .footer-meta {
+    margin-top: var(--s-3);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 720px) {
+    .topbar { padding: var(--s-4) var(--s-5); }
+    main    { padding: var(--s-3) var(--s-5) var(--s-5); }
+    footer  { padding: var(--s-5); }
+    h1      { font-size: 64px; line-height: 1.02; }
+    .lede   { font-size: 18px; }
+    .cta    { width: auto; min-width: 320px; }
+    .footer-inner { padding: var(--s-5) var(--s-4); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta, .cta-arrow { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar" aria-label="Arete">
+    <span class="alpha" aria-hidden="true">α</span>
+    <span class="wordmark">Arete</span>
+  </header>
+
+  <main>
+
+    <p class="eyebrow">An app for your inner circle</p>
+
+    <h1>
+      Your circle is<br />
+      your <span class="accent">ceiling</span>.
+    </h1>
+
+    <p class="lede">
+      Arete is an app that builds you a circle of high-standard
+      builders — the kind of people who quietly raise what you expect
+      of yourself. <strong>Curated 1:1 introductions to people worth
+      knowing.</strong> Async, low-time. No events, no weekly calls,
+      no small talk.
+    </p>
+
+    <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener">
+      <span>Get early access</span>
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <p class="quality">
+      We're early. Onboarding the first members by request to keep the bar high.
+    </p>
+
+    <ul class="points">
+      <li>
+        <span class="num">01</span>
+        <span class="label">Curated, not endless swiping.</span>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <span class="label">People who raise your standards.</span>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <span class="label">Built for busy builders.</span>
+      </li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="alpha alpha-large" aria-hidden="true">α</span>
+      <p class="footer-line">You become who you're around.</p>
+      <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener">
+        <span>Get early access</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="footer-meta">Arete · By request</div>
+    </div>
+  </footer>
+
+</body>
+</html>
