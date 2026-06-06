@@ -6,6 +6,33 @@
 <title>Arete — Your circle is your ceiling</title>
 <meta name="description" content="An app that builds you a circle of high-standard builders. Curated 1:1 introductions, async, no events." />
 
+<!-- Canonical -->
+<link rel="canonical" href="https://tryarete.app/" />
+
+<!-- Icons & theme color -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#FF6A1A" />
+
+<!-- Open Graph (Facebook / LinkedIn / iMessage / Slack) -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tryarete.app/" />
+<meta property="og:site_name" content="Arete" />
+<meta property="og:title" content="Arete — Your circle is your ceiling" />
+<meta property="og:description" content="An app that builds you a circle of high-standard builders. Curated 1:1 introductions, async, no events." />
+<meta property="og:image" content="https://tryarete.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Arete — curated introductions for ambitious builders" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Arete — Your circle is your ceiling" />
+<meta name="twitter:description" content="An app that builds you a circle of high-standard builders. Curated 1:1 introductions, async, no events." />
+<meta name="twitter:image" content="https://tryarete.app/og-image.png" />
+<meta name="twitter:image:alt" content="Arete — curated introductions for ambitious builders" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -287,6 +314,47 @@
     .cta, .cta-arrow { transition: none; }
   }
 </style>
+
+<!-- Structured data: Organization + WebSite + MobileApplication -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://tryarete.app/#organization",
+    "name": "Arete",
+    "url": "https://tryarete.app/",
+    "description": "Arete builds curated 1:1 introductions between ambitious young men who hold themselves to high standards.",
+    "logo": { "@type": "ImageObject", "url": "https://tryarete.app/logo.png" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://tryarete.app/#website",
+    "url": "https://tryarete.app/",
+    "name": "Arete",
+    "description": "An app that builds you a circle of high-standard builders. Curated 1:1 introductions, async, no events.",
+    "publisher": { "@id": "https://tryarete.app/#organization" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": "https://tryarete.app/#app",
+    "name": "Arete",
+    "description": "An invite-only mobile app delivering curated, async 1:1 warm introductions for ambitious young men — no events, no endless swiping.",
+    "url": "https://tryarete.app/",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "iOS, Android",
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/PreOrder",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": { "@id": "https://tryarete.app/#organization" }
+  }
+]
+</script>
 </head>
 <body>
 
@@ -314,7 +382,7 @@
       </strong>
     </p>
 
-    <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener">
+    <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener noreferrer">
       <span>Get early access</span>
       <span class="cta-arrow" aria-hidden="true">→</span>
     </a>
@@ -344,7 +412,7 @@
     <div class="footer-inner">
       <span class="alpha alpha-large" aria-hidden="true">α</span>
       <p class="footer-line">You become who you're around.</p>
-      <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener">
+      <a class="cta" href="https://tally.so/r/RGb2Vj" target="_blank" rel="noopener noreferrer">
         <span>Get early access</span>
         <span class="cta-arrow" aria-hidden="true">→</span>
       </a>
