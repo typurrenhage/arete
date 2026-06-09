@@ -19,6 +19,7 @@ import { ChatContextCard } from '@/src/features/conversations/ChatContextCard';
 import { MeetNudge } from '@/src/features/conversations/MeetNudge';
 import { ConversationPromptCard } from '@/src/features/conversations/ConversationPromptCard';
 import { ReactionBar } from '@/src/features/conversations/ReactionBar';
+import { MeetCard } from '@/src/features/conversations/MeetCard';
 import { useChat } from '@/src/features/conversations/useChat';
 import type { Message } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
@@ -119,6 +120,16 @@ export default function ChatScreen() {
             );
           }}
         />
+
+        {(chat.bothWantMeet || chat.warm) && (
+          <View style={styles.promptStack}>
+            <MeetCard
+              state={chat.bothWantMeet ? 'mutual' : chat.myMeetIntent != null ? 'waiting' : 'available'}
+              partnerName={partner?.name ?? 'They'}
+              onExpress={chat.expressMeetIntent}
+            />
+          </View>
+        )}
 
         {standingQuestion && (
           <View style={styles.promptStack}>

@@ -119,6 +119,43 @@ export class SupabaseMatching implements MatchingService {
     if (!data) return null;
     return rowToMatch(data);
   }
+
+  async setMeetIntent(matchID: string, userID: string): Promise<Match> {
+    const { data: match, error: readErr } = await supabase
+      .from('matches')
+      .select('user_a_id, user_b_id')
+      .eq('id', matchID)
+      .single();
+    if (readErr) throw readErr;
+    const col = match.user_a_id === userID ? 'user_a_meet_at' : 'user_b_meet_at';
+    const { data, error } = await supabase
+      .from('matches')
+      .update({ [col]: new Date().toISOString() })
+      .eq('id', matchID)
+      .select()
+      .single();
+    if (error) throw error;
+    return rowToMatch(data);
+  }
+
+  subscribeToMatch(conversationID: string, onChange: () => void): () => void {
+    const channel = supabase
+      .channel(`match:${conversationID}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'matches',
+          filter: `conversation_id=eq.${conversationID}`,
+        },
+        () => onChange(),
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }
 }
 
 function score(candidate: User, current: User): number {
@@ -139,6 +176,10 @@ export function rowToMatch(row: any): Match {
     seenAt: {
       [row.user_a_id]: row.user_a_seen_at ? new Date(row.user_a_seen_at).getTime() : null,
       [row.user_b_id]: row.user_b_seen_at ? new Date(row.user_b_seen_at).getTime() : null,
+    },
+    meetIntents: {
+      [row.user_a_id]: row.user_a_meet_at ? new Date(row.user_a_meet_at).getTime() : null,
+      [row.user_b_id]: row.user_b_meet_at ? new Date(row.user_b_meet_at).getTime() : null,
     },
   };
 }

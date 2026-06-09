@@ -40,6 +40,14 @@ export function useChat(conversationID: string) {
     return unsub;
   }, [conversationID, currentUser, messaging]);
 
+  useEffect(() => {
+    if (!currentUser) return;
+    const unsub = matching.subscribeToMatch(conversationID, () => {
+      matching.fetchMatchByConversation(conversationID).then(setMatch);
+    });
+    return unsub;
+  }, [conversationID, currentUser, matching]);
+
   const send = async (text?: string) => {
     if (!currentUser || sendingRef.current) return;
     const content = (text ?? input).trim();
@@ -69,6 +77,13 @@ export function useChat(conversationID: string) {
     }
   };
 
+  const expressMeetIntent = async () => {
+    if (!currentUser || !match) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    const updated = await matching.setMeetIntent(match.id, currentUser.id);
+    setMatch(updated);
+  };
+
   const showPrompts = messages.filter((m) => !m.isPrompt).length === 0;
   const prompts = conversation?.assignedPrompts ?? [];
 
@@ -76,6 +91,22 @@ export function useChat(conversationID: string) {
   const myUnlockAnswer = currentUser ? (match?.unlockAnswers[currentUser.id] ?? null) : null;
   const partnerID = currentUser ? match?.userIDs.find((u) => u !== currentUser.id) ?? null : null;
   const theirUnlockAnswer = partnerID ? (match?.unlockAnswers[partnerID] ?? null) : null;
+
+  // "Warm" = both participants have messaged on 2+ distinct calendar days.
+  const distinctMessageDays = (uid: string) => {
+    const days = new Set<string>();
+    for (const m of messages) {
+      if (m.senderID === uid) days.add(new Date(m.timestamp).toDateString());
+    }
+    return days.size;
+  };
+  const warm =
+    !!currentUser && partnerID != null
+      ? distinctMessageDays(currentUser.id) >= 2 && distinctMessageDays(partnerID) >= 2
+      : false;
+  const myMeetIntent = currentUser ? (match?.meetIntents[currentUser.id] ?? null) : null;
+  const theirMeetIntent = partnerID ? (match?.meetIntents[partnerID] ?? null) : null;
+  const bothWantMeet = myMeetIntent != null && theirMeetIntent != null;
 
   return {
     conversation,
@@ -91,5 +122,9 @@ export function useChat(conversationID: string) {
     theirUnlockAnswer,
     reactions,
     toggleReaction,
+    warm,
+    myMeetIntent,
+    bothWantMeet,
+    expressMeetIntent,
   };
 }
