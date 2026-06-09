@@ -8,6 +8,8 @@ import type { Conversation } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 import { supabase } from '@/src/services/supabase';
 
+const COOLING_MS = 5 * 24 * 60 * 60 * 1000;
+
 export default function Connections() {
   const router = useRouter();
   const { messaging, currentUser, allUsers, refreshAllUsers } = useServices();
@@ -68,6 +70,11 @@ export default function Connections() {
   return (
     <SafeAreaView style={styles.root}>
       <Text style={styles.title}>Friends</Text>
+      {convs.length > 0 && (
+        <Text style={styles.subtitle}>
+          {convs.length} {convs.length === 1 ? 'connection' : 'connections'} · tend the ones that matter
+        </Text>
+      )}
       {loaded && convs.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>No friends yet</Text>
@@ -75,16 +82,30 @@ export default function Connections() {
         </View>
       ) : (
         <FlatList
-          data={convs}
+          data={[...convs].sort((a, b) => {
+            const aTurn = a.lastMessage === '' || a.lastMessageSenderID !== currentUser.id;
+            const bTurn = b.lastMessage === '' || b.lastMessageSenderID !== currentUser.id;
+            if (aTurn !== bTurn) return aTurn ? -1 : 1;
+            return b.lastMessageTimestamp - a.lastMessageTimestamp;
+          })}
           keyExtractor={(c) => c.id}
           contentContainerStyle={styles.list}
           renderItem={({ item }) => {
             const partnerID = item.participantIDs.find((id) => id !== currentUser.id);
             const partner = allUsers.find((u) => u.id === partnerID);
             if (!partner) return null;
+            const isNew = item.lastMessage === '';
+            const yourTurn = isNew || item.lastMessageSenderID !== currentUser.id;
+            const cooling = !isNew && Date.now() - item.lastMessageTimestamp > COOLING_MS;
             return (
               <Pressable onPress={() => router.push(`/chat/${item.id}`)}>
-                <ConversationRow conversation={item} partner={partner} />
+                <ConversationRow
+                  conversation={item}
+                  partner={partner}
+                  yourTurn={yourTurn}
+                  isNew={isNew}
+                  cooling={cooling}
+                />
               </Pressable>
             );
           }}
@@ -97,6 +118,7 @@ export default function Connections() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm },
   title: { ...Type.headline(32), color: Colors.ink, marginTop: Spacing.sm, marginBottom: Spacing.sm },
+  subtitle: { ...Type.body(13), color: Colors.inkSoft, marginBottom: Spacing.sm },
   list: { paddingBottom: Spacing.lg },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   emptyTitle: { ...Type.headline(22), color: Colors.ink },

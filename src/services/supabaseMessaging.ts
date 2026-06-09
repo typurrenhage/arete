@@ -32,6 +32,7 @@ export class SupabaseMessaging implements MessagingService {
           participantIDs: [row.user_a_id, row.user_b_id],
           lastMessage: c.last_message ?? '',
           lastMessageTimestamp: new Date(c.last_message_timestamp).getTime(),
+          lastMessageSenderID: c.last_message_sender_id ?? null,
           assignedPrompts: c.assigned_prompts ?? [],
         };
       })

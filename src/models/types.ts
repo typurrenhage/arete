@@ -37,6 +37,7 @@ export interface Conversation {
   participantIDs: string[];
   lastMessage: string;
   lastMessageTimestamp: number;
+  lastMessageSenderID: string | null;
   assignedPrompts: string[];
 }
 
