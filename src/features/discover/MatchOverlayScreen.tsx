@@ -1,4 +1,6 @@
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import * as Haptics from 'expo-haptics';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlowWrap } from '@/src/components/FlowWrap';
 import { TagChip } from '@/src/components/TagChip';
@@ -16,6 +18,15 @@ interface Props {
 }
 
 export function MatchOverlayScreen({ match, currentUser, partner, resetDayLabel, onUnlock, onDismiss }: Props) {
+  const scale = useRef(new Animated.Value(0.6)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    Animated.parallel([
+      Animated.spring(scale, { toValue: 1, damping: 9, stiffness: 140, useNativeDriver: true }),
+      Animated.timing(opacity, { toValue: 1, duration: 280, useNativeDriver: true }),
+    ]).start();
+  }, [opacity, scale]);
   const myTags = new Set(currentUser.tags);
   const sharedTags = partner.tags.filter((t) => myTags.has(t));
   const weeklyCount = currentUser.weeklyMatchCount;
@@ -24,9 +35,9 @@ export function MatchOverlayScreen({ match, currentUser, partner, resetDayLabel,
   return (
     <SafeAreaView style={styles.root}>
       <View style={styles.center}>
-        <View style={styles.disk}>
+        <Animated.View style={[styles.disk, { transform: [{ scale }], opacity }]}>
           <Text style={styles.diskAlpha}>α</Text>
-        </View>
+        </Animated.View>
 
         <Text style={styles.headline}>You connected.</Text>
         <Text style={styles.subline} numberOfLines={2}>
