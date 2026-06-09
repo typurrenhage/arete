@@ -22,9 +22,6 @@ export interface Match {
   // Keyed by user id. null/undefined means that participant has not yet seen the
   // match celebration overlay.
   seenAt: Record<string, number | null>;
-  // Keyed by user id. Timestamp when that participant expressed interest in meeting
-  // up; null means they haven't. Both non-null = mutual.
-  meetIntents: Record<string, number | null>;
 }
 
 export interface Message {

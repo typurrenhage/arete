@@ -25,10 +25,6 @@ export interface MatchingService {
   submitUnlockAnswer(matchID: string, userID: string, answer: string): Promise<Match>;
   // Locate the match backing a conversation (used for chat unlock gating).
   fetchMatchByConversation(conversationID: string): Promise<Match | null>;
-  // Records the caller's "I'd be up for meeting" intent on the match. Returns the updated match.
-  setMeetIntent(matchID: string, userID: string): Promise<Match>;
-  // Fires onChange() on any update to the match backing this conversation. Returns unsubscribe.
-  subscribeToMatch(conversationID: string, onChange: () => void): () => void;
 }
 
 export interface MessagingService {
