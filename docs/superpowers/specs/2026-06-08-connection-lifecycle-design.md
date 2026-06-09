@@ -123,7 +123,7 @@ Organized by the stages a connection moves through. Recommended option is **bold
 
 ---
 
-## 7. Introductions (expansion via trust — first fast-follow)
+## 7. Introductions (expansion via trust) — ✅ BUILT (migration 24)
 
 A trust-weighted way to create *new 1:1s*. Reuses the match conceptual model, so there is zero new mental model (Nielsen consistency).
 
@@ -139,7 +139,7 @@ A trust-weighted way to create *new 1:1s*. Reuses the match conceptual model, so
 
 ---
 
-## 8. Circles (small earned-access groups — second fast-follow)
+## 8. Circles (small earned-access groups) — ✅ BUILT (migration 25)
 
 The founder's three group vignettes ("you should meet this guy" / "small gc to discuss X" / "NYC gc we hang out") reduce to **invite-only small groups oriented toward meeting up**. Built on the "earned access, no money" buy-in stack.
 
@@ -182,8 +182,8 @@ Money works as a commitment device + filter. For Arete the essential filter is *
 | **0 — Turn on what's built** | A1, A2, B1, B2 | Stop chats dying at message 0; celebrate the match | Mostly wiring up existing assets/flags |
 | **1 — Sustain core** ⭐ | C2, C1(a), C4, E1, E2 | The anti-fizzle engine | The approved first build |
 | ~~2 — Graduate~~ | ~~D1~~ | **Removed** — meeting stays organic, no in-app prompt | Built then reverted |
-| **3 — Introductions** | §7 | Growth via trust | Can move earlier if the growth lever is wanted sooner |
-| **4 — Circles** | §8 | Earned-access small groups | After 1:1 retention is proven |
+| **3 — Introductions** ✅ | §7 | Growth via trust | Built (migration 24) |
+| **4 — Circles** ✅ | §8 | Earned-access small groups | Built (migration 25, Circles tab) |
 | **Deferred** | C3, C1(b), paid Circles | — | Spec-first when revisited |
 
 ---
