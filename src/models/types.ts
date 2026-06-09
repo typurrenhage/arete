@@ -54,6 +54,29 @@ export interface Introduction {
   note: string;
 }
 
+export interface Circle {
+  id: string;
+  name: string;
+  topic: string | null;
+  createdBy: string;
+  createdAt: number;
+}
+
+export interface CircleInvite {
+  id: string;
+  circleID: string;
+  circleName: string;
+  inviterID: string;
+}
+
+export interface CircleMessage {
+  id: string;
+  circleID: string;
+  senderID: string;
+  text: string;
+  timestamp: number;
+}
+
 export interface Reaction {
   messageID: string;
   userID: string;

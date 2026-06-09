@@ -1,4 +1,4 @@
-import type { Conversation, Introduction, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
+import type { Circle, CircleInvite, CircleMessage, Conversation, Introduction, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
 
 export interface AuthService {
   getCurrentUser(): User | null;
@@ -84,4 +84,25 @@ export interface ModerationService {
 export interface ContentService {
   // Returns the currently active global standing question. Throws if none active.
   fetchActiveStandingQuestion(): Promise<StandingQuestion>;
+}
+
+export interface CirclesService {
+  // Circles the user is a member of.
+  fetchMyCircles(userID: string): Promise<Circle[]>;
+  // Pending circle invites for this user.
+  fetchIncomingInvites(userID: string): Promise<CircleInvite[]>;
+  // Create a circle (caller becomes the first member). Returns the new circle id.
+  createCircle(name: string, topic: string): Promise<string>;
+  // Invite one of your connections to a circle you belong to.
+  inviteToCircle(circleID: string, inviteeID: string): Promise<void>;
+  // Accept an invite -> join. Returns the circle id.
+  acceptInvite(inviteID: string): Promise<string>;
+  // Decline an invite (silently).
+  declineInvite(inviteID: string): Promise<void>;
+  fetchCircle(circleID: string): Promise<Circle | null>;
+  fetchMemberIDs(circleID: string): Promise<string[]>;
+  fetchMessages(circleID: string): Promise<CircleMessage[]>;
+  sendMessage(circleID: string, senderID: string, text: string): Promise<CircleMessage>;
+  // Subscribes to new circle messages. Returns an unsubscribe function.
+  subscribeToMessages(circleID: string, onMessage: (m: CircleMessage) => void): () => void;
 }

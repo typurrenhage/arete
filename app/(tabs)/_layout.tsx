@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Compass, User, Users } from 'lucide-react-native';
+import { Compass, Orbit, User, Users } from 'lucide-react-native';
 import { Colors } from '@/src/constants/theme';
 
 export default function TabsLayout() {
@@ -23,6 +23,13 @@ export default function TabsLayout() {
         options={{
           title: 'Friends',
           tabBarIcon: ({ color }) => <Users color={color} size={22} strokeWidth={1.75} />,
+        }}
+      />
+      <Tabs.Screen
+        name="circles"
+        options={{
+          title: 'Circles',
+          tabBarIcon: ({ color }) => <Orbit color={color} size={22} strokeWidth={1.75} />,
         }}
       />
       <Tabs.Screen
