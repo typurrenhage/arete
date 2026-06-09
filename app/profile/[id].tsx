@@ -13,9 +13,10 @@ import { supabase } from '@/src/services/supabase';
 export default function PublicProfile() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { allUsers, moderation, currentUser } = useServices();
+  const { allUsers, moderation, currentUser, matching } = useServices();
   const [user, setUser] = useState<User | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [connectionIDs, setConnectionIDs] = useState<string[]>([]);
 
   useEffect(() => {
     if (!id) return;
@@ -34,6 +35,11 @@ export default function PublicProfile() {
         else setNotFound(true);
       });
   }, [id, allUsers]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    matching.fetchMyConnectionIDs(currentUser.id).then(setConnectionIDs).catch(() => {});
+  }, [currentUser, matching]);
 
   const confirmBlock = () => {
     if (!user) return;
@@ -87,12 +93,21 @@ export default function PublicProfile() {
   }
 
   const isSelf = currentUser?.id === user.id;
+  const isConnection = connectionIDs.includes(user.id);
 
   return (
     <SafeAreaView style={styles.root}>
       <Stack.Screen options={{ title: user.name }} />
       <ScrollView contentContainerStyle={styles.scroll}>
         <DiscoverCard user={user} />
+        {isConnection && !isSelf && (
+          <View style={styles.introAction}>
+            <PrimaryButton
+              title={`Introduce ${user.name}…`}
+              onPress={() => router.push(`/introduce/${user.id}` as never)}
+            />
+          </View>
+        )}
         {!isSelf && (
           <View style={styles.modActions}>
             <PrimaryButton title={`Block ${user.name}`} onPress={confirmBlock} variant="outlined" />
@@ -112,6 +127,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.md, gap: Spacing.sm },
   title: { ...Type.headline(22), color: Colors.ink },
   sub: { ...Type.body(), color: Colors.inkSoft, textAlign: 'center' },
+  introAction: { marginTop: Spacing.md },
   modActions: { marginTop: Spacing.lg, gap: Spacing.md, alignItems: 'center' },
   reportLink: { ...Type.micro(), color: Colors.warning, textDecorationLine: 'underline' },
 });

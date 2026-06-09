@@ -1,4 +1,4 @@
-import type { Conversation, Match, Message, StandingQuestion, User } from '@/src/models/types';
+import type { Circle, CircleInvite, CircleMessage, Conversation, Introduction, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
 
 export interface AuthService {
   getCurrentUser(): User | null;
@@ -25,6 +25,16 @@ export interface MatchingService {
   submitUnlockAnswer(matchID: string, userID: string, answer: string): Promise<Match>;
   // Locate the match backing a conversation (used for chat unlock gating).
   fetchMatchByConversation(conversationID: string): Promise<Match | null>;
+  // IDs of users the given user is matched with (their connections).
+  fetchMyConnectionIDs(userID: string): Promise<string[]>;
+  // Introductions awaiting this user's response (not yet accepted/declined/resolved).
+  fetchIncomingIntroductions(userID: string): Promise<Introduction[]>;
+  // Introduce two of your connections. Validated server-side; doesn't burn the weekly cap.
+  createIntroduction(inviteeAID: string, inviteeBID: string, note: string): Promise<void>;
+  // Accept an introduction. Returns the new conversation id if this makes it mutual, else null.
+  acceptIntroduction(introID: string): Promise<string | null>;
+  // Silently decline an introduction (the other party is never told).
+  declineIntroduction(introID: string): Promise<void>;
 }
 
 export interface MessagingService {
@@ -36,6 +46,14 @@ export interface MessagingService {
   // Returns epoch ms of when the match for this conversation was created, or null if no
   // matching row exists. Used by the chat screen to compute match age for the meet nudge.
   fetchMatchCreatedAt(conversationID: string): Promise<number | null>;
+  // All reactions in a conversation (RLS-scoped to participants).
+  fetchReactions(conversationID: string): Promise<Reaction[]>;
+  // Upsert the caller's reaction on a message (replaces any prior emoji).
+  setReaction(messageID: string, conversationID: string, userID: string, emoji: string): Promise<void>;
+  // Remove the caller's reaction from a message.
+  clearReaction(messageID: string, userID: string): Promise<void>;
+  // Fires onChange() on any reaction insert/update/delete in the conversation. Returns unsubscribe.
+  subscribeToReactions(conversationID: string, onChange: () => void): () => void;
 }
 
 export interface ModerationService {
@@ -66,4 +84,25 @@ export interface ModerationService {
 export interface ContentService {
   // Returns the currently active global standing question. Throws if none active.
   fetchActiveStandingQuestion(): Promise<StandingQuestion>;
+}
+
+export interface CirclesService {
+  // Circles the user is a member of.
+  fetchMyCircles(userID: string): Promise<Circle[]>;
+  // Pending circle invites for this user.
+  fetchIncomingInvites(userID: string): Promise<CircleInvite[]>;
+  // Create a circle (caller becomes the first member). Returns the new circle id.
+  createCircle(name: string, topic: string): Promise<string>;
+  // Invite one of your connections to a circle you belong to.
+  inviteToCircle(circleID: string, inviteeID: string): Promise<void>;
+  // Accept an invite -> join. Returns the circle id.
+  acceptInvite(inviteID: string): Promise<string>;
+  // Decline an invite (silently).
+  declineInvite(inviteID: string): Promise<void>;
+  fetchCircle(circleID: string): Promise<Circle | null>;
+  fetchMemberIDs(circleID: string): Promise<string[]>;
+  fetchMessages(circleID: string): Promise<CircleMessage[]>;
+  sendMessage(circleID: string, senderID: string, text: string): Promise<CircleMessage>;
+  // Subscribes to new circle messages. Returns an unsubscribe function.
+  subscribeToMessages(circleID: string, onMessage: (m: CircleMessage) => void): () => void;
 }

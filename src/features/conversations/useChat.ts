@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
-import type { Conversation, Match, Message } from '@/src/models/types';
+import type { Conversation, Match, Message, Reaction } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 
 export function useChat(conversationID: string) {
@@ -10,6 +10,7 @@ export function useChat(conversationID: string) {
   const [match, setMatch] = useState<Match | null>(null);
   const [matchCreatedAt, setMatchCreatedAt] = useState<number | null>(null);
   const [input, setInput] = useState('');
+  const [reactions, setReactions] = useState<Reaction[]>([]);
   const sendingRef = useRef(false);
 
   useEffect(() => {
@@ -31,6 +32,14 @@ export function useChat(conversationID: string) {
     return unsub;
   }, [conversationID, currentUser, messaging]);
 
+  useEffect(() => {
+    if (!currentUser) return;
+    const refetch = () => messaging.fetchReactions(conversationID).then(setReactions);
+    refetch();
+    const unsub = messaging.subscribeToReactions(conversationID, refetch);
+    return unsub;
+  }, [conversationID, currentUser, messaging]);
+
   const send = async (text?: string) => {
     if (!currentUser || sendingRef.current) return;
     const content = (text ?? input).trim();
@@ -41,6 +50,23 @@ export function useChat(conversationID: string) {
     const msg = await messaging.sendMessage(content, conversationID, currentUser.id);
     setMessages((prev) => (prev.some((x) => x.id === msg.id) ? prev : [...prev, msg]));
     sendingRef.current = false;
+  };
+
+  const toggleReaction = async (messageID: string, emoji: string) => {
+    if (!currentUser) return;
+    const mine = reactions.find((r) => r.messageID === messageID && r.userID === currentUser.id);
+    if (mine && mine.emoji === emoji) {
+      setReactions((prev) =>
+        prev.filter((r) => !(r.messageID === messageID && r.userID === currentUser.id)),
+      );
+      await messaging.clearReaction(messageID, currentUser.id);
+    } else {
+      setReactions((prev) => [
+        ...prev.filter((r) => !(r.messageID === messageID && r.userID === currentUser.id)),
+        { messageID, userID: currentUser.id, emoji },
+      ]);
+      await messaging.setReaction(messageID, conversationID, currentUser.id, emoji);
+    }
   };
 
   const showPrompts = messages.filter((m) => !m.isPrompt).length === 0;
@@ -63,5 +89,7 @@ export function useChat(conversationID: string) {
     match,
     myUnlockAnswer,
     theirUnlockAnswer,
+    reactions,
+    toggleReaction,
   };
 }

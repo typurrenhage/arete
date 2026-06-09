@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 import type { Match, StandingQuestion, User } from '@/src/models/types';
 import type {
   AuthService,
+  CirclesService,
   ContentService,
   MatchingService,
   MessagingService,
@@ -13,6 +14,7 @@ import { SupabaseMatching } from './supabaseMatching';
 import { SupabaseMessaging } from './supabaseMessaging';
 import { SupabaseModeration } from './supabaseModeration';
 import { SupabaseContent } from './contentService';
+import { SupabaseCircles } from './supabaseCircles';
 import { registerForPushNotifications } from './pushNotifications';
 import { supabase } from './supabase';
 
@@ -22,6 +24,7 @@ interface ServicesValue {
   messaging: MessagingService;
   moderation: ModerationService;
   content: ContentService;
+  circles: CirclesService;
   currentUser: User | null;
   setCurrentUser: (u: User | null) => void;
   authReady: boolean;
@@ -48,6 +51,7 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
   const messagingRef = useRef<SupabaseMessaging>(new SupabaseMessaging());
   const moderationRef = useRef<SupabaseModeration>(new SupabaseModeration());
   const contentRef = useRef<SupabaseContent>(new SupabaseContent());
+  const circlesRef = useRef<SupabaseCircles>(new SupabaseCircles());
 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -145,6 +149,7 @@ export function ServicesProvider({ children }: { children: React.ReactNode }) {
       messaging: messagingRef.current,
       moderation: moderationRef.current,
       content: contentRef.current,
+      circles: circlesRef.current,
       currentUser,
       setCurrentUser: (u) => {
         authRef.current.setCurrentUser(u);

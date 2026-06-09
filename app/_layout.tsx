@@ -39,6 +39,10 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="chat/[id]" options={lightHeader} />
           <Stack.Screen name="profile/[id]" options={{ ...lightHeader, headerTitle: 'Profile' }} />
+          <Stack.Screen name="introduce/[id]" options={lightHeader} />
+          <Stack.Screen name="circle/create" options={lightHeader} />
+          <Stack.Screen name="circle/[id]" options={lightHeader} />
+          <Stack.Screen name="circle-invite/[id]" options={lightHeader} />
           <Stack.Screen name="report/[id]" options={lightHeader} />
           <Stack.Screen name="blocked" options={lightHeader} />
           <Stack.Screen name="match" options={{ presentation: 'modal', gestureEnabled: false }} />

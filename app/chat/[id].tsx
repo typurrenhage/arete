@@ -1,5 +1,6 @@
 import { Redirect, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
+import * as Haptics from 'expo-haptics';
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -16,7 +17,8 @@ import { FeatureFlags } from '@/src/constants/config';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { ChatContextCard } from '@/src/features/conversations/ChatContextCard';
 import { MeetNudge } from '@/src/features/conversations/MeetNudge';
-import { PromptCard } from '@/src/features/conversations/PromptCard';
+import { ConversationPromptCard } from '@/src/features/conversations/ConversationPromptCard';
+import { ReactionBar } from '@/src/features/conversations/ReactionBar';
 import { useChat } from '@/src/features/conversations/useChat';
 import type { Message } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
@@ -26,10 +28,11 @@ const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { currentUser, allUsers } = useServices();
+  const { currentUser, allUsers, standingQuestion } = useServices();
   const chat = useChat(id);
   const listRef = useRef<FlatList<Message>>(null);
   const [nudgeDismissed, setNudgeDismissed] = useState(false);
+  const [reactingTo, setReactingTo] = useState<string | null>(null);
 
   useEffect(() => {
     if (chat.messages.length > 0) listRef.current?.scrollToEnd({ animated: true });
@@ -92,14 +95,44 @@ export default function ChatScreen() {
               />
             ) : null
           }
-          renderItem={({ item }) => <MessageBubble msg={item} isMe={item.senderID === currentUser.id} />}
+          renderItem={({ item }) => {
+            const myReaction =
+              chat.reactions.find((r) => r.messageID === item.id && r.userID === currentUser.id)?.emoji ?? null;
+            const partnerReaction =
+              chat.reactions.find((r) => r.messageID === item.id && r.userID !== currentUser.id)?.emoji ?? null;
+            return (
+              <MessageBubble
+                msg={item}
+                isMe={item.senderID === currentUser.id}
+                myReaction={myReaction}
+                partnerReaction={partnerReaction}
+                barOpen={reactingTo === item.id}
+                onLongPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  setReactingTo((prev) => (prev === item.id ? null : item.id));
+                }}
+                onPick={(emoji) => {
+                  chat.toggleReaction(item.id, emoji);
+                  setReactingTo(null);
+                }}
+              />
+            );
+          }}
         />
 
-        {FeatureFlags.SHOW_LEGACY_PROMPTS && chat.showPrompts && (
+        {standingQuestion && (
           <View style={styles.promptStack}>
-            {chat.prompts.map((p) => (
-              <PromptCard key={p} text={p} onPress={() => chat.setInput(p)} />
-            ))}
+            <ConversationPromptCard
+              question={standingQuestion.text}
+              savedAnswer={currentUser.savedAnswer}
+              variant={chat.messages.length === 0 ? 'opener' : 'beat'}
+              onUseAnswer={(a) => chat.setInput(a)}
+              onWriteAnswer={() =>
+                chat.match
+                  ? router.push(`/match/${chat.match.id}/unlock` as never)
+                  : undefined
+              }
+            />
           </View>
         )}
 
@@ -128,11 +161,38 @@ export default function ChatScreen() {
   );
 }
 
-function MessageBubble({ msg, isMe }: { msg: Message; isMe: boolean }) {
+function MessageBubble({
+  msg,
+  isMe,
+  myReaction,
+  partnerReaction,
+  barOpen,
+  onLongPress,
+  onPick,
+}: {
+  msg: Message;
+  isMe: boolean;
+  myReaction: string | null;
+  partnerReaction: string | null;
+  barOpen: boolean;
+  onLongPress: () => void;
+  onPick: (emoji: string) => void;
+}) {
+  const reactions = [partnerReaction, myReaction].filter(Boolean) as string[];
   return (
     <View style={[styles.bubbleRow, isMe ? styles.alignRight : styles.alignLeft]}>
-      <View style={[styles.bubble, isMe ? styles.bubbleMe : styles.bubbleThem]}>
-        <Text style={[styles.bubbleText, isMe && styles.bubbleTextMe]}>{msg.text}</Text>
+      <View style={{ alignItems: isMe ? 'flex-end' : 'flex-start' }}>
+        {barOpen && <ReactionBar onPick={onPick} />}
+        <Pressable onLongPress={onLongPress} delayLongPress={250}>
+          <View style={[styles.bubble, isMe ? styles.bubbleMe : styles.bubbleThem]}>
+            <Text style={[styles.bubbleText, isMe && styles.bubbleTextMe]}>{msg.text}</Text>
+          </View>
+        </Pressable>
+        {reactions.length > 0 && (
+          <View style={styles.reactionPill}>
+            <Text style={styles.reactionText}>{reactions.join(' ')}</Text>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -176,4 +236,12 @@ const styles = StyleSheet.create({
   sendIcon: { color: Colors.accent, fontSize: 28, fontWeight: '700' },
   headerTitle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerTitleText: { ...Type.label(), color: Colors.ink, fontSize: 17 },
+  reactionPill: {
+    backgroundColor: Colors.surface,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginTop: -6,
+  },
+  reactionText: { fontSize: 13 },
 });
