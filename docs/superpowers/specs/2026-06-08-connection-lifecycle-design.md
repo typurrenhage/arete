@@ -111,8 +111,9 @@ Organized by the stages a connection moves through. Recommended option is **bold
 
 ### Stage 4 — GRADUATE (gentle escalation)
 
-**D1 · Mutual, signal-gated meet/Zoom.** Reimagine the dormant `SHOW_MEET_NUDGE`. The old version fired on a **timer** (mistimed → bad feelings). Instead, surface "want to take this to a call?" **only when both signals are warm** (both messaged across multiple days, recent mutual activity), as a **double-opt-in reveal — like the match itself**: if you suggest and they don't engage, it quietly never surfaces as a rejection. Add a tiny scheduling helper (propose 3 times / drop a link) since logistics, not desire, is usually the scarcest link.
-- Options: **(c) mutual double-opt-in reveal** · (b) gentle one-sided when warm · (a) old timer (rejected).
+**D1 · Mutual, signal-gated meet/Zoom.** Reimagine the dormant `SHOW_MEET_NUDGE`. The old version fired on a **timer** (mistimed → bad feelings). Instead, surface "I'd be up for meeting" **only when both signals are warm**, as a **double-opt-in reveal — like the match itself**: if you express interest and they don't, it quietly never surfaces as a rejection.
+- **Built (Phase 2, migration 23):** warm gate = **both messaged on 2+ distinct days** (founder choice); **reveal-only — no scheduling helper** (founder choice: just celebrate the mutual interest, coordinate freely in chat). Stored as `matches.user_a/b_meet_at`; mutual-state push fires once; reveal is live via matches realtime.
+- Options chosen: **(c) mutual double-opt-in reveal** · (b) gentle one-sided when warm · (a) old timer (rejected).
 
 ### Stage 5 — TEND (the Friends tab)
 
@@ -201,5 +202,4 @@ Money works as a commitment device + filter. For Arete the essential filter is *
 ## 12. Open questions
 
 - C1 beat cadence/visibility details (every living connection? opt-out?) — finalize in plan.
-- D1 exact "warm" threshold (how many distinct active days before the reveal is offered).
 - Reaction set (which emojis) — small and brand-appropriate.
