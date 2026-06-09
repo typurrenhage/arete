@@ -1,4 +1,4 @@
-import type { Conversation, Match, Message, StandingQuestion, User } from '@/src/models/types';
+import type { Conversation, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
 
 export interface AuthService {
   getCurrentUser(): User | null;
@@ -36,6 +36,14 @@ export interface MessagingService {
   // Returns epoch ms of when the match for this conversation was created, or null if no
   // matching row exists. Used by the chat screen to compute match age for the meet nudge.
   fetchMatchCreatedAt(conversationID: string): Promise<number | null>;
+  // All reactions in a conversation (RLS-scoped to participants).
+  fetchReactions(conversationID: string): Promise<Reaction[]>;
+  // Upsert the caller's reaction on a message (replaces any prior emoji).
+  setReaction(messageID: string, conversationID: string, userID: string, emoji: string): Promise<void>;
+  // Remove the caller's reaction from a message.
+  clearReaction(messageID: string, userID: string): Promise<void>;
+  // Fires onChange() on any reaction insert/update/delete in the conversation. Returns unsubscribe.
+  subscribeToReactions(conversationID: string, onChange: () => void): () => void;
 }
 
 export interface ModerationService {

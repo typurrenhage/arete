@@ -1,4 +1,4 @@
-import type { Conversation, Message } from '@/src/models/types';
+import type { Conversation, Message, Reaction } from '@/src/models/types';
 import type { MessagingService } from './types';
 import { supabase } from './supabase';
 
@@ -93,6 +93,62 @@ export class SupabaseMessaging implements MessagingService {
     if (error) throw error;
     if (!data?.created_at) return null;
     return new Date(data.created_at).getTime();
+  }
+
+  async fetchReactions(conversationID: string): Promise<Reaction[]> {
+    const { data, error } = await supabase
+      .from('message_reactions')
+      .select('message_id, user_id, emoji')
+      .eq('conversation_id', conversationID);
+    if (error) throw error;
+    return (data ?? []).map((r: any) => ({
+      messageID: r.message_id,
+      userID: r.user_id,
+      emoji: r.emoji,
+    }));
+  }
+
+  async setReaction(
+    messageID: string,
+    conversationID: string,
+    userID: string,
+    emoji: string,
+  ): Promise<void> {
+    const { error } = await supabase
+      .from('message_reactions')
+      .upsert(
+        { message_id: messageID, conversation_id: conversationID, user_id: userID, emoji },
+        { onConflict: 'message_id,user_id' },
+      );
+    if (error) throw error;
+  }
+
+  async clearReaction(messageID: string, userID: string): Promise<void> {
+    const { error } = await supabase
+      .from('message_reactions')
+      .delete()
+      .eq('message_id', messageID)
+      .eq('user_id', userID);
+    if (error) throw error;
+  }
+
+  subscribeToReactions(conversationID: string, onChange: () => void): () => void {
+    const channel = supabase
+      .channel(`reactions:${conversationID}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'message_reactions',
+          filter: `conversation_id=eq.${conversationID}`,
+        },
+        () => onChange(),
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }
 }
 

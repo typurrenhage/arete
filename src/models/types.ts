@@ -44,3 +44,9 @@ export interface StandingQuestion {
   id: string;
   text: string;
 }
+
+export interface Reaction {
+  messageID: string;
+  userID: string;
+  emoji: string;
+}
