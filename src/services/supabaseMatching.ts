@@ -1,4 +1,4 @@
-import type { Match, User } from '@/src/models/types';
+import type { Introduction, Match, User } from '@/src/models/types';
 import type { MatchingService } from './types';
 import { rowToUser } from './supabaseAuth';
 import { supabase } from './supabase';
@@ -118,6 +118,53 @@ export class SupabaseMatching implements MatchingService {
     if (error) throw error;
     if (!data) return null;
     return rowToMatch(data);
+  }
+
+  async fetchMyConnectionIDs(userID: string): Promise<string[]> {
+    const { data, error } = await supabase
+      .from('matches')
+      .select('user_a_id, user_b_id')
+      .or(`user_a_id.eq.${userID},user_b_id.eq.${userID}`);
+    if (error) throw error;
+    return (data ?? []).map((m: any) => (m.user_a_id === userID ? m.user_b_id : m.user_a_id));
+  }
+
+  async fetchIncomingIntroductions(userID: string): Promise<Introduction[]> {
+    const { data, error } = await supabase
+      .from('introductions')
+      .select('id, introducer_id, invitee_a_id, invitee_b_id, note')
+      .is('resulting_match_id', null)
+      .or(
+        `and(invitee_a_id.eq.${userID},a_accepted.eq.false,a_declined.eq.false),` +
+          `and(invitee_b_id.eq.${userID},b_accepted.eq.false,b_declined.eq.false)`,
+      );
+    if (error) throw error;
+    return (data ?? []).map((r: any) => ({
+      id: r.id,
+      introducerID: r.introducer_id,
+      otherInviteeID: r.invitee_a_id === userID ? r.invitee_b_id : r.invitee_a_id,
+      note: r.note ?? '',
+    }));
+  }
+
+  async createIntroduction(inviteeAID: string, inviteeBID: string, note: string): Promise<void> {
+    const { error } = await supabase.rpc('create_introduction', {
+      invitee_a: inviteeAID,
+      invitee_b: inviteeBID,
+      note,
+    });
+    if (error) throw error;
+  }
+
+  async acceptIntroduction(introID: string): Promise<string | null> {
+    const { data, error } = await supabase.rpc('accept_introduction', { intro_id: introID });
+    if (error) throw error;
+    return (data as string) ?? null;
+  }
+
+  async declineIntroduction(introID: string): Promise<void> {
+    const { error } = await supabase.rpc('decline_introduction', { intro_id: introID });
+    if (error) throw error;
   }
 }
 

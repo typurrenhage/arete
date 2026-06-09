@@ -1,4 +1,4 @@
-import type { Conversation, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
+import type { Conversation, Introduction, Match, Message, Reaction, StandingQuestion, User } from '@/src/models/types';
 
 export interface AuthService {
   getCurrentUser(): User | null;
@@ -25,6 +25,16 @@ export interface MatchingService {
   submitUnlockAnswer(matchID: string, userID: string, answer: string): Promise<Match>;
   // Locate the match backing a conversation (used for chat unlock gating).
   fetchMatchByConversation(conversationID: string): Promise<Match | null>;
+  // IDs of users the given user is matched with (their connections).
+  fetchMyConnectionIDs(userID: string): Promise<string[]>;
+  // Introductions awaiting this user's response (not yet accepted/declined/resolved).
+  fetchIncomingIntroductions(userID: string): Promise<Introduction[]>;
+  // Introduce two of your connections. Validated server-side; doesn't burn the weekly cap.
+  createIntroduction(inviteeAID: string, inviteeBID: string, note: string): Promise<void>;
+  // Accept an introduction. Returns the new conversation id if this makes it mutual, else null.
+  acceptIntroduction(introID: string): Promise<string | null>;
+  // Silently decline an introduction (the other party is never told).
+  declineIntroduction(introID: string): Promise<void>;
 }
 
 export interface MessagingService {

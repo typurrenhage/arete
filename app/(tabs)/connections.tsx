@@ -4,7 +4,8 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Type } from '@/src/constants/theme';
 import { ConversationRow } from '@/src/features/conversations/ConversationRow';
-import type { Conversation } from '@/src/models/types';
+import { IntroductionCard } from '@/src/features/introductions/IntroductionCard';
+import type { Conversation, Introduction } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
 import { supabase } from '@/src/services/supabase';
 
@@ -12,8 +13,9 @@ const COOLING_MS = 5 * 24 * 60 * 60 * 1000;
 
 export default function Connections() {
   const router = useRouter();
-  const { messaging, currentUser, allUsers, refreshAllUsers } = useServices();
+  const { messaging, matching, currentUser, allUsers, refreshAllUsers, refreshUnseenMatches } = useServices();
   const [convs, setConvs] = useState<Conversation[]>([]);
+  const [intros, setIntros] = useState<Introduction[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   const currentUserId = currentUser?.id;
@@ -24,6 +26,26 @@ export default function Connections() {
     setConvs(c);
     setLoaded(true);
   }, [messaging, currentUserId]);
+
+  const loadIntros = useCallback(async () => {
+    if (!currentUserId) return;
+    const i = await matching.fetchIncomingIntroductions(currentUserId);
+    setIntros(i);
+  }, [matching, currentUserId]);
+
+  const onAcceptIntro = async (introID: string) => {
+    const convID = await matching.acceptIntroduction(introID);
+    await loadIntros();
+    if (convID) {
+      await refreshUnseenMatches();
+      await load();
+    }
+  };
+
+  const onPassIntro = async (introID: string) => {
+    await matching.declineIntroduction(introID);
+    await loadIntros();
+  };
 
   // Keep latest handlers in refs so the realtime subscription doesn't tear down/rebuild
   // every time `load` or `refreshAllUsers` change identity.
@@ -40,7 +62,8 @@ export default function Connections() {
   useFocusEffect(
     useCallback(() => {
       load();
-    }, [load]),
+      loadIntros();
+    }, [load, loadIntros]),
   );
 
   // Realtime: listen for new matches involving the current user. RLS ensures we only
@@ -75,7 +98,26 @@ export default function Connections() {
           {convs.length} {convs.length === 1 ? 'connection' : 'connections'} · tend the ones that matter
         </Text>
       )}
-      {loaded && convs.length === 0 ? (
+      {intros.length > 0 && (
+        <View style={styles.introSection}>
+          {intros.map((intro) => {
+            const other = allUsers.find((u) => u.id === intro.otherInviteeID);
+            const introducer = allUsers.find((u) => u.id === intro.introducerID);
+            if (!other) return null;
+            return (
+              <IntroductionCard
+                key={intro.id}
+                introducerName={introducer?.name ?? 'A connection'}
+                other={other}
+                note={intro.note}
+                onAccept={() => onAcceptIntro(intro.id)}
+                onPass={() => onPassIntro(intro.id)}
+              />
+            );
+          })}
+        </View>
+      )}
+      {loaded && convs.length === 0 && intros.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>No friends yet</Text>
           <Text style={styles.emptySub}>Start swiping to find your people.</Text>
@@ -119,6 +161,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background, paddingHorizontal: Spacing.sm },
   title: { ...Type.headline(32), color: Colors.ink, marginTop: Spacing.sm, marginBottom: Spacing.sm },
   subtitle: { ...Type.body(13), color: Colors.inkSoft, marginBottom: Spacing.sm },
+  introSection: { gap: 8, marginBottom: Spacing.sm },
   list: { paddingBottom: Spacing.lg },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   emptyTitle: { ...Type.headline(22), color: Colors.ink },

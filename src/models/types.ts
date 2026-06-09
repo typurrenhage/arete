@@ -46,6 +46,14 @@ export interface StandingQuestion {
   text: string;
 }
 
+export interface Introduction {
+  id: string;
+  introducerID: string;
+  // The other person I'd be connected to (resolve name/profile via allUsers).
+  otherInviteeID: string;
+  note: string;
+}
+
 export interface Reaction {
   messageID: string;
   userID: string;
