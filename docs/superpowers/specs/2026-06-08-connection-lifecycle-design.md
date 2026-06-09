@@ -49,7 +49,7 @@ A **two-tier** star (the two founder goals are sequential, not competing):
 | Tier | Definition (measurable) | Role |
 |---|---|---|
 | **Primary — "Living connection"** | Both people sent a message on **3+ separate days** | The daily optimization target; the direct antidote to fizzle; matches the "real conversations" tagline; fully trackable in-app. |
-| **Aspirational — "Graduated connection"** | A call/IRL meet happened | Strongest-connection tier; **earned + opt-in**, surfaced only to already-warm pairs, never pushed. |
+| **Aspirational — "Graduated connection"** | A call/IRL meet happened | Strongest outcome, but organic only: the app never prompts meeting (see Stage 4 — removed). Users who want to Zoom/meet IRL arrange it themselves in chat. |
 
 ---
 
@@ -66,7 +66,7 @@ A **two-tier** star (the two founder goals are sequential, not competing):
 ## 5. Scope decisions
 
 **In scope (first build):** the 1:1 connection lifecycle — Phase 0 + Phase 1 below.
-**In scope (deliberate fast-follows):** Graduation nudge (D1), Introductions, Circles.
+**In scope (deliberate fast-follows):** Introductions, Circles.
 **Deferred (spec-first, not on a delegated guess):**
 - **C3 private warmth indicator** — the one mechanic that can tip into streak-anxiety; needs a tight standalone spec before committing.
 - **C1(b) per-connection deepening ritual** — evolution of the weekly beat once (a) proves out.
@@ -109,11 +109,9 @@ Organized by the stages a connection moves through. Recommended option is **bold
 
 **C4 · Scarcity framing.** Present the inbox as a small tended garden ("your living connections"), not an inbox. Mostly copy + ordering.
 
-### Stage 4 — GRADUATE (gentle escalation)
+### Stage 4 — GRADUATE — REMOVED (no meet prompting)
 
-**D1 · Mutual, signal-gated meet/Zoom.** Reimagine the dormant `SHOW_MEET_NUDGE`. The old version fired on a **timer** (mistimed → bad feelings). Instead, surface "I'd be up for meeting" **only when both signals are warm**, as a **double-opt-in reveal — like the match itself**: if you express interest and they don't, it quietly never surfaces as a rejection.
-- **Built (Phase 2, migration 23):** warm gate = **both messaged on 2+ distinct days** (founder choice); **reveal-only — no scheduling helper** (founder choice: just celebrate the mutual interest, coordinate freely in chat). Stored as `matches.user_a/b_meet_at`; mutual-state push fires once; reveal is live via matches realtime.
-- Options chosen: **(c) mutual double-opt-in reveal** · (b) gentle one-sided when warm · (a) old timer (rejected).
+**D1 · Meet/Zoom prompting — built in Phase 2, then removed (2026-06-08).** Even the calmest version (mutual, face-saving double opt-in, multi-day warm gate, reveal-only) was cut. Any meet prompt risks the non-responder being read as rejecting the other, and that pressure can sour the whole app. **Meeting stays organic** — users who want to Zoom or meet IRL just arrange it in chat. The migration-23 code was reverted; if migration 23 was already applied to a database, drop its objects (cleanup SQL provided at handoff). **Do not rebuild meet/escalation prompting.**
 
 ### Stage 5 — TEND (the Friends tab)
 
@@ -183,7 +181,7 @@ Money works as a commitment device + filter. For Arete the essential filter is *
 |---|---|---|---|
 | **0 — Turn on what's built** | A1, A2, B1, B2 | Stop chats dying at message 0; celebrate the match | Mostly wiring up existing assets/flags |
 | **1 — Sustain core** ⭐ | C2, C1(a), C4, E1, E2 | The anti-fizzle engine | The approved first build |
-| **2 — Graduate** | D1 + scheduling helper | Warm pairs → calls/IRL, safely | Secondary north star |
+| ~~2 — Graduate~~ | ~~D1~~ | **Removed** — meeting stays organic, no in-app prompt | Built then reverted |
 | **3 — Introductions** | §7 | Growth via trust | Can move earlier if the growth lever is wanted sooner |
 | **4 — Circles** | §8 | Earned-access small groups | After 1:1 retention is proven |
 | **Deferred** | C3, C1(b), paid Circles | — | Spec-first when revisited |
@@ -194,7 +192,7 @@ Money works as a commitment device + filter. For Arete the essential filter is *
 
 - Apply new SQL migrations in Supabase (numbered after `18_`).
 - `npx tsc --noEmit` after each code change (per [AGENTS.md](AGENTS.md)).
-- Two-account simulator flow to verify: match → opener → reaction → weekly beat → both-warm meet reveal.
+- Two-account simulator flow to verify: match → opener → reaction → weekly beat → Friends-tab your-turn.
 - Branch per feature (`feat/...`) before non-trivial code.
 
 ---
