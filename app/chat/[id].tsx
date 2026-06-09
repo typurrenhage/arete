@@ -16,7 +16,7 @@ import { FeatureFlags } from '@/src/constants/config';
 import { Colors, Radius, Spacing, Type } from '@/src/constants/theme';
 import { ChatContextCard } from '@/src/features/conversations/ChatContextCard';
 import { MeetNudge } from '@/src/features/conversations/MeetNudge';
-import { PromptCard } from '@/src/features/conversations/PromptCard';
+import { ConversationPromptCard } from '@/src/features/conversations/ConversationPromptCard';
 import { useChat } from '@/src/features/conversations/useChat';
 import type { Message } from '@/src/models/types';
 import { useServices } from '@/src/services/ServicesContext';
@@ -26,7 +26,7 @@ const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { currentUser, allUsers } = useServices();
+  const { currentUser, allUsers, standingQuestion } = useServices();
   const chat = useChat(id);
   const listRef = useRef<FlatList<Message>>(null);
   const [nudgeDismissed, setNudgeDismissed] = useState(false);
@@ -95,11 +95,19 @@ export default function ChatScreen() {
           renderItem={({ item }) => <MessageBubble msg={item} isMe={item.senderID === currentUser.id} />}
         />
 
-        {FeatureFlags.SHOW_LEGACY_PROMPTS && chat.showPrompts && (
+        {standingQuestion && (
           <View style={styles.promptStack}>
-            {chat.prompts.map((p) => (
-              <PromptCard key={p} text={p} onPress={() => chat.setInput(p)} />
-            ))}
+            <ConversationPromptCard
+              question={standingQuestion.text}
+              savedAnswer={currentUser.savedAnswer}
+              variant={chat.messages.length === 0 ? 'opener' : 'beat'}
+              onUseAnswer={(a) => chat.setInput(a)}
+              onWriteAnswer={() =>
+                chat.match
+                  ? router.push(`/match/${chat.match.id}/unlock` as never)
+                  : undefined
+              }
+            />
           </View>
         )}
 
