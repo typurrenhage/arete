@@ -32,9 +32,16 @@ A native iOS build is a separate workflow: `npx expo run:ios` generates `ios/` a
 
 First launch shows a sign-in screen. Enter your email, use the code from your inbox, and complete onboarding. Subsequent launches go to the main tabs.
 
-## Dependency version check
+## Verify the install
 
-The current `package.json` names Expo SDK 56 but pins React Native 0.81.5 and React 19.1.0, the versions associated with SDK 54. [Expo's SDK 56 reference](https://docs.expo.dev/versions/v56.0.0/) specifies React Native 0.85 and React 19.2.3. This is an existing cross-platform compatibility issue, not a macOS or CocoaPods issue. After `npm ci`, run `npx expo install --check` to see the exact package warnings. Aligning the SDK packages and lockfile should be done and verified together before relying on native builds; do not use `npm install` to silently rewrite the lockfile as part of initial setup.
+The Expo SDK 56 dependencies and npm lockfile are aligned. After `npm ci`, check the install and types with:
+
+```bash
+npx expo install --check
+npx tsc --noEmit
+```
+
+These checks pass in the verified dependency install. Running the app on an iPhone or simulator remains the final device check.
 
 ## Backend
 
