@@ -26,9 +26,9 @@ Run the app:
 npm start
 ```
 
-For an iPhone, install Expo Go and scan the QR code while the phone and Mac are on the same network. For the iOS Simulator, start a simulator in Xcode, then press `i` in the Expo terminal, or run `npm run ios`. Expo will open Expo Go in the simulator. If local-network discovery fails, try `npx expo start --tunnel`.
+For the iOS Simulator, install and complete Xcode setup, start a simulator, then press `i` in the Expo terminal or run `npm run ios`. If Expo Go reports an SDK mismatch, install an [Expo Go build for SDK 56 and iOS Simulator](https://expo.dev/go) and restart the development server. The current App Store version of Expo Go may only support the newest SDK. If local-network discovery fails, try `npx expo start --tunnel`.
 
-A native iOS build is a separate workflow: `npx expo run:ios` generates `ios/` and builds through Xcode. Expo handles native dependency setup, including CocoaPods, during this workflow. You do not need to run `pod install` just to edit the app or use Expo Go.
+For a physical iPhone, use a [development build](https://docs.expo.dev/develop/development-builds/introduction/) for this SDK rather than relying on the App Store Expo Go app. Local `npx expo run:ios --device` generates `ios/` and builds through Xcode after device signing is configured. Expo handles native dependency setup, including CocoaPods, during this workflow. You do not need to run `pod install` just to edit the app or use the simulator's Expo Go build.
 
 First launch shows a sign-in screen. Enter your email, use the code from your inbox, and complete onboarding. Subsequent launches go to the main tabs.
 
