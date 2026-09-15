@@ -4,7 +4,7 @@ Arete is a React Native app built with Expo Router and Supabase. The repository 
 
 ## Set up on a MacBook
 
-Install [Node.js 20.19 or newer](https://docs.expo.dev/versions/v56.0.0/) (Node 20 LTS is a good choice) and Git. Install [Xcode and its Command Line Tools](https://docs.expo.dev/workflow/ios-simulator/) only if you want to use the iOS Simulator or build iOS locally. Open Xcode once and complete its first-run setup. CocoaPods is not needed for the Expo Go workflow.
+Install [Node.js 22 LTS](https://nodejs.org/en/download/archive/v22) (the version in `.nvmrc`) and Git. Expo SDK 56 requires at least Node 20.19. Install [Xcode and its Command Line Tools](https://docs.expo.dev/workflow/ios-simulator/) only if you want to use the iOS Simulator or build iOS locally. Open Xcode once and complete its first-run setup. CocoaPods is not needed for the Expo Go workflow.
 
 Clone the repository and install the exact dependency versions recorded in the npm lockfile:
 
