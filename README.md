@@ -43,6 +43,17 @@ npx tsc --noEmit
 
 These checks pass in the verified dependency install. Running the app on an iPhone or simulator remains the final device check.
 
+## Upload to TestFlight
+
+This uses an EAS cloud build, so no local Xcode or CocoaPods install is needed for the upload. You need an [Expo account](https://expo.dev/) and a paid [Apple Developer Program](https://developer.apple.com/programs/) membership. Work from the `codex/mac-setup` branch until its PR is merged.
+
+1. In the project folder, run `npm ci`, then `npx eas-cli@latest login` and `npx eas-cli@latest init`. Sign in to your Expo account and create or link the Arete project. The command adds the EAS project ID to `app.json`; use the linked project on later uploads.
+2. On the linked project's Expo dashboard, open **Project settings > Environment variables**. Add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` to the **production** environment with the values from the existing Arete Supabase project. These are client-visible values. The ignored local `.env` is not sent to cloud builds, so the production values must be set there.
+3. Run `npx testflight` in the project folder. Follow the interactive prompts for the existing iOS bundle identifier, Apple ID, two-factor authentication, signing credentials, and App Store Connect access. The command builds a store-signed iOS app and submits it to TestFlight. If `com.arete.app` is already claimed by another app in your Apple team, choose a unique bundle identifier and update `app.json` before retrying.
+4. Wait for Apple to process the uploaded build. In [App Store Connect](https://appstoreconnect.apple.com/), open **Apps > Arete > TestFlight**. Create an **Internal Testing** group, add your App Store Connect user, and add the processed build. Open the invitation on your iPhone and install it from the TestFlight app. External testers, such as recruiters who are not on your App Store Connect team, need an External Testing group and Apple's Beta App Review.
+
+For the next upload, edit and save your changes, then run `npx testflight` again. The wizard increments the iOS build number. TestFlight builds expire after 90 days.
+
 ## Backend
 
 App data lives in the existing Supabase project: authentication, Postgres tables, profile-photo Storage, and Realtime chat. Database schema, policies, and functions live in `supabase/*.sql`. The SQL files are for creating or migrating a backend and are not part of the normal Mac install.
