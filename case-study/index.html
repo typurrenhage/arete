@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arete — Built by Ty Purrenhage</title>
+  <meta name="description" content="How Ty Purrenhage designed and built Arete, a networking app made to help people find better connections and start real conversations." />
+  <meta name="theme-color" content="#14110f" />
+  <link rel="canonical" href="https://tryarete.app/case-study/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23ff6a1a'%3Eα%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f2e9;
+      --paper-deep: #ede5d8;
+      --ink: #14110f;
+      --soft: #6c6259;
+      --line: rgba(20, 17, 15, 0.14);
+      --orange: #ff6a1a;
+      --orange-dark: #e75408;
+      --dark: #171310;
+      --white: #fffdfa;
+      --green: #204e3a;
+      --font: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .alpha { font-family: Georgia, var(--serif); font-style: normal; font-weight: 700; color: var(--orange); }
+    .accent { color: var(--orange); }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; }
+    .brand .alpha { font-size: 31px; line-height: 1; }
+    .brand-note { color: var(--soft); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--soft); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .product-link { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+    .hero { padding: 78px 0 68px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 72px; align-items: end; }
+    .eyebrow {
+      margin: 0 0 23px;
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--orange); }
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      max-width: 12ch;
+    }
+    .hero-copy { margin: 33px 0 0; max-width: 60ch; font-size: 20px; line-height: 1.55; color: var(--soft); }
+    .hero-copy strong { color: var(--ink); font-weight: 550; }
+    .meta-card { border-top: 2px solid var(--ink); padding-top: 17px; }
+    .meta-row { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .meta-label { font-family: var(--mono); font-size: 11px; color: var(--soft); letter-spacing: .08em; text-transform: uppercase; }
+    .meta-value { font-size: 14px; font-weight: 500; }
+    .status { display: inline-flex; align-items: center; gap: 7px; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+
+    .thesis-band { background: var(--paper-deep); color: var(--ink); padding: 64px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .thesis-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: 80px; align-items: start; }
+    .section-number { font-family: var(--mono); color: var(--orange); font-size: 12px; letter-spacing: .12em; }
+    .section-kicker { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+    .thesis-quote { margin: 0; font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; max-width: 21ch; }
+    .thesis-quote em { font-family: var(--serif); font-weight: 400; color: var(--orange); }
+
+    section.content { padding: 108px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .68fr 1.32fr; gap: 80px; margin-bottom: 62px; }
+    .section-title { margin: 0; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.045em; max-width: 13ch; }
+    .section-intro { margin: 0; color: var(--soft); font-size: 19px; max-width: 57ch; }
+    .section-intro strong { color: var(--ink); }
+
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .problem-card { min-height: 180px; padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+    .problem-card .num { color: var(--orange); font-family: var(--mono); font-size: 12px; }
+    .problem-card h3 { margin: 26px 0 10px; font-size: 25px; line-height: 1.12; letter-spacing: -.025em; }
+    .problem-card p { margin: 0; color: var(--soft); font-size: 15px; }
+
+    .research-note {
+      margin-top: 28px;
+      padding: 24px 26px;
+      border-left: 3px solid var(--orange);
+      background: var(--white);
+      color: var(--soft);
+    }
+    .research-note strong { color: var(--ink); }
+    .research-note p { margin: 0; }
+    .research-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; font-size: 13px; }
+    .research-links a { color: var(--ink); text-underline-offset: 3px; }
+
+    .benchmark-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--white); }
+    .benchmark { width: 100%; min-width: 780px; border-collapse: collapse; text-align: left; }
+    .benchmark th, .benchmark td { padding: 18px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .benchmark tr:last-child td { border-bottom: 0; }
+    .benchmark th { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+    .benchmark td { font-size: 14px; color: var(--soft); }
+    .benchmark td:first-child { color: var(--ink); font-weight: 650; }
+    .benchmark .arete-row { background: #fff4ec; }
+    .market-note { margin: 22px 0 0; max-width: 70ch; color: var(--soft); font-size: 14px; }
+    .market-note a { color: var(--ink); text-underline-offset: 3px; }
+
+    .decision-list { display: grid; gap: 22px; }
+    .decision {
+      display: grid;
+      grid-template-columns: 70px 1fr .82fr;
+      gap: 28px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .decision:last-child { border-bottom: 1px solid var(--line); }
+    .decision-index { font-family: var(--mono); color: var(--orange); font-size: 12px; padding-top: 8px; }
+    .decision h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -.035em; }
+    .decision p { margin: 0; color: var(--soft); font-size: 16px; }
+    .tradeoff { margin-top: 17px !important; font-family: var(--mono); font-size: 11px !important; line-height: 1.55; letter-spacing: .03em; text-transform: uppercase; color: var(--ink) !important; }
+
+    .product-stage { background: var(--paper-deep); overflow: hidden; }
+    .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; }
+    .phone {
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 9 / 18.4;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 38px;
+      background: #0d0b0a;
+      box-shadow: 0 28px 70px rgba(35, 25, 16, .18);
+    }
+    .phone:nth-child(2) { transform: translateY(-22px); }
+    .screen { height: 100%; border-radius: 29px; overflow: hidden; background: #faf7f1; padding: 26px 16px 17px; display: flex; flex-direction: column; position: relative; }
+    .screen-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .screen-logo { font-weight: 650; font-size: 16px; }
+    .screen-logo .alpha { font-size: 21px; }
+    .discovery-cue { font-family: var(--mono); font-size: 8px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+    .profile-card { flex: 1; min-height: 0; border-radius: 18px; overflow: hidden; position: relative; background: linear-gradient(145deg, #bf9f82 0%, #785b4b 52%, #2b201c 100%); }
+    .profile-card::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+    .portrait-shape { position: absolute; width: 62%; aspect-ratio: .72; border-radius: 47% 47% 20% 20%; background: linear-gradient(#d8b499, #9b6c52); left: 19%; top: 16%; opacity: .84; }
+    .profile-copy { position: absolute; z-index: 2; left: 15px; right: 15px; bottom: 15px; color: white; }
+    .profile-name { font-size: 23px; font-weight: 650; line-height: 1; margin-bottom: 9px; }
+    .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip { border: 1px solid rgba(255,255,255,.66); border-radius: 20px; padding: 3px 7px; font-size: 8px; }
+    .chip.shared { background: var(--orange); border-color: var(--orange); }
+    .bio { font-size: 9px; line-height: 1.45; color: var(--soft); margin: 11px 3px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .action { border: 1px solid var(--ink); border-radius: 10px; padding: 10px; text-align: center; font-size: 10px; font-weight: 650; }
+    .action.primary { background: var(--orange); color: white; border-color: var(--orange); }
+
+    .match-screen { justify-content: center; text-align: center; background: var(--dark); color: white; }
+    .match-orbit { width: 126px; height: 126px; border: 1px solid rgba(255,106,26,.46); border-radius: 50%; margin: 0 auto 28px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .match-orbit::before, .match-orbit::after { content: ""; position: absolute; width: 51px; height: 51px; border-radius: 50%; background: linear-gradient(145deg, #d19e7c, #50362c); border: 3px solid var(--dark); }
+    .match-orbit::before { left: 14px; }
+    .match-orbit::after { right: 14px; background: linear-gradient(145deg, #7d9ba0, #2f4445); }
+    .match-screen h4 { font-size: 25px; margin: 0 0 7px; letter-spacing: -.035em; }
+    .match-screen > p { margin: 0 auto 25px; color: rgba(255,255,255,.63); font-size: 10px; max-width: 25ch; }
+    .question-card { text-align: left; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .question-label { font-family: var(--mono); color: var(--orange); font-size: 7px; text-transform: uppercase; letter-spacing: .1em; }
+    .question-card p { font-size: 11px; margin: 7px 0 0; line-height: 1.35; color: white; }
+    .unlock { background: var(--orange); color: white; border-radius: 10px; padding: 12px; font-weight: 650; font-size: 10px; }
+
+    .chat-screen { padding-left: 13px; padding-right: 13px; }
+    .chat-title { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e4ded5; font-size: 13px; font-weight: 650; }
+    .mini-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(145deg, #7d9ba0, #2f4445); }
+    .context-card { margin-top: 13px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 5px 16px rgba(30,20,14,.07); }
+    .context-card .question-label { color: var(--soft); }
+    .context-card p { font-size: 9px; margin: 5px 0; line-height: 1.35; }
+    .context-divider { height: 1px; background: #e4ded5; margin: 9px 0; }
+    .messages { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding: 14px 0; }
+    .bubble { max-width: 74%; border-radius: 13px; padding: 8px 10px; font-size: 9px; line-height: 1.35; background: #fff; align-self: flex-start; }
+    .bubble.me { background: var(--orange); color: white; align-self: flex-end; }
+    .compose { border-radius: 14px; background: #fff; color: #a09891; padding: 10px 12px; font-size: 9px; }
+    .ui-caption { margin: 22px auto 0; text-align: center; color: var(--soft); font-family: var(--mono); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .flow-step { padding: 24px 22px; border-right: 1px solid var(--line); position: relative; }
+    .flow-step:last-child { border-right: 0; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); z-index: 2; background: var(--paper); color: var(--orange); padding: 0 3px; }
+    .flow-num { font-family: var(--mono); color: var(--soft); font-size: 10px; }
+    .flow-step h3 { margin: 33px 0 8px; font-size: 18px; line-height: 1.1; }
+    .flow-step p { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.45; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .metric { background: var(--white); border: 1px solid var(--line); padding: 24px; min-height: 180px; display: flex; flex-direction: column; }
+    .metric-name { font-family: var(--mono); text-transform: uppercase; letter-spacing: .07em; font-size: 10px; color: var(--soft); }
+    .metric h3 { margin: auto 0 7px; font-size: 22px; line-height: 1.15; }
+    .metric p { margin: 0; color: var(--soft); font-size: 13px; }
+    .metric.primary { background: var(--green); color: white; border-color: var(--green); }
+    .metric.primary .metric-name, .metric.primary p { color: rgba(255,255,255,.68); }
+
+    .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .learning { border-top: 2px solid var(--ink); padding: 19px 0 10px; }
+    .learning h3 { font-size: 23px; line-height: 1.15; margin: 0 0 10px; }
+    .learning p { margin: 0; color: var(--soft); font-size: 15px; max-width: 48ch; }
+
+    .launch-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .launch-step { min-height: 230px; padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .launch-step span { font-family: var(--mono); color: var(--orange); font-size: 11px; }
+    .launch-step h3 { margin: 52px 0 10px; font-size: 21px; line-height: 1.15; }
+    .launch-step p { margin: 0; color: var(--soft); font-size: 14px; }
+
+    .closing { background: var(--orange); color: white; padding: 95px 0; }
+    .closing-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: end; }
+    .closing h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 6.4rem); line-height: .94; letter-spacing: -.055em; max-width: 9ch; }
+    .closing p { margin: 0 0 24px; font-size: 18px; max-width: 38ch; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 9px; background: var(--dark); color: white; text-decoration: none; font-size: 14px; font-weight: 650; }
+    .footer { background: var(--dark); color: rgba(255,255,255,.66); padding: 28px 0; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .thesis-grid, .section-head, .closing-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero { padding-top: 65px; }
+      .meta-card { max-width: 480px; }
+      .problem-grid, .metric-grid { grid-template-columns: 1fr; }
+      .launch-grid { grid-template-columns: 1fr 1fr; }
+      .problem-card { min-height: 150px; }
+      .decision { grid-template-columns: 44px 1fr; }
+      .decision > div:last-child { grid-column: 2; }
+      .phones { gap: 14px; }
+      .phone { border-radius: 25px; padding: 7px; }
+      .screen { border-radius: 20px; padding: 22px 11px 13px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step { border-right: 0; border-bottom: 1px solid var(--line); }
+      .flow-step:last-child { border-bottom: 0; }
+      .flow-step:not(:last-child)::after { content: "↓"; right: auto; left: 22px; top: auto; bottom: -12px; transform: none; }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .shell { width: min(100% - 28px, 1180px); }
+      .nav-inner { min-height: 62px; }
+      .brand-note, .nav-links a:not(.product-link) { display: none; }
+      .hero { padding: 54px 0 50px; }
+      h1 { font-size: clamp(3rem, 15vw, 5rem); }
+      .hero-copy { font-size: 18px; }
+      .thesis-band { padding: 52px 0; }
+      section.content { padding: 76px 0; }
+      .section-head { margin-bottom: 42px; }
+      .problem-grid { border-left: 0; }
+      .problem-card { border-left: 1px solid var(--line); }
+      .decision { grid-template-columns: 1fr; gap: 10px; }
+      .decision > div:last-child { grid-column: auto; }
+      .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 12vw 32px; margin: 0 -14px; gap: 20px; }
+      .phone { flex: 0 0 78vw; scroll-snap-align: center; }
+      .phone:nth-child(2) { transform: none; }
+      .learning-grid { grid-template-columns: 1fr; }
+      .launch-grid { grid-template-columns: 1fr; }
+      .launch-step { min-height: 175px; }
+      .launch-step h3 { margin-top: 30px; }
+      .closing { padding: 70px 0; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Case study navigation">
+    <div class="shell nav-inner">
+      <a class="brand" href="/" aria-label="Arete home"><span class="alpha">α</span><span>Arete</span><span class="brand-note">Case study</span></a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#choices">Decisions</a>
+        <a href="mailto:typurrenhage@gmail.com">Email me</a>
+        <a class="product-link" href="/">Product site ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow">An app I designed and built</p>
+        <h1>Build the circle you know you need.</h1>
+        <p class="hero-copy">I am building Arete for young men like me who understand how much a high-standard inner circle matters, but do not have that circle yet. <strong>LinkedIn can give you a large network. It is much worse at helping you find people who will actually raise your standards.</strong></p>
+      </div>
+      <aside class="meta-card" aria-label="Project details">
+        <div class="meta-row"><span class="meta-label">By</span><span class="meta-value">Ty Purrenhage</span></div>
+        <div class="meta-row"><span class="meta-label">First users</span><span class="meta-value">Young men looking for ambitious peers</span></div>
+        <div class="meta-row"><span class="meta-label">Built with</span><span class="meta-value">React Native · Supabase</span></div>
+        <div class="meta-row"><span class="meta-label">Status</span><span class="meta-value status">Pre-launch</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <section class="thesis-band" aria-labelledby="thesis-title">
+    <div class="shell thesis-grid">
+      <div><span class="section-number">THE IDEA</span><p class="section-kicker">Why I care about this</p></div>
+      <h2 class="thesis-quote" id="thesis-title">Your circle changes what feels normal. I wanted a product that helps people build that circle <em>on purpose.</em></h2>
+    </div>
+  </section>
+
+  <section class="content" id="research" aria-labelledby="research-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">EARLY RESEARCH</span><h2 class="section-title" id="research-title">The same frustration kept showing up.</h2></div>
+        <p class="section-intro">As I shaped the idea, I read Reddit threads from young men who wanted more ambitious friends and from professionals who felt LinkedIn had become fake, noisy, or transactional. Their words were different, but the problem was consistent: they knew their circle mattered and did not know how to find a better one.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card"><h3>Ambition is hard to search for</h3><p>A job title or school does not tell you whether someone takes his goals seriously.</p></article>
+        <article class="problem-card"><h3>LinkedIn has reach, not closeness</h3><p>It is useful as a directory, but adding another connection rarely creates a real relationship.</p></article>
+        <article class="problem-card"><h3>The wrong design creates the wrong behavior</h3><p>If professional discovery looks like dating, people will use it like dating.</p></article>
+      </div>
+      <aside class="research-note">
+        <p><strong>This was directional research, not proof.</strong> Reddit helped me see a repeated problem in the language people naturally used. It was enough to justify building and testing, but real validation requires watching actual users.</p>
+        <div class="research-links" aria-label="Examples of public research inputs">
+          <a href="https://www.reddit.com/r/getdisciplined/comments/1ribmy0/does_anyone_struggle_to_find_ambitious_friends/" target="_blank" rel="noopener">Finding ambitious friends ↗</a>
+          <a href="https://www.reddit.com/r/getdisciplined/comments/1rxlg3m/where_to_find_ambitious_friends/" target="_blank" rel="noopener">Looking for a stronger circle ↗</a>
+          <a href="https://www.reddit.com/r/linkedin/comments/1ulwpnt/does_anyone_else_feel_like_linkedin_isnt_really_a/" target="_blank" rel="noopener">LinkedIn versus real networking ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="market-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">MARKET</span><h2 class="section-title" id="market-title">I did not want to make another LinkedIn.</h2></div>
+        <p class="section-intro">I compared Arete with products that already help people make professional connections. The biggest difference is not the profile or the match. It is the job each product is built to do.</p>
+      </div>
+      <div class="benchmark-wrap">
+        <table class="benchmark">
+          <thead><tr><th>Product</th><th>Primary job</th><th>How connection starts</th><th>My takeaway</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.linkedin.com/help/linkedin/answer/a540791" target="_blank" rel="noopener">LinkedIn ↗</a></td><td>Maintain a broad professional graph</td><td>Search, follow, connect, or use InMail</td><td>Unmatched reach, but connection count does not guarantee trust or closeness.</td></tr>
+            <tr><td><a href="https://www.lunchclub.ai/" target="_blank" rel="noopener">Lunchclub ↗</a></td><td>Facilitate professional conversations</td><td>Background and goals inform AI-assisted introductions</td><td>Curation can reduce noise, but Arete gives users more direct control over discovery.</td></tr>
+            <tr><td><a href="https://www.coffeespace.com/" target="_blank" rel="noopener">CoffeeSpace ↗</a></td><td>Help founders, talent, and startups find each other</td><td>Deeper profiles, mutual intent, prompts, and matching</td><td>A narrow starting audience can create more signal than a general network.</td></tr>
+            <tr><td><a href="https://www.raya.app/about" target="_blank" rel="noopener">Raya ↗</a></td><td>Maintain a private, trusted membership community</td><td>Applications, committee review, and referrals from existing members</td><td>Community quality can be shaped at admission, before the first interaction happens.</td></tr>
+            <tr class="arete-row"><td>Arete</td><td>Help young men build a high-standard inner circle</td><td>Unlimited discovery, mutual matching, required answers, and trusted introductions</td><td>The hypothesis is that context before chat creates relationships that last beyond the first message.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="market-note">One risk was especially clear: professional products can lose their purpose when users treat them like dating apps. Bumble explicitly prohibited romantic use of Bizz, and later <a href="https://support.bumble.com/hc/en-us/articles/30208230972189-Availability-of-Bumble-Bizz" target="_blank" rel="noopener">phased the product out ↗</a>. I treated intent and audience focus as product constraints from the beginning.</p>
+    </div>
+  </section>
+
+  <section class="content" id="choices" aria-labelledby="choices-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">PRODUCT DECISIONS</span><h2 class="section-title" id="choices-title">The important part was deciding what Arete should not become.</h2></div>
+        <p class="section-intro">I changed several parts of the original idea before launch. These were not cosmetic changes. Each one altered the behavior the product would encourage.</p>
+      </div>
+      <div class="decision-list">
+        <article class="decision">
+          <span class="decision-index">01</span>
+          <div><h3>Start with one clear group</h3></div>
+          <div><p>The first community is young men who actively want more ambitious, disciplined people around them. I chose a narrow starting point because social products often lose their purpose when they expand before the original community is strong.</p><p class="tradeoff">What I gave up · A larger launch audience in exchange for clearer intent</p></div>
+        </article>
+        <article class="decision">
+          <span class="decision-index">02</span>
+          <div><h3>Remove Tinder-like swiping</h3></div>
+          <div><p>The first discovery concept looked too much like dating. Even if the copy said “professional,” the interaction taught users to make fast, appearance-driven judgments. I removed swiping so the product would not create that confusion.</p><p class="tradeoff">What I gave up · A familiar interaction in exchange for the right mental model</p></div>
+        </article>
+        <article class="decision">
+          <span class="decision-index">03</span>
+          <div><h3>Reverse the three-connections rule</h3></div>
+          <div><p>My original plan allowed only three new connections each week. The goal was to stop spam and make every connection feel important. The problem was predictable: people would save their three slots for someone “better” and become afraid to use the product. Matching is now unlimited.</p><p class="tradeoff">What I gave up · Artificial scarcity in exchange for lower anxiety and more learning</p></div>
+        </article>
+        <article class="decision">
+          <span class="decision-index">04</span>
+          <div><h3>Make both people answer before chat</h3></div>
+          <div><p>After a match, both people answer a standing question before chat opens. Their answers remain at the top of the conversation. Instead of staring at an empty text box, each person starts with a reason to reply.</p><p class="tradeoff">What I gave up · Instant messaging in exchange for a better first message</p></div>
+        </article>
+        <article class="decision">
+          <span class="decision-index">05</span>
+          <div><h3>Build introductions into the network</h3></div>
+          <div><p>Circles let someone introduce two people and explain why they should know each other. A trusted person can carry context that an algorithm will miss.</p><p class="tradeoff">What I gave up · Faster anonymous growth in exchange for trust</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content product-stage" aria-labelledby="product-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">THE APP</span><h2 class="section-title" id="product-title">The flow is simple on purpose.</h2></div>
+        <p class="section-intro">Find someone relevant. Match. Answer a real question. Start talking with the reason you connected still in front of you. That is the core of Arete.</p>
+      </div>
+      <div class="phones" aria-label="Representative Arete product interface">
+        <div class="phone"><div class="screen">
+          <div class="screen-top"><span class="screen-logo"><span class="alpha">α</span>rete</span><span class="discovery-cue">Discover</span></div>
+          <div class="profile-card"><div class="portrait-shape"></div><div class="profile-copy"><div class="profile-name">Morgan</div><div class="chips"><span class="chip shared">Product</span><span class="chip">Community</span><span class="chip">Design</span></div></div></div>
+          <p class="bio">Building tools that help small communities become more useful to their members.</p>
+          <div class="actions"><div class="action">Pass</div><div class="action primary">Connect</div></div>
+        </div></div>
+        <div class="phone"><div class="screen match-screen">
+          <div class="match-orbit"></div><h4>You matched.</h4><p>Answer one question so neither of you has to start cold.</p>
+          <div class="question-card"><span class="question-label">Standing question</span><p>What problem are you most obsessed with solving right now?</p></div>
+          <div class="unlock">Answer and open chat</div>
+        </div></div>
+        <div class="phone"><div class="screen chat-screen">
+          <div class="chat-title"><span class="mini-avatar"></span>Morgan</div>
+          <div class="context-card"><span class="question-label">Why you connected</span><p><strong>You:</strong> Making professional introductions feel useful again.</p><div class="context-divider"></div><p><strong>Morgan:</strong> Helping small communities create stronger member outcomes.</p></div>
+          <div class="messages"><div class="bubble">Your answer sounds close to something I’m testing.</div><div class="bubble me">I thought the same. Want to compare notes?</div></div><div class="compose">Reply…</div>
+        </div></div>
+      </div>
+      <p class="ui-caption">Product flow recreated from the current app</p>
+    </div>
+  </section>
+
+  <section class="content" id="measurement" aria-labelledby="measurement-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">MEASUREMENT</span><h2 class="section-title" id="measurement-title">A match is not the outcome.</h2></div>
+        <p class="section-intro">The product succeeds when two people keep talking. My main measure would be a qualified seven-day conversation: two-way messages on at least two different days during the first week.</p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span class="metric-name">Acquisition</span><h3>Invite to completed profile</h3><p>Do the right people understand the promise well enough to join and finish?</p></article>
+        <article class="metric"><span class="metric-name">Discovery</span><h3>Profile to mutual match</h3><p>Are recommendations relevant enough for both people to choose each other?</p></article>
+        <article class="metric"><span class="metric-name">Activation</span><h3>Match to unlocked chat</h3><p>Do both people answer the question, or does the added step create too much friction?</p></article>
+        <article class="metric"><span class="metric-name">Conversation</span><h3>48-hour reply rate</h3><p>Does the added context produce a real response?</p></article>
+        <article class="metric"><span class="metric-name">North-star signal</span><h3>Qualified 7-day conversations</h3><p>Are both people still talking after the excitement of the match wears off?</p></article>
+        <article class="metric"><span class="metric-name">Guardrail</span><h3>Blocks, reports, and unwanted contact</h3><p>Growth does not count if the network loses its professional intent.</p></article>
+      </div>
+      <aside class="research-note"><p><strong>There are no results yet.</strong> The first 25 users would establish a baseline. I would set expansion thresholds only after seeing where this high-intent starting group actually succeeds or drops out.</p></aside>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="launch-title">
+    <div class="shell">
+      <div class="section-head">
+        <div><span class="section-number">LAUNCH PLAN</span><h2 class="section-title" id="launch-title">Take the community lesson from Raya.</h2></div>
+        <p class="section-intro">I studied Raya as a launch model, not as a product to copy. Raya reviews applications and uses referrals and real-world member connections as signals of community fit. My version would start with a small, reviewed cohort and expand through people the community already trusts.</p>
+      </div>
+      <div class="launch-grid">
+        <article class="launch-step"><span>01</span><h3>Recruit 25 founding members</h3><p>Choose one dense community of men who clearly fit the problem.</p></article>
+        <article class="launch-step"><span>02</span><h3>Review for intent</h3><p>Look for people who will add to the circle, not simply people with impressive profiles.</p></article>
+        <article class="launch-step"><span>03</span><h3>Onboard and watch</h3><p>Help each person start, then track matching, answers, replies, and where conversations stop.</p></article>
+        <article class="launch-step"><span>04</span><h3>Expand through trusted referrals</h3><p>Open the next cohort only after the first group produces real conversations.</p></article>
+      </div>
+      <p class="market-note">Raya's official membership guidance compares admission to choosing ten people for an intimate dinner party. The point is not fame. It is whether each person strengthens the room. That is the part of the model I would use for Arete.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="shell closing-grid">
+      <h2>I built Arete from the first idea to a working app.</h2>
+      <div><p>The next step is not another feature. It is putting the product in front of the first 25 people and learning what survives contact with reality.</p><a class="button" href="mailto:typurrenhage@gmail.com">Email Ty&nbsp; ↗</a></div>
+    </div>
+  </section>
+  <footer class="footer"><div class="shell footer-inner"><span><span class="alpha">α</span> Arete case study</span><a href="mailto:typurrenhage@gmail.com">Ty Purrenhage · typurrenhage@gmail.com</a></div></footer>
+</body>
+</html>
