@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Arete — Product Case Study by Ty Purrenhage</title>
-  <meta name="description" content="A product case study on designing Arete, a curated networking product built to create fewer, higher-context professional connections." />
+  <title>Arete — Built by Ty Purrenhage</title>
+  <meta name="description" content="How Ty Purrenhage designed and built Arete, a networking app made to help people find better connections and start real conversations." />
   <meta name="theme-color" content="#14110f" />
   <link rel="canonical" href="https://tryarete.app/case-study/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23ff6a1a'%3Eα%3C/text%3E%3C/svg%3E" />
@@ -42,7 +42,7 @@
     a { color: inherit; }
     .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
     .mono { font-family: var(--mono); }
-    .alpha { font-family: var(--serif); font-style: italic; color: var(--orange); }
+    .alpha { font-family: Georgia, var(--serif); font-style: normal; font-weight: 700; color: var(--orange); }
     .accent { color: var(--orange); }
 
     .nav {
@@ -68,7 +68,7 @@
     .nav-links a:hover { color: var(--ink); }
     .nav-links .product-link { color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 
-    .hero { padding: 92px 0 68px; }
+    .hero { padding: 78px 0 68px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 72px; align-items: end; }
     .eyebrow {
       margin: 0 0 23px;
@@ -85,10 +85,10 @@
     .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--orange); }
     h1 {
       margin: 0;
-      font-size: clamp(3.2rem, 7.6vw, 7.25rem);
-      line-height: .92;
-      letter-spacing: -.065em;
-      max-width: 10ch;
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      max-width: 12ch;
     }
     .hero-copy { margin: 33px 0 0; max-width: 60ch; font-size: 20px; line-height: 1.55; color: var(--soft); }
     .hero-copy strong { color: var(--ink); font-weight: 550; }
@@ -99,11 +99,11 @@
     .status { display: inline-flex; align-items: center; gap: 7px; }
     .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
 
-    .thesis-band { background: var(--dark); color: var(--white); padding: 70px 0; }
+    .thesis-band { background: var(--paper-deep); color: var(--ink); padding: 64px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .thesis-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: 80px; align-items: start; }
     .section-number { font-family: var(--mono); color: var(--orange); font-size: 12px; letter-spacing: .12em; }
-    .section-kicker { margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,.6); }
-    .thesis-quote { margin: 0; font-size: clamp(2rem, 4.2vw, 4.8rem); line-height: 1.04; letter-spacing: -.045em; max-width: 15ch; }
+    .section-kicker { margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+    .thesis-quote { margin: 0; font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; max-width: 21ch; }
     .thesis-quote em { font-family: var(--serif); font-weight: 400; color: var(--orange); }
 
     section.content { padding: 108px 0; border-bottom: 1px solid var(--line); }
@@ -113,9 +113,9 @@
     .section-intro strong { color: var(--ink); }
 
     .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .problem-card { min-height: 250px; padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+    .problem-card { min-height: 180px; padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
     .problem-card .num { color: var(--orange); font-family: var(--mono); font-size: 12px; }
-    .problem-card h3 { margin: auto 0 10px; font-size: 25px; line-height: 1.12; letter-spacing: -.025em; }
+    .problem-card h3 { margin: 26px 0 10px; font-size: 25px; line-height: 1.12; letter-spacing: -.025em; }
     .problem-card p { margin: 0; color: var(--soft); font-size: 15px; }
 
     .decision-list { display: grid; gap: 22px; }
@@ -197,7 +197,7 @@
     .flow-step h3 { margin: 33px 0 8px; font-size: 18px; line-height: 1.1; }
     .flow-step p { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.45; }
 
-    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .metric { background: var(--white); border: 1px solid var(--line); padding: 24px; min-height: 180px; display: flex; flex-direction: column; }
     .metric-name { font-family: var(--mono); text-transform: uppercase; letter-spacing: .07em; font-size: 10px; color: var(--soft); }
     .metric h3 { margin: auto 0 7px; font-size: 22px; line-height: 1.15; }
@@ -205,7 +205,7 @@
     .metric.primary { background: var(--green); color: white; border-color: var(--green); }
     .metric.primary .metric-name, .metric.primary p { color: rgba(255,255,255,.68); }
 
-    .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .learning { border-top: 2px solid var(--ink); padding: 19px 0 10px; }
     .learning h3 { font-size: 23px; line-height: 1.15; margin: 0 0 10px; }
     .learning p { margin: 0; color: var(--soft); font-size: 15px; max-width: 48ch; }
@@ -223,7 +223,7 @@
       .hero { padding-top: 65px; }
       .meta-card { max-width: 480px; }
       .problem-grid, .metric-grid { grid-template-columns: 1fr; }
-      .problem-card { min-height: 210px; }
+      .problem-card { min-height: 150px; }
       .decision { grid-template-columns: 44px 1fr; }
       .decision > div:last-child { grid-column: 2; }
       .phones { gap: 14px; }
@@ -264,10 +264,10 @@
 <body>
   <nav class="nav" aria-label="Case study navigation">
     <div class="shell nav-inner">
-      <a class="brand" href="/" aria-label="Arete home"><span class="alpha">α</span><span>Arete</span><span class="brand-note">Product case study</span></a>
+      <a class="brand" href="/" aria-label="Arete home"><span class="alpha">α</span><span>Arete</span><span class="brand-note">Case study</span></a>
       <div class="nav-links">
-        <a href="#decisions">Decisions</a>
-        <a href="#measurement">Measurement</a>
+        <a href="#choices">What I built</a>
+        <a href="mailto:typurrenhage@gmail.com">Email me</a>
         <a class="product-link" href="/">Product site ↗</a>
       </div>
     </div>
@@ -276,61 +276,61 @@
   <header class="hero">
     <div class="shell hero-grid">
       <div>
-        <p class="eyebrow">0→1 product case study</p>
-        <h1>Better connections. <span class="accent">Built on context.</span></h1>
-        <p class="hero-copy">I designed and built Arete around a simple product bet: <strong>professional networking becomes more valuable when the product optimizes for context and follow-through instead of volume.</strong></p>
+        <p class="eyebrow">An app I designed and built</p>
+        <h1>Arete is my attempt to make networking useful.</h1>
+        <p class="hero-copy">I kept running into the same problem: <strong>a bigger network does not automatically lead to better people or better conversations.</strong> I built Arete to help people find someone worth knowing, understand why they might connect, and have something real to say.</p>
       </div>
       <aside class="meta-card" aria-label="Project details">
-        <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">Product Manager &amp; Builder</span></div>
-        <div class="meta-row"><span class="meta-label">Scope</span><span class="meta-value">Strategy, UX, systems, implementation</span></div>
-        <div class="meta-row"><span class="meta-label">Platform</span><span class="meta-value">React Native · Supabase</span></div>
-        <div class="meta-row"><span class="meta-label">Stage</span><span class="meta-value status">Pre-launch product</span></div>
+        <div class="meta-row"><span class="meta-label">By</span><span class="meta-value">Ty Purrenhage</span></div>
+        <div class="meta-row"><span class="meta-label">Work</span><span class="meta-value">Concept, product decisions, UX, and development</span></div>
+        <div class="meta-row"><span class="meta-label">Built with</span><span class="meta-value">React Native · Supabase</span></div>
+        <div class="meta-row"><span class="meta-label">Status</span><span class="meta-value status">Pre-launch</span></div>
       </aside>
     </div>
   </header>
 
   <section class="thesis-band" aria-labelledby="thesis-title">
     <div class="shell thesis-grid">
-      <div><span class="section-number">01 / THESIS</span><p class="section-kicker">The strategic premise</p></div>
-      <h2 class="thesis-quote" id="thesis-title">A network is useful when it creates the <em>right next conversation</em>—not the biggest feed.</h2>
+      <div><span class="section-number">WHY I BUILT IT</span><p class="section-kicker">The idea behind Arete</p></div>
+      <h2 class="thesis-quote" id="thesis-title">Most networking apps help you collect people. I wanted to build one that helps you <em>actually know them.</em></h2>
     </div>
   </section>
 
   <section class="content" aria-labelledby="problem-title">
     <div class="shell">
       <div class="section-head">
-        <div><span class="section-number">02 / PROBLEM</span><h2 class="section-title" id="problem-title">Networking has a quantity problem.</h2></div>
-        <p class="section-intro">Most products make it easy to collect contacts and difficult to build relationships. Arete reframes the job: help a busy, ambitious person decide <strong>who is worth knowing now</strong>, understand why, and begin with enough context to respond.</p>
+        <div><span class="section-number">THE PROBLEM</span><h2 class="section-title" id="problem-title">A bigger network can still be a bad network.</h2></div>
+        <p class="section-intro">You can have hundreds of connections and still have nobody useful to call. Profiles are easy to skim, matches start with nothing to say, and the context inside real relationships gets lost.</p>
       </div>
       <div class="problem-grid">
-        <article class="problem-card"><span class="num">01</span><h3>Discovery becomes noise</h3><p>Unlimited browsing rewards fast judgments and makes every profile feel replaceable.</p></article>
-        <article class="problem-card"><span class="num">02</span><h3>Matches lack context</h3><p>A mutual signal is weak if neither person knows what conversation to start.</p></article>
-        <article class="problem-card"><span class="num">03</span><h3>Trust does not travel</h3><p>Existing relationships contain useful context, but conventional networks rarely turn it into warm introductions.</p></article>
+        <article class="problem-card"><h3>Too much noise</h3><p>When everyone is one swipe away, profiles start to feel interchangeable.</p></article>
+        <article class="problem-card"><h3>Nothing to start with</h3><p>A match means very little if both people still have to guess why they should talk.</p></article>
+        <article class="problem-card"><h3>Introductions are clumsy</h3><p>The people who know us best usually have useful context, but most apps do not help them use it.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="content" id="decisions" aria-labelledby="decisions-title">
+  <section class="content" id="choices" aria-labelledby="choices-title">
     <div class="shell">
       <div class="section-head">
-        <div><span class="section-number">03 / DECISIONS</span><h2 class="section-title" id="decisions-title">Constraints became the product.</h2></div>
-        <p class="section-intro">I focused the MVP on three behaviors that distinguish Arete from a social feed. Discovery stays open, while the experience adds context before and after a match.</p>
+        <div><span class="section-number">WHAT I BUILT</span><h2 class="section-title" id="choices-title">Three choices shaped the app.</h2></div>
+        <p class="section-intro">I kept the first version focused. Each choice had to help someone find a relevant person or make it easier for those two people to have a real conversation.</p>
       </div>
       <div class="decision-list">
         <article class="decision">
           <span class="decision-index">01</span>
-          <div><h3>Make relevance visible before action</h3></div>
-          <div><p>Discovery supports unlimited matching without turning profiles into interchangeable cards. Shared interests appear first, bios carry the product story, and each recommendation receives focused attention.</p><p class="tradeoff">Tradeoff · More profile context in exchange for a slower decision</p></div>
+          <div><h3>Show why someone matters</h3></div>
+          <div><p>Matching is unlimited. I did not want unlimited discovery to turn into mindless swiping, so profiles put shared interests, work, and a real bio in front of the user before they decide.</p><p class="tradeoff">My choice · More context on each profile, even if it takes longer to read</p></div>
         </article>
         <article class="decision">
           <span class="decision-index">02</span>
-          <div><h3>Unlock chat with a real answer</h3></div>
-          <div><p>After matching, each person answers a standing question before entering chat. Both answers remain pinned in the conversation, replacing the blank text box with shared context.</p><p class="tradeoff">Tradeoff · One more step in exchange for a better first message</p></div>
+          <div><h3>Give the conversation a starting point</h3></div>
+          <div><p>After two people match, each person answers a standing question before chat opens. Both answers stay at the top of the conversation. It removes the blank-page moment that kills a lot of new connections.</p><p class="tradeoff">My choice · One extra step, because an empty chat is worse</p></div>
         </article>
         <article class="decision">
           <span class="decision-index">03</span>
-          <div><h3>Use circles for warm introductions</h3></div>
-          <div><p>Circles let existing connections create introductions with an explanatory note. This turns social trust into a product primitive instead of another follower count.</p><p class="tradeoff">Tradeoff · More deliberate network growth in exchange for better provenance</p></div>
+          <div><h3>Let trusted people make introductions</h3></div>
+          <div><p>Circles let someone introduce two people and explain why they should know each other. The introduction comes with a reason, not just a name dropped into a message.</p><p class="tradeoff">My choice · Slower network growth, with a clear reason behind each introduction</p></div>
         </article>
       </div>
     </div>
@@ -339,8 +339,8 @@
   <section class="content product-stage" aria-labelledby="product-title">
     <div class="shell">
       <div class="section-head">
-        <div><span class="section-number">04 / PRODUCT</span><h2 class="section-title" id="product-title">From recommendation to conversation.</h2></div>
-        <p class="section-intro">The interaction model keeps the purpose visible at every step: a relevant recommendation, a contextual unlock, then a conversation that remembers why both people connected.</p>
+        <div><span class="section-number">THE APP</span><h2 class="section-title" id="product-title">The flow is simple on purpose.</h2></div>
+        <p class="section-intro">Find someone relevant. Match. Answer a real question. Start talking with the reason you connected still in front of you. That is the core of Arete.</p>
       </div>
       <div class="phones" aria-label="Representative Arete product interface">
         <div class="phone"><div class="screen">
@@ -350,49 +350,31 @@
           <div class="actions"><div class="action">Pass</div><div class="action primary">Connect</div></div>
         </div></div>
         <div class="phone"><div class="screen match-screen">
-          <div class="match-orbit"></div><h4>You matched.</h4><p>One thoughtful answer unlocks a better first conversation.</p>
+          <div class="match-orbit"></div><h4>You matched.</h4><p>Answer one question so neither of you has to start cold.</p>
           <div class="question-card"><span class="question-label">Standing question</span><p>What problem are you most obsessed with solving right now?</p></div>
-          <div class="unlock">Answer &amp; unlock chat</div>
+          <div class="unlock">Answer and open chat</div>
         </div></div>
         <div class="phone"><div class="screen chat-screen">
           <div class="chat-title"><span class="mini-avatar"></span>Morgan</div>
           <div class="context-card"><span class="question-label">Why you connected</span><p><strong>You:</strong> Making professional introductions feel useful again.</p><div class="context-divider"></div><p><strong>Morgan:</strong> Helping small communities create stronger member outcomes.</p></div>
-          <div class="messages"><div class="bubble">Your answer sounds close to something I’m testing.</div><div class="bubble me">I thought the same—want to compare notes?</div></div><div class="compose">Reply…</div>
+          <div class="messages"><div class="bubble">Your answer sounds close to something I’m testing.</div><div class="bubble me">I thought the same. Want to compare notes?</div></div><div class="compose">Reply…</div>
         </div></div>
       </div>
-      <p class="ui-caption">Representative interface · designed from the implemented product model</p>
-    </div>
-  </section>
-
-  <section class="content" aria-labelledby="flow-title">
-    <div class="shell">
-      <div class="section-head">
-        <div><span class="section-number">05 / JOURNEY</span><h2 class="section-title" id="flow-title">One focused path to value.</h2></div>
-        <p class="section-intro">The core journey avoids feature discovery as a goal. Every stage moves the user toward one outcome: a relationship with enough relevance and context to continue.</p>
-      </div>
-      <div class="flow">
-        <article class="flow-step"><span class="flow-num">01</span><h3>Signal intent</h3><p>Build a profile around interests, work, and a saved answer.</p></article>
-        <article class="flow-step"><span class="flow-num">02</span><h3>Discover</h3><p>Explore relevant people through context-rich profiles.</p></article>
-        <article class="flow-step"><span class="flow-num">03</span><h3>Match</h3><p>Confirm mutual interest without creating an empty chat.</p></article>
-        <article class="flow-step"><span class="flow-num">04</span><h3>Unlock</h3><p>Exchange substantive answers before messaging.</p></article>
-        <article class="flow-step"><span class="flow-num">05</span><h3>Compound trust</h3><p>Continue through conversation, circles, and introductions.</p></article>
-      </div>
+      <p class="ui-caption">Product flow recreated from the current app</p>
     </div>
   </section>
 
   <section class="content" id="measurement" aria-labelledby="measurement-title">
     <div class="shell">
       <div class="section-head">
-        <div><span class="section-number">06 / MEASUREMENT</span><h2 class="section-title" id="measurement-title">Measure relationships, not taps.</h2></div>
-        <p class="section-intro">Arete is pre-launch, so these are the metrics I would use to validate the product thesis—not claimed outcomes. The primary question is whether added context creates conversations that continue.</p>
+        <div><span class="section-number">WHAT I WOULD MEASURE</span><h2 class="section-title" id="measurement-title">I have not launched it yet, so these are goals.</h2></div>
+        <p class="section-intro">I am not going to pretend I have traction that I do not have. The first thing I need to learn is whether more context actually creates better conversations.</p>
       </div>
       <div class="metric-grid">
-        <article class="metric primary"><span class="metric-name">North-star signal</span><h3>7-day conversation continuation</h3><p>The share of matched conversations with meaningful activity after one week.</p></article>
-        <article class="metric"><span class="metric-name">Activation</span><h3>Profile completion</h3><p>Whether people provide enough information to power relevant recommendations.</p></article>
-        <article class="metric"><span class="metric-name">Recommendation</span><h3>Connect acceptance</h3><p>How often a relevant profile earns intentional interest.</p></article>
-        <article class="metric"><span class="metric-name">Conversation</span><h3>Match-to-first-message</h3><p>Whether the answer unlock converts a mutual signal into action.</p></article>
-        <article class="metric"><span class="metric-name">Quality</span><h3>48-hour reply rate</h3><p>Whether initial messages produce a response rather than a dead thread.</p></article>
-        <article class="metric"><span class="metric-name">Trust loop</span><h3>Introduction completion</h3><p>Whether circle members create and accept useful warm introductions.</p></article>
+        <article class="metric"><span class="metric-name">The main signal</span><h3>7-day conversation activity</h3><p>Are matched people still talking after the first week?</p></article>
+        <article class="metric"><span class="metric-name">Starting</span><h3>Match to first message</h3><p>Does the answer step lead people into an actual conversation?</p></article>
+        <article class="metric"><span class="metric-name">Replying</span><h3>48-hour reply rate</h3><p>Do first messages get a response, or do chats die immediately?</p></article>
+        <article class="metric"><span class="metric-name">Trust</span><h3>Completed introductions</h3><p>Do people make introductions, and do both sides accept them?</p></article>
       </div>
     </div>
   </section>
@@ -400,24 +382,23 @@
   <section class="content" aria-labelledby="learning-title">
     <div class="shell">
       <div class="section-head">
-        <div><span class="section-number">07 / REFLECTION</span><h2 class="section-title" id="learning-title">What I would test next.</h2></div>
-        <p class="section-intro">The implementation proves the end-to-end concept is feasible. The next work is narrower: validate which relevance signals and conversation mechanics improve relationship quality.</p>
+        <div><span class="section-number">WHAT COMES NEXT</span><h2 class="section-title" id="learning-title">The next step is getting it in front of people.</h2></div>
+        <p class="section-intro">The app works. The bigger question is whether the idea works. I would start small, watch how people use it, and improve the matching from real behavior.</p>
       </div>
       <div class="learning-grid">
-        <article class="learning"><h3>Test relevance before complexity</h3><p>Compare which profile signals improve connect decisions before investing in a more complex ranking system.</p></article>
-        <article class="learning"><h3>Observe the unlock moment</h3><p>Measure where people abandon the answer step and whether the pinned context improves the first two messages.</p></article>
-        <article class="learning"><h3>Narrow the initial community</h3><p>Start with one dense audience where relevance can be assessed clearly instead of optimizing for broad acquisition.</p></article>
-        <article class="learning"><h3>Separate trust from engagement</h3><p>Use blocks, reports, replies, and introduction outcomes to define quality without defaulting to time spent.</p></article>
+        <article class="learning"><h3>Start with one tight community</h3><p>A network product is useless when nobody relevant is there. I would begin with one group where people already share enough context to make the test meaningful.</p></article>
+        <article class="learning"><h3>Watch the answer step</h3><p>If people stop before opening chat, the question is creating work instead of value. I would test the wording and timing before adding more features.</p></article>
+        <article class="learning"><h3>Improve matching from real use</h3><p>I would rather learn what people actually respond to than build a complicated recommendation system from assumptions.</p></article>
       </div>
     </div>
   </section>
 
   <section class="closing">
     <div class="shell closing-grid">
-      <h2>Built to learn what makes a connection <em>worth keeping.</em></h2>
-      <div><p>Arete is a working pre-launch product spanning product strategy, interaction design, React Native implementation, Supabase data systems, realtime messaging, and trust-and-safety flows.</p><a class="button" href="/">View the product site&nbsp; ↗</a></div>
+      <h2>I built Arete from the first idea to a working app.</h2>
+      <div><p>If you want to talk about the product, why I made these choices, or what I would do next, email me.</p><a class="button" href="mailto:typurrenhage@gmail.com">Email Ty&nbsp; ↗</a></div>
     </div>
   </section>
-  <footer class="footer"><div class="shell footer-inner"><span>Arete product case study</span><span>Product Manager &amp; Builder · Ty Purrenhage</span></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span><span class="alpha">α</span> Arete case study</span><a href="mailto:typurrenhage@gmail.com">Ty Purrenhage · typurrenhage@gmail.com</a></div></footer>
 </body>
 </html>
