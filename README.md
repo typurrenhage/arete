@@ -1,3 +1,7 @@
+# Arete — Archived
+
+> **Archived September 28, 2026.** This repository preserves the original Arete prototype and its planning history. It is no longer under development, is not accepting users, and should not be treated as an active product or deployment. See [ARCHIVED.md](ARCHIVED.md) for the archive record.
+
 # Arete (React Native / Expo)
 
 Networking/matching app. Real Supabase backend, develops on Windows, ships to iOS App Store via EAS Build — no Mac required.

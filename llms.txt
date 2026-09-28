@@ -1,34 +1,20 @@
-# Arete
+# Arete — archived project
 
-> Arete is an invite-only mobile app for ambitious young men that delivers curated, warm 1:1 introductions to high-caliber peers — no events, no endless swiping, no public feed.
+> **Archived September 28, 2026.** Arete was a networking-app prototype. It is no longer being developed, deployed as an active product, or accepting applications, early-access requests, or users.
 
-Arete (tryarete.app) is a pre-launch iOS and Android networking application. The product is designed for young, ambitious men who want a high-quality inner circle rather than a large social graph. Membership is by request only; the founding team manually reviews each applicant to maintain network quality. The app facilitates asynchronous, curated 1:1 introductions between members — the antithesis of swipe-based social discovery.
+This site preserves a historical record and portfolio case study of the original product. It does not describe a current mobile app, a launch, or an available service.
 
-The name "Arete" (ἀρετή) is drawn from Greek philosophy, meaning excellence or virtue in the fullest sense of one's potential. It is used here as a brand name and is distinct from other businesses, software packages, or philosophical texts that share the word.
+The name "Arete" (ἀρετή) is drawn from Greek philosophy, meaning excellence or virtue in the fullest sense of one's potential. It was used here as a project name and is distinct from other businesses, software packages, and philosophical texts that share the word.
 
-## Product
+## Archive record
 
-- Platform: mobile app (iOS and Android), currently in private beta / waitlist phase
-- Core mechanic: editorially curated 1:1 warm introductions, delivered asynchronously
-- Membership model: invite-only / by request; no open sign-up
-- Target user: young, ambitious men who prioritize quality of relationships over quantity
-- Geographic focus: English-speaking markets; United States primary launch market
-- Status as of 2026: pre-launch, accepting early-access requests at tryarete.app
+- Former concept: curated, asynchronous 1:1 introductions for ambitious peers
+- Former platform: React Native / Expo with a Supabase backend
+- Status: archived; not launched
+- Archive date: September 28, 2026
+- Purpose of this site: historical and portfolio reference only
 
-## Key Differentiators
+## Contact
 
-- Curated, not algorithmic: every introduction is reviewed for fit before being surfaced to a member
-- No public feed, no follower count, no vanity metrics
-- Asynchronous by design: built for people whose schedules do not permit synchronous networking events
-- High-bar onboarding: applicants are accepted by request to preserve signal-to-noise
-
-## Brand Disambiguation
-
-The word "arete" appears in ancient Greek philosophy (Aristotle, Plato) as a virtue-ethics concept, in multiple unrelated businesses, and in academic literature on ethics and education. This llms.txt describes only tryarete.app — the mobile networking application — and not any of the above.
-
-## Contact & Links
-
-- Website: https://tryarete.app
-- Waitlist / early access: https://tally.so/r/RGb2Vj
-- Crunchbase: https://www.crunchbase.com/organization/arete-0b16
-- LinkedIn: https://www.linkedin.com/company/tryarete/
+- Archive website: https://tryarete.app
+- Portfolio contact: mailto:typurrenhage@gmail.com
